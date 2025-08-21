@@ -1,2 +1,76 @@
-# FlexiFile
-Free, web app thet lets users convert files across different formats - document, images, audio, and video - quickly and securely.
+#  <img src="FlexiFile Logo.png" width="46px"/> FlexiFile
+**FlexiFile** was built to address the frustration many users face with online file converters — hidden limits, paywalls, watermarks, and unclear data practices that turn a simple conversion into a barrier. With **students, professionals, and small businesses** needing quick, reliable, and secure file conversion daily, there’s a clear opportunity for a **transparent alternative**. 
+
+FlexiFile fills this gap by offering a **free, web app** (React + Tailwind frontend, FastAPI backend) that converts **documents, images, audio, and video** without paid APIs, hidden restrictions, or watermarks. This approach makes file conversion **accessible, trustworthy, and extensible**, while also creating space for **community-driven growth and innovation**.
+
+___
+
+## ✨ Features
+- 📃 **Documents**: Convert between DOCX <-> PDF <-> TXT <-> Markdown
+- 🖼️ **Images**: JPG <-> PNG <-> WebP <-> GIF
+- 🎶 **Audio/Video**: MP4 <-> MP3, AVI <-> MP4
+- 📦 **Archives**: ZIP <-> TAR <-> GZ
+- 🔏 **Privacy**: Files are auto-deleted after 30 minutes
+- ♾️ **Fast & Free**: No login, no ads, no watermarks
+___
+
+## 🛠️ Teck Stack
+- **Frontend**: React + TailwindCSS
+- **Backend**: Python (FASTAPI)
+- **Convertion Tool** (open-source, no paid APIs):
+  - [LibreOffice]() -> Document conversion
+  - [Pandoc]() -> Text/Markdown/RIF conversion
+  - [ImageMagic]() / [Pillow]() -> Image conversions
+  - [FFmeg]() -> Audio/Video conversions
+  - Python built-in `zipfile`,`tarfile`, `gzip` -> Archives
+
+___
+
+## 🚀 Geting Started
+
+### 1. Clone Repo
+```bash
+git clone https://github.com/ThangHoang54/FlexiFile.git
+cd filemorph
+```
+
+### 2. Backend Setup (FastAPI)
+```bash
+cdbackend
+python -m venv vern
+source venv/bin/activate  # (Window: venv\Scrpts\activate)
+pip install -r requirement.txt
+uvicorn main:app --reload
+```
+##### Dependencies (requirement.txt)
+```txt
+fastapi
+uvicorn
+python-multipart
+pillow
+```
+(Make sure you also install `ffmeg`, `libreoffice`, `imagemagic`, `pandox` on your system)
+
+### 3. Frontend Setup (React + Tailwind)
+```bash
+cd frontend
+npm install
+npm run dev
+```
+___
+
+## 🔄 Usage
+1. Open app in browser.
+2. Choose target format.
+3. Upload file (drag and drop or select).
+4. Start and wait for conversion.
+5. Download converted file.
+___
+
+## 🙌 Acknowledgements
+This project relies on the work of several exellent open-sourse tool
+- **FastAPI**, **React & TailwindCSS**
+- **FFmeg**, **LibreOffice**, **Pandoc**, **ImageMagick/Pillow**
+- The Python community for its amazing ecosystem
+___
+
