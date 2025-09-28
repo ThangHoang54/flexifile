@@ -82,9 +82,7 @@ const Navigation = () => {
                             <Link
                                 key={item.href}
                                 to={item.href}
-                                className={`transition-colors ${
-                                    isScrolled ? "text-gray-600 hover:text-black" : "text-gray-700 hover:text-black"
-                                }`}
+                                className="block transition-colors text-gray-600 hover:text-black py-2"
                                 >
                                 {item.label}
                             </Link>

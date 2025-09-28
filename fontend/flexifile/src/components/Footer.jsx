@@ -37,8 +37,8 @@ function Footer() {
     }, [status]);
 
     return (
-        <footer className="bg-white text-slate-700 border-t border-slate-200">
-            <div className="max-w-7xl mx-auto px-6 py-12">
+        <footer className=" text-slate-700 border-t border-slate-200 w-full z-50 transition-all duration-300">
+            <div className="max-w-6xl mx-auto px-6 py-4">
                 <motion.div
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
