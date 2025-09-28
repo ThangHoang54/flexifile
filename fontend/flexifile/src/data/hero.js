@@ -1,0 +1,41 @@
+export const heroData = {
+    greeting: "Wellcome to",
+    name: "FlexiFile",
+    roles: [
+        "Covert Documents",
+        "Covert Image",
+        "Covert Audio/Video",
+        "Convert Archive"
+    ],
+    description: "FlexiFile removes the hidden limits, paywall, and watermarks, that slow down online file conversion. We make file conversion fast transparent, and privacy-first-designed for students, professionals, and small business who just need things to work.",
+    stats: [
+        { number: "25+", label: "Supported Formats" },
+        { number: "2.5s", label: "Average Conversion Time" },
+        { number: "50,000+", label: "Files Converted" },
+        { number: "30 mins", label: "Privacy Auto Delete" }
+    ],
+    socialLinks: [
+        {
+            name: "GitHub",
+            url: "https://github.com/username",
+            icon: "Github"
+        },
+        {
+            name: "LinkedIn",
+            url: "https://linkedin.com/in/yourusername",
+            icon: "Linkedin"
+        }
+    ],
+    ctaButtons: [
+        {
+            text: "Start Converting",
+            href: "/feature",
+            variant: "primary"
+        },
+        {
+            text: "Explore File Museum",
+            href: "/museum",
+            variant: "secondary"
+        }
+    ]
+}
