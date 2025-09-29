@@ -111,13 +111,14 @@ function Footer() {
                                     value={email}
                                     onChange={(e) => { setEmail(e.target.value); setStatus(null); }}
                                     placeholder="you@company.com"
-                                    className="min-w-0 w-full rounded-md border border-slate-200 px-3 py-2 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200 focus:border-transparent"
+                                    className="min-w-0 rounded-md border border-slate-200 px-3 py-2 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200 focus:border-transparent"
                                     aria-invalid={status === "error"}
                                 />
 
                                 <button
                                     type="submit"
-                                    className="inline-flex items-center gap-2 rounded-md border border-transparent bg-slate-900 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-200"
+                                    className="inline-flex items-center gap-2 rounded-md border border-transparent bg-slate-900 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-200
+                                    "
                                     aria-label="Subscribe to newsletter"
                                 >
                                     <Mail className="w-4 h-4" />
