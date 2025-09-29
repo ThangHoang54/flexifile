@@ -36,14 +36,33 @@
     }
 }
 
+@keyframes marqueeScroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-240%);
+    }
+}
+
+.marquee-inner {
+    display: flex;
+    animation: marqueeScroll 60s linear infinite;
+}
+
+.marquee-reverse {
+    animation-direction: reverse;
+}
+
 .animate-fade-in {
-   animation: fade-in 0.8s ease-out; 
+    animation: fade-in 0.8s ease-out;
 }
 
 .animate-fade-in-up {
-   animation: fade-in-up 0.8s ease-out; 
+    animation: fade-in-up 0.8s ease-out;
 }
 
 .animate-float {
-   animation: float 3s ease-in-out infinite;  
+    animation: float 3s ease-in-out infinite;
 }

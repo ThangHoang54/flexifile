@@ -37,7 +37,7 @@ function Footer() {
     }, [status]);
 
     return (
-        <footer className=" text-slate-700 border-t border-slate-200 w-full z-50 transition-all duration-300">
+        <footer className="text-slate-700 border-t border-slate-200 w-full z-50 transition-all duration-300">
             <div className="max-w-6xl mx-auto px-6 py-4">
                 <motion.div
                     initial={{ opacity: 0, y: 8 }}
@@ -149,9 +149,10 @@ function Footer() {
                     </div>
                 </motion.div>
 
+                <div className="my-6 w-full border-gray-100 sm:mx-auto lg:my-8 dark:border-gray-700"></div>
                 {/* Bottom row */}
-                <div className="mt-10 border-t border-slate-100 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-                    <p className="text-sm text-slate-500">© {new Date().getFullYear()} FlexiFile — Built for privacy & speed.</p>
+                <div className="mt-10 border-t pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p className="text-sm text-slate-500">©2025 FlexiFile. All Rights Reeserved.</p>
 
                     <div className="flex items-center gap-4">
                         <a href="#" className="text-sm text-slate-600 hover:text-slate-900">Terms</a>
