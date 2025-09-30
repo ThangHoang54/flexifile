@@ -2,7 +2,7 @@ import React from 'react'
 import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
 import { useScrollToTop } from "../hooks/useScrollToTop";
 
-const MuseumPage = () => {
+const DiscoverPage = () => {
     const hasAnimated = useIntersectionObserver();
       const showScrollTop = useScrollToTop();
   return (
@@ -12,4 +12,4 @@ const MuseumPage = () => {
   );
 };
 
-export default MuseumPage;
+export default DiscoverPage;

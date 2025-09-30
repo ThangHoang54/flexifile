@@ -7,6 +7,8 @@ const Hero = ({ hasAnimated }) => {
     const [currentText, setCurrentText] = useState('');
     const [isDeleting, setIsDeleting] = useState(false);
     const [typingSpeed, setTypingSpeed] = useState(150);
+    const [fileProcessed, setFilesProcessed] = useState(0);
+    const target = 50500; // example total files processed
     const { roles = [] } = heroData || {};
 
     useEffect(() => {
@@ -37,7 +39,7 @@ const Hero = ({ hasAnimated }) => {
                 }, typingSpeed);
                 return () => clearTimeout(timeout);
             } else {
-                // Move to nex word
+                // Move to next word
                 setIsDeleting(false);
                 setCurrentTextIndex((prev) => (prev + 1) % roles.length);
                 setTypingSpeed(150);
@@ -45,6 +47,23 @@ const Hero = ({ hasAnimated }) => {
         }
     }, [currentText, currentTextIndex, isDeleting, typingSpeed, roles]);
 
+     useEffect(() => {
+        let start = 0;
+        const duration = 3000; // total animation time in ms
+        const stepTime = Math.abs(Math.floor(duration / target));
+
+        const timer = setInterval(() => {
+        start += 50; // increase in chunks for performance
+        if (start >= target) {
+            start = target;
+            clearInterval(timer);
+        }
+        setFilesProcessed(start);
+        }, stepTime);
+
+        return () => clearInterval(timer);
+    }, [target]);
+    
     const scrollToReview = () => {
         document.getElementById('review').scrollIntoView( { behavior: 'smooth' });
     };
@@ -124,7 +143,7 @@ const Hero = ({ hasAnimated }) => {
                         {heroData.stats.map((stat, index) => (
                             <div key={index} className="text-center">
                                 <div className="text-2xl font-bold text-black mb-1">
-                                    {stat.number}
+                                    {stat.number === "50,000+" ? fileProcessed.toLocaleString() : stat.number}
                                 </div>
                                 <div className="text-xs text-gray-600">
                                     {stat.label}

@@ -11,7 +11,7 @@ export const heroData = {
     stats: [
         { number: "25+", label: "Supported Formats" },
         { number: "2.5s", label: "Average Conversion Time" },
-        { number: "50,000+", label: "Files Converted" },
+        { number: "50,000+", label: "Files processd since 2025" },
         { number: "30 mins", label: "Privacy Auto Delete" }
     ],
     socialLinks: [
@@ -33,8 +33,8 @@ export const heroData = {
             variant: "primary"
         },
         {
-            text: "Explore File Museum",
-            href: "/museum",
+            text: "Explore File Gallary",
+            href: "/Discover",
             variant: "secondary"
         }
     ]

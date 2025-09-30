@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Mail, Linkedin, Facebook, Twitter, Instagram } from "lucide-react";
+import { Mail, Linkedin, Facebook, Twitter, Instagram, Twitch, Slack, Youtube } from "lucide-react";
 import { motion } from "framer-motion";
 
 
@@ -133,7 +133,7 @@ function Footer() {
                             </div>
                         </form>
 
-                        <div className="mt-6 flex items-center gap-3">
+                        <div className="mt-5 flex-wrap items-center gap-2 flex">
                             <a href="#" aria-label="Follow on LinkedIn" className="p-2 rounded-md hover:bg-slate-50">
                                 <Linkedin className="w-5 h-5" />
                             </a>
@@ -144,7 +144,16 @@ function Footer() {
                                 <Instagram className="w-5 h-5" />
                             </a>
                             <a href="#" aria-label="Follow on Twitter" className="p-2 rounded-md hover:bg-slate-50">
+                                <Youtube className="w-5 h-5" />
+                            </a>
+                            <a href="#" aria-label="Follow on Instagram" className="p-2 rounded-md hover:bg-slate-50">
+                                <Slack className="w-5 h-5" />
+                            </a>
+                            <a href="#" aria-label="Follow on Instagram" className="p-2 rounded-md hover:bg-slate-50">
                                 <Twitter className="w-5 h-5" />
+                            </a>
+                            <a href="#" aria-label="Follow on Twitter" className="p-2 rounded-md hover:bg-slate-50">
+                                <Twitch className="w-5 h-5" />
                             </a>
                         </div>
                     </div>
@@ -153,7 +162,7 @@ function Footer() {
                 <div className="my-6 w-full border-gray-100 sm:mx-auto lg:my-8 dark:border-gray-700"></div>
                 {/* Bottom row */}
                 <div className="mt-10 border-t pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-                    <p className="text-sm text-slate-500">©2025 FlexiFile. All Rights Reeserved.</p>
+                    <p className="text-sm text-slate-500">©2025 - {new Date().getFullYear()} FlexiFile. All Rights Reeserved.</p>
 
                     <div className="flex items-center gap-4">
                         <a href="#" className="text-sm text-slate-600 hover:text-slate-900">Terms</a>

@@ -8,7 +8,7 @@ const AboutPage = () => {
   return (
     <main className="py-20">
         <div>About</div>
-        </main>
+      </main>
         
   );
 };

@@ -38,7 +38,7 @@ const Navigation = () => {
     const navItems = [
         { href: "/", label: "Home" },
         { href: "/feature", label: "Feature" },
-        { href: "/museum", label: "Museum" },
+        { href: "/discover", label: "Discover" },
         { href: "/about", label: "About" }
     ];
 
@@ -50,7 +50,7 @@ const Navigation = () => {
                         top: 0,
                         behavior: 'smooth'
                     })}>
-                         <img className="h-8 w-8 object-contain" src='../public/FlexiFile-Logo.png'></img>
+                         <img className="h-8 w-8 object-contain" src='../FlexiFile-Logo.png'></img>
                         FlexiFile
                     </div>
 

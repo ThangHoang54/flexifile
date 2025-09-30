@@ -5,9 +5,10 @@ import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 
 // import page
+import NotFoundPage from './pages/NotFoundPage';
 import HomePage from './pages/HomePage';
 import FeaturePage from './pages/FeaturePage';
-import MuseumPage from './pages/MuseumPage';
+import DiscoverPage from './pages/DiscoverPage';
 import AboutPage from './pages/AboutPage';
 
 import { useIntersectionObserver } from './hooks/useIntersectionObserver';
@@ -24,9 +25,10 @@ const App = () => {
         <Navigation />
         
         <Routes>
+          <Route path="*" element={<NotFoundPage />} />
           <Route path="/" element={<HomePage />} />
           <Route path="/feature" element={<FeaturePage />} />
-          <Route path="/museum" element={<MuseumPage />} />
+          <Route path="/discover" element={<DiscoverPage />} />
           <Route path="/about" element={<AboutPage />} />
 
         </Routes>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { testimonialsData } from '../../data/testimonial';
 
-const Testimonial = () => {
+const Testimonial = ({ hasAnimated }) => {
 
   const CreateCard = ({ card }) => (
     <div className="p-4 rounded-lg mx-4 shadow hover:shadow-lg transition-all duration-200 w-72 shrink-0">
@@ -30,13 +30,21 @@ const Testimonial = () => {
         <div className="absolute -top-40 -left-40 w-80 h-80 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full opacity-10 blur-3xl animate-pulse"></div>
         <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-gradient-to-br from-green-400 to-blue-600 rounded-full opacity-10 blur-3xl animate-pulse delay-1000"></div>
       </div>
-      {/* People Feedback Card */}
-      <div className="marquee-row w-full mx-auto max-w-5xl overflow-hidden relative">
+      <div className={`marquee-row w-full mx-auto max-w-5xl overflow-hidden relative ${hasAnimated.testimonial ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-0'}`} id='testimonial'>
         <div className="absolute left-0 top-0 h-full w-12 z-10 pointer-events-none bg-gradient-to-r from-white to-transparent"></div>
+        {/* Greeting
+        <div className="mb-4 text-center">
+          <span className="inline-block px-4 py-2 bg-black text-white rounded-full text-sm font-medium animate-fade-in">
+            Words from Others
+          </span>
+        </div> */}
+        {/* Name */}
         <h2 className="mt-16 text-4xl font-bold mb-8 text-center">What People Says</h2>
+        {/* Description */}
         <p className="text-x text-gray-700 mb-12 max-w-2xl mx-auto text-center">
-          Our community of users has shared their thoughts on FlexiFile. These testimonials reflect real experiences with faster workflows, smoother file handling, and a platform designed to simplify everyday tasks.
-          </p>
+          Here's what others have to say about us.
+        </p>
+        {/* People Feedback Card */}
         <div className="marquee-inner flex transform-gpu min-w-[200%] pt-10 pb-5">
           {[...testimonialsData, ...testimonialsData].map((card, index) => (
             <CreateCard key={index} card={card} />

@@ -1,4 +1,5 @@
-#  <img src="/fontend/flexifile/public/FlexiFile Logo.png" width="46px"/> FlexiFile
+#  <img src="/fontend/flexifile/public/FlexiFile-Logo.png" width="46px"/> FlexiFile
+
 **FlexiFile** was built to address the frustration many users face with online file converters — hidden limits, paywalls, watermarks, and unclear data practices that turn a simple conversion into a barrier. With **students, professionals, and small businesses** needing quick, reliable, and secure file conversion daily, there’s a clear opportunity for a **transparent alternative**. 
 
 FlexiFile fills this gap by offering a **free, web app** (React + Tailwind frontend, FastAPI backend) that converts **documents, images, audio, and video** without paid APIs, hidden restrictions, or watermarks. This approach makes file conversion **accessible, trustworthy, and extensible**, while also creating space for **community-driven growth and innovation**.
@@ -36,7 +37,7 @@ cd filemorph
 
 ### 2. Backend Setup (FastAPI)
 ```bash
-cdbackend
+cd backend
 python -m venv vern
 source venv/bin/activate  # (Window: venv\Scrpts\activate)
 pip install -r requirement.txt
@@ -59,6 +60,16 @@ npm run dev
 ```
 ___
 
+## Deployed Web URL
+
+___
+
+## Demo Video
+
+**Demo video link** (<= 2 minutes): [FlexiFile-Demo](https://youtube/we)
+
+___
+
 ## 🔄 Usage
 1. Open app in browser.
 2. Choose target format.
@@ -73,4 +84,3 @@ This project relies on the work of several exellent open-sourse tool
 - **FFmeg**, **LibreOffice**, **Pandoc**, **ImageMagick/Pillow**
 - The Python community for its amazing ecosystem
 ___
-
