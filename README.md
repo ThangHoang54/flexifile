@@ -1,4 +1,4 @@
-#  <img src="/fontend/flexifile/public/FlexiFile-Logo.png" width="46px"/> FlexiFile
+#  <img src="/frontend/flexifile/public/FlexiFile-Logo.png" width="46px"/> FlexiFile
 
 **FlexiFile** was built to address the frustration many users face with online file converters — hidden limits, paywalls, watermarks, and unclear data practices that turn a simple conversion into a barrier. With **students, professionals, and small businesses** needing quick, reliable, and secure file conversion daily, there’s a clear opportunity for a **transparent alternative**. 
 
@@ -47,8 +47,13 @@ uvicorn main:app --reload
 ```txt
 fastapi
 uvicorn
-python-multipart
-pillow
+pydantic
+ffmpeg-python        # correct for Python wrapper of ffmpeg
+python-multipart     # correct
+pylibreoffice        # instead of "libreoffice"
+wand                 # instead of "imagemagic" (Python bindings for ImageMagick)
+pypandoc             # instead of "pandox" (Python bindings for Pandoc)
+pillow               
 ```
 (Make sure you also install `ffmeg`, `libreoffice`, `imagemagic`, `pandox` on your system)
 
