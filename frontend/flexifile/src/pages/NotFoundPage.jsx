@@ -7,6 +7,34 @@ const NotFoundPage = () => {
       {/* Background Gradient Animation */}
       <div className="absolute inset-0 bg-gradient-to-br from-amber-100 via-white to-yellow-100 animate-pulse opacity-70"></div>
 
+  
+      {/* Rain Effect Layer */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {Array.from({ length: 180 }).map((_, i) => {
+          const size = Math.random() * 2 + 1.5; // raindrop thickness
+          const length = Math.random() * 40 + 60; // raindrop length
+          const duration = 1 + Math.random() * 12.8; // fall speed
+          const delay = Math.random() * 2; // start offset
+          const opacity = 0.5 + Math.random() * 0.5; // natural variation
+
+          return (
+            <span
+              key={i}
+              className="rain-drop"
+              style={{
+                left: `${Math.random() * 100}%`,
+                width: `${size}px`,
+                height: `${length}px`,
+                animationDuration: `${duration}s`,
+                animationDelay: `${delay}s`,
+                opacity: opacity,
+              }}
+            ></span>
+          );
+        })}
+      </div>
+      <div className="relative flex flex-col items-center bg-gray-200 rounded-full  backdrop-blur-md p-10 shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+
       {/* Big 404 */}
       <h1 className="relative text-9xl font-extrabold tracking-tight drop-shadow-xl bg-gradient-to-r from-red-500 to-pink-400 bg-clip-text text-transparent animate-fade-in">
         404
@@ -24,7 +52,7 @@ const NotFoundPage = () => {
       >
         Back to Home
       </Link>
-
+      </div>
       {/* Floating Glowing Orbs */}
       <div className="absolute top-20 left-10 w-40 h-40 bg-blue-400 rounded-full opacity-40 blur-2xl animate-float"></div>
       <div className="absolute top-40 right-20 w-32 h-32 bg-purple-400 rounded-full opacity-40 blur-2xl animate-float delay-1000"></div>

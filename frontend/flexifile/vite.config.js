@@ -13,8 +13,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          vendor: ["react", "react-dom", "react-router-dom"],
-          icons: ["lucide-react"]
+          vendor: ["react", "react-dom", "react-router-dom", "react-rain-animation"],
+          icons: ["lucide-react"],
         }
       }
     }
