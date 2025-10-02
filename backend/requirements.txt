@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+ffmpeg-python        # correct for Python wrapper of ffmpeg
+python-multipart     # correct
+wand                 # instead of "imagemagic" (Python bindings for ImageMagick)
+pypandoc             # instead of "pandox" (Python bindings for Pandoc)
+pillow               # correct
+docx2pdf
+pdf2doxc
