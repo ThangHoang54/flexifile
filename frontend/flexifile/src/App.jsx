@@ -7,7 +7,7 @@ import Footer from './components/Footer';
 // import page
 import NotFoundPage from './pages/NotFoundPage';
 import HomePage from './pages/HomePage';
-import FeaturePage from './pages/FeaturePage';
+import ConvertPage from './pages/ConvertPage';
 import DiscoverPage from './pages/DiscoverPage';
 import AboutPage from './pages/AboutPage';
 
@@ -27,7 +27,7 @@ const App = () => {
         <Routes>
           <Route path="*" element={<NotFoundPage />} />
           <Route path="/" element={<HomePage />} />
-          <Route path="/feature" element={<FeaturePage />} />
+          <Route path="/convert" element={<ConvertPage />} />
           <Route path="/discover" element={<DiscoverPage />} />
           <Route path="/about" element={<AboutPage />} />
 

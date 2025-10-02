@@ -134,25 +134,25 @@ function Footer() {
                         </form>
 
                         <div className="mt-5 flex-wrap items-center gap-2 flex">
-                            <a href="#" aria-label="Follow on LinkedIn" className="p-2 rounded-md hover:bg-slate-50">
+                            <a href="#" aria-label="Follow on LinkedIn" className="p-2 rounded-md hover:bg-slate-50 over:scale-110 hover:-translate-y-1">
                                 <Linkedin className="w-5 h-5" />
                             </a>
-                            <a href="#" aria-label="Follow on Facebook" className="p-2 rounded-md hover:bg-slate-50">
+                            <a href="#" aria-label="Follow on Facebook" className="p-2 rounded-md hover:bg-slate-50 over:scale-110 hover:-translate-y-1">
                                 <Facebook className="w-5 h-5" />
                             </a>
-                            <a href="#" aria-label="Follow on Instagram" className="p-2 rounded-md hover:bg-slate-50">
+                            <a href="#" aria-label="Follow on Instagram" className="p-2 rounded-md hover:bg-slate-50 over:scale-110 hover:-translate-y-1">
                                 <Instagram className="w-5 h-5" />
                             </a>
-                            <a href="#" aria-label="Follow on Twitter" className="p-2 rounded-md hover:bg-slate-50">
+                            <a href="#" aria-label="Follow on Twitter" className="p-2 rounded-md hover:bg-slate-50 over:scale-110 hover:-translate-y-1">
                                 <Youtube className="w-5 h-5" />
                             </a>
-                            <a href="#" aria-label="Follow on Instagram" className="p-2 rounded-md hover:bg-slate-50">
+                            <a href="#" aria-label="Follow on Instagram" className="p-2 rounded-md hover:bg-slate-50 over:scale-110 hover:-translate-y-1">
                                 <Slack className="w-5 h-5" />
                             </a>
-                            <a href="#" aria-label="Follow on Instagram" className="p-2 rounded-md hover:bg-slate-50">
+                            <a href="#" aria-label="Follow on Instagram" className="p-2 rounded-md hover:bg-slate-50 over:scale-110 hover:-translate-y-1">
                                 <Twitter className="w-5 h-5" />
                             </a>
-                            <a href="#" aria-label="Follow on Twitter" className="p-2 rounded-md hover:bg-slate-50">
+                            <a href="#" aria-label="Follow on Twitter" className="p-2 rounded-md hover:bg-slate-50 over:scale-110 hover:-translate-y-1">
                                 <Twitch className="w-5 h-5" />
                             </a>
                         </div>

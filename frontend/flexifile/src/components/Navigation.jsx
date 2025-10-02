@@ -37,7 +37,7 @@ const Navigation = () => {
 
     const navItems = [
         { href: "/", label: "Home" },
-        { href: "/feature", label: "Feature" },
+        { href: "/convert", label: "Convert" },
         { href: "/discover", label: "Discover" },
         { href: "/about", label: "About" }
     ];

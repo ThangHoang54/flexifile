@@ -39,9 +39,11 @@ cd filemorph
 ```bash
 cd backend
 python -m venv vern
-source venv/bin/activate  # (Window: venv\Scrpts\activate)
+source venv/bin/activate  # (Window: venv\Scripts\activate)
 pip install -r requirement.txt
-uvicorn main:app --reload
+python main.py
+uvicorn main:app --reload --port 8001 # (start FastAPI on port 8000)
+
 ```
 ##### Dependencies (requirement.txt)
 ```txt
