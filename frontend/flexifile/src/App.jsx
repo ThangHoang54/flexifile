@@ -25,6 +25,7 @@ const App = () => {
         <Navigation />
         
         <Routes>
+          
           <Route path="*" element={<NotFoundPage />} />
           <Route path="/" element={<HomePage />} />
           <Route path="/convert" element={<ConvertPage />} />

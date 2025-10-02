@@ -55,7 +55,7 @@ const Navigation = () => {
                     </div>
 
                     { /* Desktop Menu */ }
-                    <div className="hidden md:flex space-x-8">
+                    <div className="hidden md:flex space-x-8 text-sm font-medium">
                         { navItems.map((item) => (
                             <Link
                                 key={item.href}
