@@ -3,29 +3,16 @@ import { Menu, X } from "lucide-react"; // icons
 import { Link } from 'react-router-dom'; // navigation
 
 const Navigation = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
+    const toggleMobileMenu = () => {
+        setIsMobileMenuOpen(!isMobileMenuOpen);
+    };
 
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-  };
-
-//   const moveToSection = (href) => {
-//     const element = document.querySelector(href);
-//     if (element) {
-//         const navHeight = 60;
-//         const elementPosition = element.offsetTop - navHeight;
-//         window.scrollTo({
-//             top: elementPosition,
-//             behavior: 'smooth'
-//         });
-//     }
-//     closeMobileMenu(); // Close mobile menu after clicking
-//   };
+    const closeMobileMenu = () => {
+        setIsMobileMenuOpen(false);
+    };
 
     useEffect(() => {
         const handleScroll = () => {

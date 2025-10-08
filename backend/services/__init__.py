@@ -1,3 +1,3 @@
-from .document_utils import convert_pdf_to_docx, convert_docx_to_pdf
+from .document_utils import convert_pdf_to_docx, convert_docx_to_pdf, convert_markdown_to_txt, convert_txt_to_markdown, convert_docx_to_markdown, convert_markdown_to_docx, convert_pdf_to_markdown, convert_markdown_to_pdf, convert_docx_to_txt, convert_txt_to_docx, convert_pdf_to_txt, convert_txt_to_pdf
 
-__all__ = ["convert_pdf_to_docx", "convert_docx_to_pdf"]
+__all__ = ["convert_pdf_to_docx", "convert_docx_to_pdf", "convert_markdown_to_txt", "convert_txt_to_markdown", "convert_docx_to_markdown", "convert_markdown_to_docx", "convert_pdf_to_markdown", "convert_markdown_to_pdf", "convert_docx_to_txt", "convert_txt_to_docx", "convert_pdf_to_txt", "convert_txt_to_pdf"]
