@@ -1,31 +1,27 @@
-import React, { useState } from "react";
+import React from "react";
 
-const Navs = () => {
-  const [active, setActive] = useState("Active"); // track which tab is selected
-
+const Navs = ({ active, onSelect }) => {
   const navItems = [
-    { label: "Active", href: "#" },
-    { label: "Link 1", href: "#" },
-    { label: "Link 2", href: "#" },
-    { label: "Disabled", href: "#", disabled: true }
+    { label: "General", key: "#" },
+    { label: "Document", key: "Document" },
+    { label: "Image", key: "Image" },
+    { label: "Media", key: "Media" },
+    { label: "Archive", key: "Archive" }
   ];
 
   return (
-    <section className="top-16">
-      <nav className="z-40 w-full bg-white">
+    <section className="sticky top-16 bg-white z-40 border-b border-gray-200 shadow-sm">
+      <nav className="w-full">
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex justify-center gap-x-4 py-3">
             {navItems.map((item) => (
               <button
-                key={item.label}
-                disabled={item.disabled}
-                onClick={() => !item.disabled && setActive(item.label)}
+                key={item.key}
+                onClick={() => onSelect(item.key)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
                   ${
-                    item.disabled
-                      ? "text-gray-400 cursor-not-allowed"
-                      : active === item.label
-                      ? "bg-blue-600 text-white shadow-sm"
+                    active === item.key
+                      ? "bg-blue-600 text-white shadow"
                       : "text-gray-600 hover:bg-gray-100 hover:text-blue-600"
                   }
                 `}
