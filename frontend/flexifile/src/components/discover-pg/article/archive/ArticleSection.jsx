@@ -14,65 +14,78 @@ const itemVariants = {
 };
 
 /**
- * Renders the correct media element based on available properties.
- * It checks for 'video' first, then falls back to 'image'.
+ * Converts a standard YouTube URL or ID into a secure embed URL.
+ * @param {string} url - The video URL or ID.
+ * @returns {string|null} The secure YouTube embed URL.
+ */
+const getYouTubeEmbedUrl = (url) => {
+  const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+  const match = url.match(regex);
+  const videoId = match ? match[1] : null;
+
+  if (videoId) {
+    // Using 'embed/' for iframe embedding
+    // 'autoplay=0&controls=1' ensures standard behavior
+    return `https://www.youtube.com/embed/${videoId}?autoplay=0&controls=1`;
+  }
+  return null;
+};
+
+/**
+ * Renders the correct media element (Image, External Video, or External Audio).
+ * Prioritizes external video if section.video is a YouTube URL.
  */
 const renderMediaFigure = (section, itemVariants) => {
-  const mediaSrc = section.video || section.image;
-  if (!mediaSrc) return null; // Return nothing if no media path is provided
+  const videoUrl = section.video;
+  const imageUrl = section.image;
 
-  // Determine if it's an image or a video/audio based on property presence or extension
-  const isVideo = !!section.video;
-  const isAudio = isVideo && mediaSrc.toLowerCase().endsWith('.mp3');
+  // 1. Check for External Video (YouTube)
+  const youtubeEmbedUrl = videoUrl ? getYouTubeEmbedUrl(videoUrl) : null;
 
-  let mediaElement;
-  
-  if (isAudio) {
-    // Render Audio Player (e.g., for MP3)
-    mediaElement = (
-      <audio controls className="w-full h-12">
-        <source src={mediaSrc} type="audio/mpeg" />
-        Your browser does not support the audio element.
-      </audio>
-    );
-  } else if (isVideo) {
-    // Render Video Player (e.g., for MP4, AVI)
-    mediaElement = (
-      <video
-        src={mediaSrc}
-        alt={section.title}
-        controls // Crucial for user interaction
-        poster={section.image} // Use image as a poster if available
-        className="w-full"
-      >
-        {/* Assumes MP4 type for general video */}
-        <source src={mediaSrc} type="video/mp4" /> 
-        Your browser does not support the video tag.
-      </video>
-    );
-  } else {
-    // Render Image (for Documents, Images, Archives)
-    mediaElement = (
-      <img
-        src={mediaSrc}
-        alt={section.title}
-        className="w-full rounded-xl shadow-lg border border-gray-100"
-      />
+  if (youtubeEmbedUrl) {
+    // Renders a responsive YouTube iframe
+    return (
+      <motion.div variants={itemVariants}>
+        <figure className="my-10">
+          {/* 16:9 Aspect Ratio Container for Responsive Video */}
+          <div className="relative pt-[56.25%] w-full rounded-xl shadow-2xl border border-gray-100 overflow-hidden">
+            <iframe
+              className="absolute top-0 left-0 w-full h-full"
+              src={youtubeEmbedUrl}
+              title={`${section.title} video demonstration`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+          <figcaption className="text-center mt-3 text-sm text-gray-500">
+            {section.alt} (via Youtube)
+          </figcaption>
+        </figure>
+      </motion.div>
     );
   }
 
-  return (
-    <motion.div variants={itemVariants}>
-      <figure className="my-10">
-        <div className="w-full rounded-xl shadow-lg border border-gray-100 overflow-hidden bg-gray-900 flex items-center justify-center">
-          {mediaElement}
-        </div>
-        <figcaption className="text-center mt-3 text-sm text-gray-500">
-            {section.alt} 
-        </figcaption>
-      </figure>
-    </motion.div>
-  );
+  // 2. Fallback to Image Display (General purpose)
+  else if (imageUrl) {
+    return (
+      <motion.div variants={itemVariants}>
+        <figure className="my-10">
+          <div className="w-full rounded-xl shadow-lg border border-gray-100 overflow-hidden bg-gray-100 flex items-center justify-center">
+            <img
+              src={imageUrl}
+              alt={section.title}
+              className="w-full"
+            />
+          </div>
+          <figcaption className="text-center mt-3 text-sm text-gray-500">
+            {section.alt}
+          </figcaption>
+        </figure>
+      </motion.div>
+    );
+  }
+
+  return null; // Nothing to render
 };
 
 const ArticleSection = ({ section }) => {
@@ -99,20 +112,21 @@ const ArticleSection = ({ section }) => {
         {section.description.map((p, i) => <p key={i}>{p}</p>)}
       </motion.div>
 
-      {renderMediaFigure(section, itemVariants)} 
+      {/* Renders YouTube iframe or standard image */}
+      {renderMediaFigure(section, itemVariants)}
 
       <motion.div variants={itemVariants} className="p-8 rounded-xl bg-gray-50/70 border">
         <h3 className="font-sans text-xl font-semibold text-gray-800 mb-4">Key Features</h3>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
           {section.features.map((feature, i) => (
             <li key={i} className="flex items-center">
-              <CheckCircle2 className={`w-5 h-5 mr-3 flex-shrink-0 ${section.color}`}/>
+              <CheckCircle2 className={`w-5 h-5 mr-3 flex-shrink-0 ${section.color}`} />
               <span>{feature}</span>
             </li>
           ))}
         </ul>
       </motion.div>
-      
+
       <motion.div variants={itemVariants}>
         <ProsCons pros={section.pros} cons={section.cons} />
       </motion.div>
