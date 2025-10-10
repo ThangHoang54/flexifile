@@ -9,7 +9,7 @@ import NotFoundPage from './pages/NotFoundPage';
 import HomePage from './pages/HomePage';
 import ConvertPage from './pages/ConvertPage';
 import DiscoverPage from './pages/DiscoverPage';
-import AboutPage from './pages/AboutPage';
+import HelpPage from './pages/HelpPage';
 
 import DocumentArticle from './components/discover-pg/DocumentArticle';
 import ImageArticle from './components/discover-pg/ImageArticle';
@@ -35,7 +35,7 @@ const App = () => {
           <Route path="/" element={<HomePage />} />
           <Route path="/convert" element={<ConvertPage />} />
           <Route path="/discover" element={<DiscoverPage />} />
-          <Route path="/about" element={<AboutPage />} />
+          <Route path="/faq" element={<HelpPage />} />
 
           <Route path="/discover/documents" element={<DocumentArticle />} />
           <Route path="/discover/images" element={<ImageArticle />} />
