@@ -26,7 +26,7 @@ const Navigation = () => {
         { href: "/", label: "Home" },
         { href: "/convert", label: "Convert" },
         { href: "/discover", label: "Discover" },
-        { href: "/faq", label: "Help" }
+        { href: "/help", label: "Help" }
     ];
 
     return (
