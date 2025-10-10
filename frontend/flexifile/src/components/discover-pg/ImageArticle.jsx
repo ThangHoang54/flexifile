@@ -48,7 +48,7 @@ const ImageArticle = () => {
           <main className="col-span-12 lg:col-span-9">
             {/* Introduction and Timeline */}
             <section className="mb-16">
-                 <p className="text-xl leading-relaxed text-gray-700 mb-12">The image format you choose dictates the critical balance between visual fidelity** and web performance. Over the past few decades, we've seen an evolution from limited-color standards to modern formats that dramatically speed up page load times.</p>
+                 <p className="text-xl leading-relaxed text-gray-700 mb-12">The image format you choose dictates the critical balance between visual fidelity and web performance. Over the past few decades, we've seen an evolution from limited-color standards to modern formats that dramatically speed up page load times.</p>
                 <p className="text-xl leading-relaxed text-gray-700 mb-12">This journey tracks the four core formats, JPG, PNG, WebP, and GIF, that define how we see and share images on the modern web, helping you pick the right tool for every visual task.</p>
                 <Timeline />
             </section>

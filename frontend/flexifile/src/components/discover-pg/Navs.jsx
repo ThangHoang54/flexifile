@@ -2,11 +2,11 @@ import React from "react";
 
 const Navs = ({ active, onSelect }) => {
   const navItems = [
-    { label: "General", key: "#" },
-    { label: "Document", key: "Document" },
-    { label: "Image", key: "Image" },
-    { label: "Media", key: "Media" },
-    { label: "Archive", key: "Archive" }
+    { label: "General", key: "#", bg: "bg-red-600", text: "hover:text-red-700" },
+    { label: "Document", key: "Document", bg: "bg-blue-600", text: "hover:text-blue-700" },
+    { label: "Image", key: "Image", bg: "bg-orange-600", text: "hover:text-orange-700" },
+    { label: "Media", key: "Media", bg: "bg-green-600", text: "hover:text-green-700" },
+    { label: "Archive", key: "Archive", bg: "bg-gray-600", text: "hover:text-gray-700" }
   ];
 
   return (
@@ -21,8 +21,8 @@ const Navs = ({ active, onSelect }) => {
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
                   ${
                     active === item.key
-                      ? "bg-blue-600 text-white shadow"
-                      : "text-gray-600 hover:bg-gray-100 hover:text-blue-600"
+                      ? `${item.bg} text-white shadow`
+                      : `text-gray-500 hover:bg-gray-100 ${item.text}`
                   }
                 `}
               >
