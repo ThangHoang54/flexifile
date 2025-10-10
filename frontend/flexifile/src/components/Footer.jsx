@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Mail, Linkedin, Facebook, Twitter, Instagram, Twitch, Slack, Youtube } from "lucide-react";
 import { motion } from "framer-motion";
+import { sendWelcomeEmail } from "../hooks/emailJS"
 
 
 function Footer() {
@@ -18,9 +19,10 @@ function Footer() {
             return;
         }
         setStatus("loading");
-        // This is a placeholder — replace with real API call
+        
         try {
             await new Promise((r) => setTimeout(r, 700));
+            await sendWelcomeEmail(email); // send welcome mail to user
             setStatus("success");
             setEmail("");
         } catch (err) {
@@ -61,7 +63,7 @@ function Footer() {
                         </div>
 
                         <p className="mt-6 text-sm text-slate-500">
-                            Convert documents, images, audio and video quickly and securely. Files auto deleted after 30 minutes.
+                            Convert documents, images, audio and video quickly and securely. Files auto deleted after user downloads it.
                         </p>
 
                     </div>
@@ -127,7 +129,7 @@ function Footer() {
                             </div>
 
                             <div className="mt-2 min-h-[1.25rem] text-sm">
-                                {status === "success" && <p className="text-green-600">Thanks — you’re subscribed.</p>}
+                                {status === "success" && <p className="text-green-600">Thanks — please check your mail.</p>}
                                 {status === "error" && <p className="text-rose-600">Please enter a valid email address.</p>}
                                 {status === "loading" && <p className="text-slate-500">Subscribing…</p>}
                             </div>
