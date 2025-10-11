@@ -1,5 +1,6 @@
-import React from 'react'
-import { partnersData } from '../../data/partners'
+import React from 'react';
+import { partnersData } from '../../data/partners';
+import { motion } from 'framer-motion';
 
 const Partners = ({ hasAnimated }) => {
     return (
@@ -8,21 +9,32 @@ const Partners = ({ hasAnimated }) => {
             <div className="absolute inset-0 overflow-hidden">
                 <div className="absolute top-1/2 left-1/3 transform -translate-x-1/2 -translate-y-1/2 w-78 h-45 bg-gradient-to-br from-gray-400 to-blue-600 rounded-full opacity-5 blur-3xl animate-pulse delay-500"></div>
             </div>
-            <div className={`mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 container ${hasAnimated.partners ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-0'}`} id="partners">
-                {/* Greeting
-                    <div className="mb-4 mt-4 mt-">
-                        <span className="inline-block px-4 py-2 bg-black text-white rounded-full text-sm font-medium animate-fade-in">
-                            {partnersData.greeting}
-                        </span>
-                    </div> */}
-                {/* Name */}
-                <h2 className="text-4xl font-bold mb-8 text-center mt-8">
-                    {partnersData.name}
-                </h2>
-                {/* Description */}
-                <p className="text-x text-gray-700 mb-12 max-w-2xl mx-auto text-center">
-                    {partnersData.description}
-                </p>
+            <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 container relative mt-8 ${hasAnimated.partners ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-0'}`} id="partners">
+                 {/* Header Section */}
+                <motion.div 
+                    className="text-center mb-16"
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={hasAnimated.partners ? { opacity: 1, y: 0 } : {}}
+                    transition={{ duration: 0.6 }}
+                >
+                    <motion.div
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-full text-sm font-medium mb-6 shadow-lg"
+                        initial={{ scale: 0.8, opacity: 0 }}
+                        animate={hasAnimated.partners ? { scale: 1, opacity: 1 } : {}}
+                        transition={{ duration: 0.5, delay: 0.2 }}
+                    >
+                        <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        <span>Trusted Partners</span>
+                    </motion.div>
+                    {/* Name */}
+                    <h2 className="text-4xl font-bold mb-8 text-center mt-8">
+                        {partnersData.name}
+                    </h2>
+                    {/* Description */}
+                    <p className="text-x text-gray-700 mb-12 max-w-2xl mx-auto text-center">
+                        {partnersData.description}
+                    </p>
+                </motion.div>
 
                 {/* Logos Grid */}
                 <div className="w-full mx-auto max-w-6xl relative px-6">

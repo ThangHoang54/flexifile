@@ -4,9 +4,9 @@ import internxt from '../assets/partners/internxt.jpg';
 import adobe from '../assets/partners/adobe.jpg';
 
 export const partnersData = {
-    greeting: "Trusted By",
-    name: "Our Partners", 
-    description: "We work with the best partners",
+    greeting: "Trusted Partners",
+    name: "Trusted by Industry Leaders", 
+    description: "Join thousands of companies who trust FlexiFile for their file conversion needs. Fast, secure, and reliable.",
     partner: [
         { name: "CloudConvert", logo: cloudConvert, url: "https://cloudconvert.com/", description: "A versatile online file conversion service that supports over 200 formats with secure, high-quality processing." },
         { name: "PDF Candy", logo: pdfCandy, url: "https://pdfcandy.com/", description: "An all-in-one PDF toolkit offering free tools to convert, merge, split, compress, and edit PDF documents." },

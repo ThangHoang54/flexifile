@@ -65,7 +65,7 @@ const Hero = ({ hasAnimated }) => {
     }, [target]);
     
     const scrollToReview = () => {
-        document.getElementById('review').scrollIntoView( { behavior: 'smooth' });
+        document.getElementById('feature').scrollIntoView( { behavior: 'smooth' });
     };
 
     return (

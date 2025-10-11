@@ -58,7 +58,7 @@ function Footer() {
                         </div>
 
                         <p className="text-slate-600 leading-relaxed mb-6 max-w-md">
-                            Convert documents, images, audio, and video instantly with complete privacy. 
+                            Convert documents, images, audio, video and archive instantly with complete privacy. 
                             No watermarks, no paywalls, no compromises.
                         </p>
 

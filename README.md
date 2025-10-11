@@ -6,13 +6,17 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 
 ___
 
-## ✨ Features
-- 📃 **Documents**: Convert between DOCX <-> PDF <-> TXT <-> Markdown
-- 🖼️ **Images**: JPG <-> PNG <-> WebP <-> GIF
-- 🎶 **Audio/Video**: MP4 <-> MP3, AVI <-> MP4
-- 📦 **Archives**: ZIP <-> TAR <-> GZ
-- 🔏 **Privacy**: Files are auto-deleted after 30 minutes
-- ♾️ **Fast & Free**: No login, no ads, no watermarks
+## ✨ Features - What user can do ?
+
+- 📂 **Convert Files Instantly** — Upload and convert between DOCX, PDF, TXT, and Markdown formats.  
+- 🖼️ **Transform Images Easily** — Change image types like JPG, PNG, WebP, and GIF with just one click.  
+- 🎧 **Convert Media Files** — Turn MP4 into MP3 or switch between AVI and MP4 seamlessly.  
+- 🧭 **Discover Useful Articles** — Explore long-form content that explains supported formats, best practices, and conversion tips.  
+- 📬 **Subscribe for Updates** — Receive a warm welcome email and stay informed with FlexiFile’s latest features.  
+- ❓ **Find Quick Answers** — Browse the FAQ page to solve common questions and learn how to make the most of FlexiFile.  
+- 🔒 **Enjoy Secure & Temporary Storage** — Your uploaded files are automatically deleted after 30 minutes to ensure privacy.  
+- ⚡ **Experience a Fast & Ad-Free Platform** — No login, no distractions — just smooth, efficient file conversion.
+
 ___
 
 ## 🛠️ Teck Stack
@@ -24,6 +28,12 @@ ___
   - [ImageMagic]() / [Pillow]() -> Image conversions
   - [FFmeg]() -> Audio/Video conversions
   - Python built-in `zipfile`,`tarfile`, `gzip` -> Archives
+
+<p align="center">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=react,tailwindcss,js,fastapi,python"/>
+  </a>
+</p>
 
 ___
 
@@ -67,6 +77,11 @@ npm run dev
 ```
 ___
 
+> **Tip:**  
+> In **Vite + React**, environment variables must:
+> - Begin with `VITE_`
+> - Be accessed using the **exact same names** inside `import.meta.env`
+
 ## Deployed Web URL
 
 ___
@@ -77,12 +92,13 @@ ___
 
 ___
 
-## 🔄 Usage
-1. Open app in browser.
-2. Choose target format.
-3. Upload file (drag and drop or select).
-4. Start and wait for conversion.
-5. Download converted file.
+## 🔄 How to Use FlexiFile
+
+1. **Open** the FlexiFile web app in your browser.  
+2. **Select** the target format you want to convert to.  
+3. **Upload** your file — simply drag and drop, or click to select from your device.  
+4. **Start** the conversion and wait a few moments while FlexiFile processes your file.  
+5. **Download** the converted file instantly once it’s ready. 
 ___
 
 ## 🙌 Acknowledgements
