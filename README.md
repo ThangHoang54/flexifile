@@ -86,13 +86,13 @@ npm run dev
 To enable email functionality (e.g., sending a welcome email after subscription), you must set up your own EmailJS credentials.
 
 **Step 1** — Create a .env file
-Create a file named `.env` in the root directory (outside the `frontend` folder), then add the following:
+Create a file named `.env` in the root directory (inside the `frontend/flexifile/` folder, outside the `src` folder), then add the following:
 ```.env
 VITE_EMAIL_JS_PUBLIC_KEY=your_public_key_here
 VITE_EMAILJS_SERVICE_ID=your_service_id_here
 VITE_EMAILJS_TEMPLATE_ID=your_template_id_here
 ```
-**Step 2** — Connect Keys in `frontend/flexifilehooks/emailJS.js`
+**Step 2** — Connect Keys in `frontend/flexifile/src/hooks/emailJS.js`
 Make sure these environment variables are correctly referenced in the file on line 4 :
 
 ```javascript
