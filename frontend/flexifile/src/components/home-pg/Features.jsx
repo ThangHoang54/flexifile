@@ -218,7 +218,7 @@ const Features = () => {
                     transition={{ duration: 0.6, delay: 0.4 }}
                 >
                     <p className="text-slate-600 mb-6">
-                        Need something specific? We support 50+ file formats.
+                        Need something specific? We support 25+ file formats.
                     </p>
                     <motion.button
                         className="inline-flex items-center gap-3 px-8 py-4 bg-slate-900 text-white rounded-xl font-semibold shadow-xl hover:shadow-2xl transition-all duration-300"

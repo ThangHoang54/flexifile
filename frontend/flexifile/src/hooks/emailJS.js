@@ -1,7 +1,7 @@
 import emailjs from "@emailjs/browser";
 
 // Initialize EmailJS with your public key
-emailjs.init(import.meta.env.VITE_EMAIL_JS_PUBLIC_KEY); // Replace with your actual EmailJS public key
+emailjs.init(import.meta.env.VITE_EMAIL_JS_PUBLIC_KEY); // Replace with your actual EmailJS public key in .env
 
 // Function to send welcome email directly to the subscriber
 export async function sendWelcomeEmail(userEmail) {
