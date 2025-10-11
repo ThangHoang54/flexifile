@@ -1,5 +1,7 @@
 import React from 'react';
 import { testimonialsData } from '../../data/testimonial';
+import { motion } from 'framer-motion';
+import { Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const Testimonial = ({ hasAnimated }) => {
 
@@ -32,17 +34,21 @@ const Testimonial = ({ hasAnimated }) => {
       </div>
       <div className={`marquee-row w-full mx-auto max-w-5xl overflow-hidden relative ${hasAnimated.testimonial ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-0'}`} id='testimonial'>
         <div className="absolute left-0 top-0 h-full w-12 z-10 pointer-events-none bg-gradient-to-r from-white to-transparent"></div>
-        {/* Greeting
+        {/* Greeting */}
         <div className="mb-4 text-center">
-          <span className="inline-block px-4 py-2 bg-black text-white rounded-full text-sm font-medium animate-fade-in">
-            Words from Others
+          <span className="inline-flex px-4 py-2 bg-black text-white rounded-full text-sm font-medium animate-fade-in gap-2">
+            <Star className="w-4 h-4 text-yellow-300 fill-yellow-300" />
+            <span>Trusted by Thousands</span>
           </span>
-        </div> */}
+        </div>
         {/* Name */}
-        <h2 className="mt-16 text-4xl font-bold mb-8 text-center">What People Says</h2>
+        <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900 text-center">
+          What People Say
+        </h2>
         {/* Description */}
-        <p className="text-x text-gray-700 mb-12 max-w-2xl mx-auto text-center">
-          Here's what others have to say about us.
+
+        <p className="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          Join thousands of satisfied users who trust FlexiFile for their daily file conversions.
         </p>
         {/* People Feedback Card */}
         <div className="marquee-inner flex transform-gpu min-w-[200%] pt-10 pb-5">
