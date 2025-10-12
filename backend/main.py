@@ -16,10 +16,8 @@ app.add_middleware(
 
 app.include_router(router_document, prefix="/convert")
 
-# @app.get("/root")
-# async def read_root() -> dict:
-#     return {"message": "Welcome to your todo list."}
-
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=8001, reload=True)
+    import os
+    port = int(os.environ.get("PORT",8001)) # use platform port or default 8001
+    uvicorn.run("main:app", host="0.0.0.0", port=port, reload=True)
