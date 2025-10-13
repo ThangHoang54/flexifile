@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from "lucide-react"; // icons
-import { Link } from 'react-router-dom'; // navigation
+import { Menu, X, Home, RefreshCw, Compass, HelpCircle } from "lucide-react";
+import { Link } from 'react-router-dom';
 
 const Navigation = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const [activeNav, setActiveNav] = useState("Home");
 
     const toggleMobileMenu = () => {
         setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -23,57 +24,118 @@ const Navigation = () => {
     }, []);
 
     const navItems = [
-        { href: "/", label: "Home" },
-        { href: "/convert", label: "Convert" },
-        { href: "/discover", label: "Discover" },
-        { href: "/help", label: "Help" }
+        { href: "/", label: "Home", icon: Home },
+        { href: "/convert", label: "Convert", icon: RefreshCw },
+        { href: "/discover", label: "Discover", icon: Compass },
+        { href: "/help", label: "Help", icon: HelpCircle }
     ];
 
+    const handleNavClick = (label) => {
+        setActiveNav(label);
+        closeMobileMenu();
+    };
+
     return (
-        <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm' : 'bg-transparent'}`}>
-            <div className="max-w-6xl mx-auto px-6 py-4">
+        <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+            isScrolled 
+                ? 'bg-white/95 backdrop-blur-lg shadow-sm' 
+                : 'bg-white/90 backdrop-blur-md'
+        }`}>
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3">
                 <div className="flex justify-between items-center">
-                    <div className={`text-xl font-bold transition-colors cursor-pointer hover:opacity-80 inline-flex gap-3 ${isScrolled ? 'text-black' : 'text-black'}`} onClick={() => window.scrollTo({
-                        top: 0,
-                        behavior: 'smooth'
-                    })}>
-                         <img className="h-8 w-8 object-contain" src='../FlexiFile-Logo.png'></img>
-                        FlexiFile
+                    {/* Logo - Compact */}
+                    <Link 
+                        to="/"
+                        className="group flex items-center gap-2 cursor-pointer"
+                        onClick={() => handleNavClick("Home")}
+                    >
+                        <div className="w-7 h-7 bg-gray rounded-lg flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-12">
+                            <img src='../FlexiFile-Logo.png'/>
+                        </div>
+                        <span className="text-lg font-bold text-black transition-all duration-300 group-hover:tracking-wider">
+                            FlexiFile
+                        </span>
+                    </Link>
+
+                    {/* Desktop Menu - Compact & Sleek */}
+                    <div className="hidden md:flex items-center px-1 py-1 rounded-full bg-black/5 backdrop-blur-sm">
+                        <div className="flex items-center gap-1">
+                            {navItems.map((item) => {
+                                const Icon = item.icon;
+                                const isActive = activeNav === item.label;
+                                
+                                return (
+                                    <Link
+                                        key={item.href}
+                                        to={item.href}
+                                        onClick={() => handleNavClick(item.label)}
+                                        className={`
+                                            relative px-4 py-2 text-xs font-semibold rounded-full
+                                            flex items-center gap-1.5 transition-all duration-300
+                                            group
+                                            ${isActive 
+                                                ? 'text-white bg-black shadow-md' 
+                                                : 'text-gray-600 hover:text-black hover:bg-white/80'
+                                            }
+                                        `}
+                                    >
+                                        <Icon 
+                                            size={14} 
+                                            className={`transition-transform duration-300 ${
+                                                isActive ? 'rotate-12' : 'group-hover:scale-110'
+                                            }`} 
+                                        />
+                                        <span>{item.label}</span>
+                                    </Link>
+                                );
+                            })}
+                        </div>
                     </div>
 
-                    { /* Desktop Menu */ }
-                    <div className="hidden md:flex space-x-8 text-sm font-medium">
-                        { navItems.map((item) => (
-                            <Link
-                                key={item.href}
-                                to={item.href}
-                                className={`transition-colors ${
-                                    isScrolled ? "text-gray-600 hover:text-black" : "text-gray-700 hover:text-black"
-                                }`}
-                                >
-                                {item.label}
-                            </Link>
-                        ))}
-                    </div>
-
-                    { /* Mobile Men Button */}
-                    <button onClick={toggleMobileMenu} className={`md:hidden p-2 transition-colors cursor-pointer ${isScrolled ? 'text-gray-600 hover:text-black' : 'text-gray-700 hover:text-black'}`}>
-                        {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                    {/* Mobile Menu Button - Compact */}
+                    <button 
+                        onClick={toggleMobileMenu} 
+                        className="md:hidden p-2 text-gray-700 hover:text-black hover:bg-black/5 rounded-lg transition-all duration-300"
+                        aria-label="Toggle menu"
+                    >
+                        {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                     </button>
                 </div>
 
-                { /* Mobile Menu */}
-                <div className={`md:hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'max-h-64 opacity-100 mt-4' : 'max-h-0 opacity-0 overflow-hidden'}`}> 
-                    <div className="bg-white border border-gray-100 rounded-lg shadow-lg p-4 space-y-4">
-                        {navItems.map((item) => (
-                            <Link
-                                key={item.href}
-                                to={item.href}
-                                className="block transition-colors text-gray-600 hover:text-black py-2"
+                {/* Mobile Menu - Compact */}
+                <div className={`md:hidden transition-all duration-300 ease-out ${
+                    isMobileMenuOpen 
+                        ? 'max-h-64 opacity-100 mt-3' 
+                        : 'max-h-0 opacity-0 overflow-hidden'
+                }`}> 
+                    <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-3 space-y-1">
+                        {navItems.map((item, index) => {
+                            const Icon = item.icon;
+                            const isActive = activeNav === item.label;
+                            
+                            return (
+                                <Link
+                                    key={item.href}
+                                    to={item.href}
+                                    onClick={() => handleNavClick(item.label)}
+                                    className={`
+                                        flex items-center gap-2.5 px-3 py-2 rounded-lg
+                                        font-medium text-sm transition-all duration-300
+                                        ${isActive 
+                                            ? 'text-black bg-black/5' 
+                                            : 'text-gray-700 hover:text-black hover:bg-gray-50'
+                                        }
+                                    `}
+                                    style={{ 
+                                        animationDelay: `${index * 40}ms`,
+                                        animation: isMobileMenuOpen ? 'slideIn 0.25s ease-out forwards' : 'none'
+                                    }}
                                 >
-                                {item.label}
-                            </Link>
-                        ))}
+                                    <Icon size={16} />
+                                    <span>{item.label}</span>
+                                </Link>
+                            );
+                        })}
                     </div>
                 </div>
             </div>

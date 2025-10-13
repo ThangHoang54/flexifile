@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Mail, Linkedin, Facebook, Twitter, Instagram, Youtube, Github } from "lucide-react";
+import { Mail, Linkedin, Twitter, Instagram, Youtube, Github } from "lucide-react";
 import { motion } from "framer-motion";
 import { sendWelcomeEmail } from "../hooks/emailJS"
 
@@ -37,34 +37,39 @@ function Footer() {
     }, [status]);
 
     return (
-        <footer className="bg-gradient-to-b from-white to-slate-50 border-t border-slate-200 w-full">
-            <div className="max-w-7xl mx-auto px-6 py-12 lg:py-16">
+        <footer className="bg-white border-t border-gray-100 w-full">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8"
+                    className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-6"
                 >
-                    {/* Brand Section - Enhanced */}
-                    <div className="lg:col-span-5">
-                        <div className="flex items-center gap-3 mb-4">
-                            <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-lg">
-                                <img src="/FlexiFile-Logo.png" alt="FlexiFile" className="w-10 h-10 object-contain rounded" aria-hidden="true"/>
+                    {/* Brand Section - Compact */}
+                    <div className="md:col-span-4">
+                        <div className="flex items-center gap-2 mb-3">
+                            <div className="w-7 h-7 rounded-lg flex items-center justify-center shadow-md">
+                                <img 
+                                    src="/FlexiFile-Logo.png" 
+                                    alt="FlexiFile" 
+                                    className="w-6 h-6 object-contain rounded"
+                                    aria-hidden="true"
+                                />
                             </div>
                             <div>
-                                <h3 className="text-2xl font-bold text-slate-900 tracking-tight">FlexiFile</h3>
-                                <p className="text-xs text-slate-500 font-medium">Fast. Private. Free.</p>
+                                <h3 className="text-lg font-bold text-black tracking-tight">FlexiFile</h3>
+                                <p className="text-[10px] text-gray-500 font-medium">Fast. Private. Free.</p>
                             </div>
                         </div>
 
-                        <p className="text-slate-600 leading-relaxed mb-6 max-w-md">
+                        <p className="text-xs text-gray-600 leading-relaxed mb-4 max-w-sm">
                             Convert documents, images, audio, video and archive instantly with complete privacy. 
                             No watermarks, no paywalls, no compromises.
                         </p>
 
-                        {/* Social Links - Redesigned */}
-                        <div className="flex items-center gap-2">
-                            <span className="text-xs font-medium text-slate-500 mr-2">Follow us</span>
+                        {/* Social Links - Compact with animations */}
+                        <div className="flex items-center gap-1.5">
+                            <span className="text-[10px] font-medium text-gray-500 mr-1">Follow us</span>
                             {[
                                 { icon: Twitter, label: "Twitter" },
                                 { icon: Linkedin, label: "LinkedIn" },
@@ -76,26 +81,26 @@ function Footer() {
                                     key={label}
                                     href="#"
                                     aria-label={`Follow on ${label}`}
-                                    className="w-9 h-9 rounded-lg bg-white border border-slate-200 hover:border-slate-900 hover:bg-slate-900 hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-110 hover:shadow-md group"
+                                    className="w-7 h-7 rounded-lg bg-white border border-gray-200 hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-110 hover:shadow-md group"
                                 >
-                                    <Icon className="w-4 h-4 text-slate-600 group-hover:text-white transition-colors" />
+                                    <Icon className="w-3.5 h-3.5 text-gray-600 group-hover:text-white transition-colors" />
                                 </a>
                             ))}
                         </div>
                     </div>
 
-                    {/* Navigation - Simplified for 4 pages */}
-                    <nav className="lg:col-span-4 grid grid-cols-2 gap-8">
+                    {/* Navigation - Compact with hover animations */}
+                    <nav className="md:col-span-5 grid grid-cols-2 gap-6">
                         <div>
-                            <h4 className="text-sm font-semibold text-slate-900 mb-4 uppercase tracking-wider">Navigate</h4>
-                            <ul className="space-y-3">
+                            <h4 className="text-xs font-semibold text-black mb-3 uppercase tracking-wider">Navigate</h4>
+                            <ul className="space-y-2">
                                 {["Home", "Convert", "Discover", "Help"].map((item) => (
                                     <li key={item}>
                                         <a 
-                                            href={`${item.toLowerCase()}`} 
-                                            className="text-slate-600 hover:text-slate-900 transition-colors text-sm font-medium flex items-center gap-2 group"
+                                            href={(item === "Home") ? "/" : `${item.toLowerCase()}`}
+                                            className="text-xs text-gray-600 hover:text-black transition-colors font-medium flex items-center gap-2 group"
                                         >
-                                            <span className="w-0 h-0.5 bg-slate-900 group-hover:w-4 transition-all duration-300"></span>
+                                            <span className="w-0 h-0.5 bg-black group-hover:w-3 transition-all duration-300"></span>
                                             {item}
                                         </a>
                                     </li>
@@ -104,15 +109,15 @@ function Footer() {
                         </div>
 
                         <div>
-                            <h4 className="text-sm font-semibold text-slate-900 mb-4 uppercase tracking-wider">Support</h4>
-                            <ul className="space-y-3">
+                            <h4 className="text-xs font-semibold text-black mb-3 uppercase tracking-wider">Support</h4>
+                            <ul className="space-y-2">
                                 {["Documentation", "FAQ", "Contact", "Status"].map((item) => (
                                     <li key={item}>
                                         <a 
                                             href="#" 
-                                            className="text-slate-600 hover:text-slate-900 transition-colors text-sm font-medium flex items-center gap-2 group"
+                                            className="text-xs text-gray-600 hover:text-black transition-colors font-medium flex items-center gap-2 group"
                                         >
-                                            <span className="w-0 h-0.5 bg-slate-900 group-hover:w-4 transition-all duration-300"></span>
+                                            <span className="w-0 h-0.5 bg-black group-hover:w-3 transition-all duration-300"></span>
                                             {item}
                                         </a>
                                     </li>
@@ -121,15 +126,15 @@ function Footer() {
                         </div>
                     </nav>
 
-                    {/* Newsletter - Enhanced */}
-                    <div className="lg:col-span-3">
-                        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
-                            <h4 className="text-lg font-semibold text-slate-900 mb-2">Stay Updated</h4>
-                            <p className="text-sm text-slate-600 mb-4">
+                    {/* Newsletter - Compact with enhanced styling */}
+                    <div className="md:col-span-3">
+                        <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm hover:shadow-md transition-shadow">
+                            <h4 className="text-sm font-semibold text-black mb-1.5">Stay Updated</h4>
+                            <p className="text-xs text-gray-600 mb-3">
                                 Get tips, updates, and exclusive features.
                             </p>
 
-                            <div className="space-y-3">
+                            <div className="space-y-2">
                                 <div className="relative">
                                     <input
                                         id="footer-email"
@@ -137,7 +142,7 @@ function Footer() {
                                         value={email}
                                         onChange={(e) => { setEmail(e.target.value); setStatus(null); }}
                                         placeholder="your@email.com"
-                                        className="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition-all"
+                                        className="w-full rounded-lg border border-gray-200 px-3 py-2 text-xs placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all"
                                         aria-invalid={status === "error"}
                                     />
                                 </div>
@@ -146,19 +151,19 @@ function Footer() {
                                     type="button"
                                     onClick={handleSubscribe}
                                     disabled={status === "loading"}
-                                    className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md"
+                                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-black px-3 py-2 text-xs font-semibold text-white hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md"
                                     aria-label="Subscribe to newsletter"
                                 >
-                                    <Mail className="w-4 h-4" />
+                                    <Mail className="w-3.5 h-3.5" />
                                     <span>{status === "loading" ? "Subscribing..." : "Subscribe"}</span>
                                 </button>
 
-                                <div className="min-h-[1.25rem]">
+                                <div className="min-h-[1rem]">
                                     {status === "success" && (
                                         <motion.p 
                                             initial={{ opacity: 0, y: -10 }}
                                             animate={{ opacity: 1, y: 0 }}
-                                            className="text-xs text-green-600 font-medium"
+                                            className="text-[10px] text-green-600 font-medium"
                                         >
                                             ✓ Check your inbox for confirmation
                                         </motion.p>
@@ -167,7 +172,7 @@ function Footer() {
                                         <motion.p 
                                             initial={{ opacity: 0, y: -10 }}
                                             animate={{ opacity: 1, y: 0 }}
-                                            className="text-xs text-rose-600 font-medium"
+                                            className="text-[10px] text-red-600 font-medium"
                                         >
                                             Please enter a valid email
                                         </motion.p>
@@ -178,20 +183,20 @@ function Footer() {
                     </div>
                 </motion.div>
 
-                {/* Bottom Bar - Cleaner */}
-                <div className="mt-12 pt-4 border-t border-gray-100 sm:mx-auto lg:my-8 dark:border-gray-700">
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-                        <p className="text-sm text-slate-500">
+                {/* Bottom Bar - Compact */}
+                <div className="pt-4 border-t border-gray-100">
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <p className="text-xs text-gray-500">
                             ©2025 - {new Date().getFullYear()} FlexiFile. All rights reserved.
                         </p>
 
-                        <div className="flex items-center gap-6">
+                        <div className="flex items-center gap-4">
                             {["Privacy", "Terms", "Security"].map((item, idx) => (
                                 <React.Fragment key={item}>
-                                    {idx > 0 && <span className="text-slate-300">•</span>}
+                                    {idx > 0 && <span className="text-gray-300">•</span>}
                                     <a 
                                         href="#" 
-                                        className="text-sm text-slate-600 hover:text-slate-900 transition-colors font-medium"
+                                        className="text-xs text-gray-600 hover:text-black transition-colors font-medium"
                                     >
                                         {item}
                                     </a>

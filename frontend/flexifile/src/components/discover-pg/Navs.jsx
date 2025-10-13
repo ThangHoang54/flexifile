@@ -1,34 +1,93 @@
-import React from "react";
+import React, { useState } from "react";
+import { FileText, Image, Film, Archive, Sparkles } from "lucide-react";
 
 const Navs = ({ active, onSelect }) => {
   const navItems = [
-    { label: "General", key: "#", bg: "bg-red-600", text: "hover:text-red-700" },
-    { label: "Document", key: "Document", bg: "bg-blue-600", text: "hover:text-blue-700" },
-    { label: "Image", key: "Image", bg: "bg-orange-600", text: "hover:text-orange-700" },
-    { label: "Media", key: "Media", bg: "bg-green-600", text: "hover:text-green-700" },
-    { label: "Archive", key: "Archive", bg: "bg-gray-600", text: "hover:text-gray-700" }
+    { 
+      label: "General", 
+      key: "#", 
+      icon: Sparkles,
+      bg: "bg-gradient-to-r from-red-500 to-red-600", 
+      border: "border-red-500",
+      text: "text-red-600",
+      hover: "hover:bg-red-50"
+    },
+    { 
+      label: "Document", 
+      key: "Document", 
+      icon: FileText,
+      bg: "bg-gradient-to-r from-blue-500 to-blue-600", 
+      border: "border-blue-500",
+      text: "text-blue-600",
+      hover: "hover:bg-blue-50"
+    },
+    { 
+      label: "Image", 
+      key: "Image", 
+      icon: Image,
+      bg: "bg-gradient-to-r from-orange-500 to-orange-600", 
+      border: "border-orange-500",
+      text: "text-orange-600",
+      hover: "hover:bg-orange-50"
+    },
+    { 
+      label: "Media", 
+      key: "Media", 
+      icon: Film,
+      bg: "bg-gradient-to-r from-green-500 to-green-600", 
+      border: "border-green-500",
+      text: "text-green-600",
+      hover: "hover:bg-green-50"
+    },
+    { 
+      label: "Archive", 
+      key: "Archive", 
+      icon: Archive,
+      bg: "bg-gradient-to-r from-gray-600 to-gray-700", 
+      border: "border-gray-600",
+      text: "text-gray-600",
+      hover: "hover:bg-gray-50"
+    }
   ];
 
   return (
-    <section className="sticky top-16 bg-white z-40 border-b border-gray-200 shadow-sm">
+    <section className="sticky top-16 bg-white/95 backdrop-blur-md z-40 border-b border-gray-100 shadow-sm">
       <nav className="w-full">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex justify-center gap-x-4 py-3">
-            {navItems.map((item) => (
-              <button
-                key={item.key}
-                onClick={() => onSelect(item.key)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
-                  ${
-                    active === item.key
-                      ? `${item.bg} text-white shadow`
-                      : `text-gray-500 hover:bg-gray-100 ${item.text}`
-                  }
-                `}
-              >
-                {item.label}
-              </button>
-            ))}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="flex justify-center items-center gap-2 py-2.5 overflow-x-auto scrollbar-hide">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = active === item.key;
+              
+              return (
+                <button
+                  key={item.key}
+                  onClick={() => onSelect(item.key)}
+                  className={`
+                    group relative px-4 py-2 rounded-full text-xs font-semibold
+                    transition-all duration-300 flex items-center gap-2
+                    whitespace-nowrap
+                    ${isActive 
+                      ? `${item.bg} text-white shadow-lg scale-105 border-2 border-white` 
+                      : `${item.text} ${item.hover} border-2 ${item.border} border-opacity-0 hover:border-opacity-20`
+                    }
+                  `}
+                >
+                  <Icon 
+                    size={14} 
+                    className={`transition-transform duration-300 ${
+                      isActive ? 'scale-110 rotate-12' : 'group-hover:scale-110'
+                    }`}
+                  />
+                  <span className="relative">
+                    {item.label}
+                    {isActive && (
+                      <span className="absolute -top-1 -right-1 w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+                    )}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </nav>

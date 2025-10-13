@@ -18,20 +18,20 @@ const Partners = ({ hasAnimated }) => {
                     transition={{ duration: 0.6 }}
                 >
                     <motion.div
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-full text-sm font-medium mb-6 shadow-lg"
+                        className="inline-flex px-4 py-1.5 bg-black text-white rounded-full text-xs font-semibold mb-3 gap-1.5"
                         initial={{ scale: 0.8, opacity: 0 }}
                         animate={hasAnimated.partners ? { scale: 1, opacity: 1 } : {}}
                         transition={{ duration: 0.5, delay: 0.2 }}
                     >
-                        <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        <span className="w-2 h-2 bg-green-5C00 rounded-full animate-pulse"></span>
                         <span>Trusted Partners</span>
                     </motion.div>
                     {/* Name */}
-                    <h2 className="text-4xl font-bold mb-8 text-center mt-8">
+                    <h2 className="text-3xl md:text-4xl font-bold mb-3 text-center mt-8">
                         {partnersData.name}
                     </h2>
                     {/* Description */}
-                    <p className="text-x text-gray-700 mb-12 max-w-2xl mx-auto text-center">
+                    <p className="text-sm text-slate-600 mb-12 mx-auto text-center">
                         {partnersData.description}
                     </p>
                 </motion.div>

@@ -24,7 +24,7 @@ const Testimonial = ({ hasAnimated }) => {
   );
 
   return (
-    <section id='review' className="relative mb-8">
+    <section id='review' className="relative mb-8 bg-gradient-to-b from-white to-slate-50">
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden flex items-center justify-center">
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-70 h-70 bg-gradient-to-br from-pink-400 to-red-600 
@@ -36,22 +36,28 @@ const Testimonial = ({ hasAnimated }) => {
         <div className="absolute left-0 top-0 h-full w-12 z-10 pointer-events-none bg-gradient-to-r from-white to-transparent"></div>
         {/* Greeting */}
         <div className="mb-4 text-center">
-          <span className="inline-flex px-4 py-2 bg-black text-white rounded-full text-sm font-medium animate-fade-in gap-2">
-            <Star className="w-4 h-4 text-yellow-300 fill-yellow-300" />
+           <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+            className="inline-flex px-4 py-1.5 bg-black text-white rounded-full text-xs font-semibold mb-3 gap-1.5"
+          >
+            <Star className="w-3.5 h-3.5 text-yellow-300 fill-yellow-300" />
             <span>Trusted by Thousands</span>
-          </span>
+          </motion.div>
         </div>
         {/* Name */}
-        <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-900 text-center">
+        <h2 className="text-3xl md:text-4xl font-bold mb-3 text-slate-900 text-center">
           What People Say
         </h2>
         {/* Description */}
 
-        <p className="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-sm text-slate-600 max-w-xl mx-auto">
           Join thousands of satisfied users who trust FlexiFile for their daily file conversions.
         </p>
         {/* People Feedback Card */}
-        <div className="marquee-inner flex transform-gpu min-w-[200%] pt-10 pb-5">
+        <div className="marquee-inner flex transform-gpu min-w-[200%] pt-10 mb-5">
           {[...testimonialsData, ...testimonialsData].map((card, index) => (
             <CreateCard key={index} card={card} />
           ))}
