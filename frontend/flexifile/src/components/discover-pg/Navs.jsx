@@ -51,7 +51,7 @@ const Navs = ({ active, onSelect }) => {
   ];
 
   return (
-    <section className="sticky top-16 bg-white/95 backdrop-blur-md z-40 border-b border-gray-100 shadow-sm">
+    <section className="sticky top-16 bg-gray-100 backdrop-blur-md z-40 shadow-sm">
       <nav className="w-full">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex justify-center items-center gap-2 py-2.5 overflow-x-auto scrollbar-hide">

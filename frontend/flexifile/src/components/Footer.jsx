@@ -37,7 +37,7 @@ function Footer() {
     }, [status]);
 
     return (
-        <footer className="bg-white border-t border-gray-100 w-full">
+        <footer className="bg-gray-300 border-t border-gray-100 w-full">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -81,7 +81,7 @@ function Footer() {
                                     key={label}
                                     href="#"
                                     aria-label={`Follow on ${label}`}
-                                    className="w-7 h-7 rounded-lg bg-white border border-gray-200 hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-110 hover:shadow-md group"
+                                    className="w-7 h-7 rounded-lg bg-gray-200 border border-gray-300 hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-110 hover:shadow-md group"
                                 >
                                     <Icon className="w-3.5 h-3.5 text-gray-600 group-hover:text-white transition-colors" />
                                 </a>
@@ -128,7 +128,7 @@ function Footer() {
 
                     {/* Newsletter - Compact with enhanced styling */}
                     <div className="md:col-span-3">
-                        <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm hover:shadow-md transition-shadow">
+                        <div className="bg-gray-200 rounded-xl border border-gray-200 p-4 shadow-sm hover:shadow-md transition-shadow">
                             <h4 className="text-sm font-semibold text-black mb-1.5">Stay Updated</h4>
                             <p className="text-xs text-gray-600 mb-3">
                                 Get tips, updates, and exclusive features.

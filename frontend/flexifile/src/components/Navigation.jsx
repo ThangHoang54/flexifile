@@ -38,8 +38,8 @@ const Navigation = () => {
     return (
         <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
             isScrolled 
-                ? 'bg-white/95 backdrop-blur-lg shadow-sm' 
-                : 'bg-white/90 backdrop-blur-md'
+                ? 'bg-gray-200 backdrop-blur-lg shadow-sm' 
+                : 'bg-gray-100 backdrop-blur-md'
         }`}>
             <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3">
                 <div className="flex justify-between items-center">
