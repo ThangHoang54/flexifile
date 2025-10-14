@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { archiveData, mainSections } from "../../data/archiveData";
+import { archiveData, mainSections } from "../../data/archiveArticle";
 import Timeline from "./article/archive/Timeline";
 import TableOfContents from "./article/archive/TableOfContents";
 import ArticleSection from "./article/archive/ArticleSection";
