@@ -1,10 +1,28 @@
-fastapi
-uvicorn
-pydantic
-ffmpeg-python        # correct for Python wrapper of ffmpeg
-python-multipart     # correct
-wand                 # instead of "imagemagic" (Python bindings for ImageMagick)
-pypandoc             # instead of "pandox" (Python bindings for Pandoc)
-pillow               # correct
-docx2pdf
-pdf2doxc
+# --- Core backend ---
+fastapi               # Main web framework
+uvicorn               # ASGI server for FastAPI
+pydantic              # Data validation & settings management
+pydantic-settings
+
+# --- File upload & response handling ---
+python-multipart       # Enables FastAPI to handle file uploads
+aiofiles               # Async file operations (optional but recommended)
+
+# --- Document conversions ---
+pypandoc               # Convert between docx, pdf, md, txt, etc.
+python-docx            # For direct docx manipulations
+docx2pdf               # DOCX → PDF (via MS Word or LibreOffice)
+pdf2docx               # PDF → DOCX conversion
+reportlab              # PDF generation (used in some conversion utilities)
+pypdf                  # PDF -> TXT
+fpdf                   # TXT -> PDF
+
+# --- Image conversions ---
+pillow                 # Image processing (JPG, PNG, GIF, WEBP, etc.)
+wand                   # ImageMagick bindings for advanced image operations
+
+# --- Media conversions ---
+ffmpeg-python          # Python wrapper for FFmpeg (MP4, AVI, MP3, WAV, etc.)
+
+# --- Utility / internal ---
+python-dotenv          # Load environment variables from .env
