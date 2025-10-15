@@ -12,7 +12,7 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 
 - 📂 **Convert Files Instantly** — Upload and convert between DOCX, PDF, TXT, and Markdown formats.  
 - 🖼️ **Transform Images Easily** — Change image types like JPG, PNG, WebP, and GIF with just one click.  
-- 🎧 **Convert Media Files** — Turn MP4 into MP3 or switch between AVI and MP4 seamlessly. 
+- 🎧 **Convert Media Files** — Turn MP4 into MP3, AVI into MP3 and switch between AVI and MP4 seamlessly. 
 - 🗜️ **Transform Archieve File** —  Compress or extract ZIP, TAR, and GZ files with fast, reliable performance.
 - 🧭 **Discover Useful Articles** — Explore long-form content that explains supported formats, best practices, and conversion tips.  
 - 📬 **Subscribe for Updates** — Receive a warm welcome email and stay informed with FlexiFile’s latest features.  
@@ -46,9 +46,10 @@ cd flexifile
 ```bash
 cd backend
 python -m venv vern # Create and activate a virtual environment
-source venv/bin/activate  # (Window: venv\Scripts\activate)
-pip install -r requirement.txt # Install Python dependencies
+source venv/bin/activate  # (Window: .\venv\Scripts\Activate.ps1)
+pip install -r ..\requirements.txt # Install Python dependencies
 python main.py # Run the backend server
+deactivate # deactivate venv
 ```
 ##### Dependencies (requirement.txt)
 ```txt

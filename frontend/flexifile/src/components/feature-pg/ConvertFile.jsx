@@ -2,37 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import api from '../../../api';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Upload, File, X, Download, ArrowRight, CheckCircle2, AlertCircle, Loader2, FileText, Image, Music, Video, Archive } from 'lucide-react';
-
-const conversionOptions = {
-    pdf: [
-        { value: 'pdf-to-docx', label: 'PDF → DOCX', icon: FileText },
-        { value: 'pdf-to-txt', label: 'PDF → TXT', icon: FileText },
-        { value: 'pdf-to-markdown', label: 'PDF → Markdown', icon: FileText }
-    ],
-    docx: [
-        { value: 'docx-to-pdf', label: 'DOCX → PDF', icon: FileText },
-        { value: 'docx-to-txt', label: 'DOCX → TXT', icon: FileText },
-        { value: 'docx-to-markdown', label: 'DOCX → Markdown', icon: FileText }
-    ],
-    txt: [
-        { value: 'txt-to-pdf', label: 'TXT → PDF', icon: FileText },
-        { value: 'txt-to-docx', label: 'TXT → DOCX', icon: FileText },
-        { value: 'txt-to-markdown', label: 'TXT → Markdown', icon: FileText }
-    ],
-    md: [
-        { value: 'markdown-to-pdf', label: 'Markdown → PDF', icon: FileText },
-        { value: 'markdown-to-docx', label: 'Markdown → DOCX', icon: FileText },
-        { value: 'markdown-to-txt', label: 'Markdown → TXT', icon: FileText }
-    ],
-    jpg: [
-        { value: 'jpg-to-png', label: 'JPG → PNG', icon: Image },
-        { value: 'jpg-to-webp', label: 'JPG → WebP', icon: Image }
-    ],
-    png: [
-        { value: 'png-to-jpg', label: 'PNG → JPG', icon: Image },
-        { value: 'png-to-webp', label: 'PNG → WebP', icon: Image }
-    ]
-};
+import { conversionOptions } from '../../data/convert/options';
 
 const getFileExtension = (filename) => {
     return filename.split('.').pop().toLowerCase();
@@ -133,6 +103,7 @@ const ConvertFile = () => {
                 case 'gif': return '.gif';
                 case 'mp3': return '.mp3';
                 case 'mp4': return '.mp4';
+                case 'avi' : return '.avi';
                 case 'zip': return '.zip';
                 case 'tar': return '.tar';
                 case 'gz': return '.gz';

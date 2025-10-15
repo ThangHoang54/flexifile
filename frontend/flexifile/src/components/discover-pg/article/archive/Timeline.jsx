@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Clock } from "lucide-react";
-import { timelineEvents } from "../../../../data/archiveData";
+import { timelineEvents } from "../../../../data/archiveArticle";
 
 const containerVariants = {
   hidden: {},

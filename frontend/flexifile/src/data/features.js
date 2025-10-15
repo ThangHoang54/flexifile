@@ -30,7 +30,7 @@ export const featuresData = {
             category: "Audio & Video",
             icon: Film,
             tagline: "Sound & motion, simplified",
-            description: "Extract MP3 from MP4, convert AVI to MP3, or optimize files for any device. Great for students, content creators, and professionals.",
+            description: "Extract MP3 from MP4, convert AVI to MP3, and convert between AVI & MP4 or optimize files for any device. Great for students, content creators, and professionals.",
             highlight: [
                 "Save lectures as MP3 audio",
                 "Shrink video sizes for sharing",

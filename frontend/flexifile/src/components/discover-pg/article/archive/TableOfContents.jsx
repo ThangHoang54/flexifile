@@ -1,4 +1,4 @@
-import { mainSections } from "../../../../data/archiveData";
+import { mainSections } from "../../../../data/archiveArticle";
 
 const TableOfContents = () => {
   return (
