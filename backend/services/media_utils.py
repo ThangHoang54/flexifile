@@ -42,7 +42,7 @@ async def convert_avi_to_mp4(input_file: UploadFile = File(...), background_task
         temp_avi.write(content)
         temp_avi.close()
         
-        ffmpeg.input(temp_avi.name).output(temp_mp4.name, vcodec="libx264", acodec="aac").run(overwrite_output=True)
+        ffmpeg.input(temp_avi.name).output(temp_mp4.name, vcodec="libx264", crf=18, preset="slow", acodec="aac", audio_bitrate="192k", moveflags="+faststart").run(overwrite_output=True, capture_stdout=True, capture_stderr=True)
 
         if background_tasks:
             background_tasks.add_task(cleanup_media_file, temp_avi.name)
@@ -125,7 +125,7 @@ async def convert_mp4_to_avi(input_file: UploadFile = File(...), background_task
         temp_mp4.write(content)
         temp_mp4.close()
         
-        ffmpeg.input(temp_mp4.name).output(temp_avi.name, vcodec="mpeg4", acodec="mp3").run(overwrite_output=True)
+        ffmpeg.input(temp_mp4.name).output(temp_avi.name, vcodec="libx264", crf=18, preset="slow", acodec="aac", audio_bitrate="192k", movflags="+faststart").run(overwrite_output=True, capture_stdout=True, capture_stderr=True)
         
         if background_tasks:
             background_tasks.add_task(cleanup_media_file, temp_mp4.name)
