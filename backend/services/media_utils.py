@@ -6,6 +6,26 @@ import ffmpeg
 
 router = APIRouter()
 
+@router.post("/check-audio")
+async def check_audio(input_file: UploadFile = File(...)):
+    """Check if uploaded media file contains an audio track."""
+    try:
+        suffix = os.path.splitext(input_file.filename)[1].lower()
+        if suffix not in [".mp4", ".avi"]:
+            return {"has_audio": False, "detail": "Unsupported format"}
+
+        with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
+            tmp.write(await input_file.read())
+            tmp_path = tmp.name
+
+        probe = ffmpeg.probe(tmp_path)
+        has_audio = any(s.get("codec_type") == "audio" for s in probe.get("streams", []))
+
+        os.remove(tmp_path)
+        return {"has_audio": has_audio}
+
+    except Exception as e:
+        return {"has_audio": False, "error": str(e)}
 
 # ================= AVI =============== #
 @router.post("/avi-to-mp4") # Checked

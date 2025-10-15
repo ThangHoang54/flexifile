@@ -17,6 +17,21 @@ const getFileIcon = (extension) => {
     return File;
 };
 
+const checkIfVideoHasAudio = async (file) => {
+    const formData = new FormData();
+    formData.append("input_file", file);
+
+    try {
+        const res = await api.post("/convert/check-audio", formData, {
+            headers: { "Content-Type": "multipart/form-data" },
+        });
+        return res.data.has_audio;
+    } catch (err) {
+        console.error("Audio check failed:", err);
+        return false;
+    }
+};
+
 const ConvertFile = () => {
     const [file, setFile] = useState(null);
     const [mode, setMode] = useState(null);
@@ -55,7 +70,7 @@ const ConvertFile = () => {
         e.preventDefault();
         e.stopPropagation();
         setDragActive(false);
-        
+
         if (e.dataTransfer.files && e.dataTransfer.files[0]) {
             handleFileSelection(e.dataTransfer.files[0]);
         }
@@ -82,8 +97,8 @@ const ConvertFile = () => {
             fileInputRef.current.value = '';
         }
         if (autoDeleteTimeRef.current) {
-          clearTimeout(autoDeleteTimeRef.current);
-          autoDeleteTimeRef.current = null;
+            clearTimeout(autoDeleteTimeRef.current);
+            autoDeleteTimeRef.current = null;
         }
     };
 
@@ -103,7 +118,7 @@ const ConvertFile = () => {
                 case 'gif': return '.gif';
                 case 'mp3': return '.mp3';
                 case 'mp4': return '.mp4';
-                case 'avi' : return '.avi';
+                case 'avi': return '.avi';
                 case 'zip': return '.zip';
                 case 'tar': return '.tar';
                 case 'gz': return '.gz';
@@ -144,9 +159,9 @@ const ConvertFile = () => {
             if (contentDisposition && contentDisposition.includes("filename=")) {
                 filename = contentDisposition.split("filename=")[1].replace(/"/g, "");
             } else {
-              const baseName = file.name.split('.').slice(0, -1).join('.') || 'converted-file';
-              const outputExt = getOutputExtension();
-              filename = `${baseName}${outputExt}`
+                const baseName = file.name.split('.').slice(0, -1).join('.') || 'converted-file';
+                const outputExt = getOutputExtension();
+                filename = `${baseName}${outputExt}`
             }
 
             const blob = new Blob([response.data], {
@@ -159,9 +174,9 @@ const ConvertFile = () => {
 
             // Auto-delete after 30 minuts 
             autoDeleteTimeRef.current = setTimeout(() => {
-              cleanupDownloadUrl({ url, filename });
-              setDownloadUrl(null);
-              setError("File expired after 30 minutes. Please conver again if needed.")
+                cleanupDownloadUrl({ url, filename });
+                setDownloadUrl(null);
+                setError("File expired after 30 minutes. Please conver again if needed.")
             }, 1800000); // 30 minutes
 
         } catch (err) {
@@ -173,26 +188,26 @@ const ConvertFile = () => {
     };
 
     const cleanupDownloadUrl = (downloadData) => {
-      if (downloadData && downloadData.url) {
-        window.URL.revokeObjectURL(downloadData.url);
-      }
+        if (downloadData && downloadData.url) {
+            window.URL.revokeObjectURL(downloadData.url);
+        }
     };
 
     const handleDownloadClick = () => {
-      setDownloaded(true)
+        setDownloaded(true)
 
-      // Clean up after download
-      setTimeout(() => {
-        if (autoDeleteTimeRef.current) {
-          clearTimeout(autoDeleteTimeRef.current);
-          autoDeleteTimeRef.current = null;
-        }
-        cleanupDownloadUrl(downloadUrl);
-        setDownloadUrl(null);
+        // Clean up after download
+        setTimeout(() => {
+            if (autoDeleteTimeRef.current) {
+                clearTimeout(autoDeleteTimeRef.current);
+                autoDeleteTimeRef.current = null;
+            }
+            cleanupDownloadUrl(downloadUrl);
+            setDownloadUrl(null);
 
-        // Show success message
-        setError(null);
-      }, 1000); // Small delay to ensure download starts
+            // Show success message
+            setError(null);
+        }, 1000); // Small delay to ensure download starts
     };
 
     useEffect(() => {
@@ -201,17 +216,45 @@ const ConvertFile = () => {
                 cleanupDownloadUrl(downloadUrl);
             }
             if (autoDeleteTimeRef.current) {
-              clearTimeout(autoDeleteTimeRef.current);
+                clearTimeout(autoDeleteTimeRef.current);
             }
         };
     }, [downloadUrl]);
+
+    useEffect(() => {
+        const handleFileCheck = async () => {
+            if (file) {
+                const ext = getFileExtension(file.name);
+                const options = conversionOptions[ext] || [];
+
+                // Check for audio if it's a video
+                if (["mp4", "avi"].includes(ext)) {
+                    const hasAudio = await checkIfVideoHasAudio(file);
+                    // Filter out mp3 option if no audio stream
+                    const filtered = hasAudio
+                        ? options
+                        : options.filter((opt) => !opt.value.endsWith("-to-mp3"));
+                    setAvailableOptions(filtered);
+                } else {
+                    setAvailableOptions(options);
+                }
+
+                setMode(options[0]?.value || null);
+            } else {
+                setAvailableOptions([]);
+                setMode(null);
+            }
+        };
+
+        handleFileCheck();
+    }, [file]);
 
     const CurrentFileIcon = file ? getFileIcon(getFileExtension(file.name)) : Upload;
 
     return (
         <div className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white py-16 px-4">
             <div className="max-w-4xl mx-auto">
-                <motion.div 
+                <motion.div
                     className="text-center mb-12"
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -225,12 +268,12 @@ const ConvertFile = () => {
                         Convert Your Files Instantly
                     </h1>
                     <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                        Drag and drop your file, choose your format, and convert in seconds. 
+                        Drag and drop your file, choose your format, and convert in seconds.
                         Fast, secure, and completely free.
                     </p>
                 </motion.div>
 
-                <motion.div 
+                <motion.div
                     className="bg-white rounded-3xl shadow-2xl border-2 border-slate-100 overflow-hidden"
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -248,8 +291,8 @@ const ConvertFile = () => {
                             {!file ? (
                                 <motion.div
                                     className={`relative border-3 border-dashed rounded-2xl p-12 transition-all duration-300 cursor-pointer
-                                        ${dragActive 
-                                            ? 'border-slate-900 bg-slate-50 scale-[1.02]' 
+                                        ${dragActive
+                                            ? 'border-slate-900 bg-slate-50 scale-[1.02]'
                                             : 'border-slate-300 hover:border-slate-400 hover:bg-slate-50'
                                         }`}
                                     onDragEnter={handleDrag}
@@ -266,7 +309,7 @@ const ConvertFile = () => {
                                         onChange={handleFileChange}
                                         className="hidden"
                                     />
-                                    
+
                                     <div className="text-center">
                                         <motion.div
                                             className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-slate-100 mb-4"
@@ -275,7 +318,7 @@ const ConvertFile = () => {
                                         >
                                             <Upload className="w-10 h-10 text-slate-600" />
                                         </motion.div>
-                                        
+
                                         <p className="text-lg font-semibold text-slate-900 mb-2">
                                             {dragActive ? "Drop your file here" : "Drag & drop your file"}
                                         </p>
@@ -298,7 +341,7 @@ const ConvertFile = () => {
                                         <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-white border-2 border-slate-200 flex items-center justify-center">
                                             <CurrentFileIcon className="w-6 h-6 text-slate-600" />
                                         </div>
-                                        
+
                                         <div className="flex-grow min-w-0">
                                             <p className="font-semibold text-slate-900 truncate">
                                                 {file.name}
@@ -341,14 +384,14 @@ const ConvertFile = () => {
                                         {availableOptions.map((option) => {
                                             const OptionIcon = option.icon;
                                             const isSelected = mode === option.value;
-                                            
+
                                             return (
                                                 <motion.button
                                                     key={option.value}
                                                     onClick={() => setMode(option.value)}
                                                     className={`relative p-4 rounded-xl border-2 transition-all duration-200 text-left
-                                                        ${isSelected 
-                                                            ? 'border-slate-900 bg-slate-900 text-white shadow-lg' 
+                                                        ${isSelected
+                                                            ? 'border-slate-900 bg-slate-900 text-white shadow-lg'
                                                             : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
                                                         }`}
                                                     whileHover={{ scale: 1.02 }}
@@ -361,7 +404,7 @@ const ConvertFile = () => {
                                                         <OptionIcon className={`w-5 h-5 ${isSelected ? 'text-white' : 'text-slate-600'}`} />
                                                         <span className="font-semibold">{option.label}</span>
                                                     </div>
-                                                    
+
                                                     {isSelected && (
                                                         <motion.div
                                                             className="absolute top-2 right-2"
@@ -399,8 +442,8 @@ const ConvertFile = () => {
                                         onClick={handleSubmit}
                                         disabled={loading}
                                         className={`w-full py-4 rounded-xl font-bold text-lg transition-all duration-300 flex items-center justify-center gap-3
-                                            ${loading 
-                                                ? 'bg-slate-400 cursor-not-allowed' 
+                                            ${loading
+                                                ? 'bg-slate-400 cursor-not-allowed'
                                                 : 'bg-gradient-to-r from-slate-900 to-slate-700 hover:from-slate-800 hover:to-slate-600 text-white shadow-xl hover:shadow-2xl'
                                             }`}
                                         whileHover={!loading ? { scale: 1.02 } : {}}
@@ -450,7 +493,7 @@ const ConvertFile = () => {
                                             Conversion Successful!
                                         </p>
                                     </div>
-                                    
+
                                     <motion.a
                                         href={downloadUrl.url}
                                         download={downloadUrl.filename}
@@ -470,7 +513,7 @@ const ConvertFile = () => {
                     </div>
                 </motion.div>
 
-                <motion.div 
+                <motion.div
                     className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-600"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
