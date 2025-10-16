@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react'
 import { Route, Routes } from 'react-router-dom';
+import PageLoader from './components/discover-pg/Navs'
 
 // Eagerly load components that are always visible
 import Navigation from './components/Navigation';
@@ -17,24 +18,9 @@ const DocumentArticle = lazy(() => import('./components/discover-pg/DocumentArti
 const ImageArticle = lazy(() => import('./components/discover-pg/ImageArticle'));
 const MediaArticle = lazy(() => import('./components/discover-pg/MediaArticle'));
 const ArchiveArticle = lazy(() => import('./components/discover-pg/ArchiveArticle'));
-
-// Import hooks
-import { useIntersectionObserver } from './hooks/useIntersectionObserver';
-import { useScrollToTop } from './hooks/useScrollToTop';
-
-// Loading fallback component
-const PageLoader = () => (
-  <div className="flex items-center justify-center min-h-[60vh]">
-    <div className="text-center">
-      <div className="inline-block w-12 h-12 border-4 border-gray-300 border-t-blue-600 rounded-full animate-spin"></div>
-      <p className="mt-4 text-gray-600">Loading...</p>
-    </div>
-  </div>
-);
+const DataArticle = lazy(() => import('./components/discover-pg/DataArticle'))
 
 const App = () => {
-  const hasAnimated = useIntersectionObserver();
-  const showScrollTop = useScrollToTop();
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -52,6 +38,7 @@ const App = () => {
           <Route path="/discover/images" element={<ImageArticle />} />
           <Route path="/discover/media" element={<MediaArticle />} />
           <Route path="/discover/archives" element={<ArchiveArticle />} />
+          <Route path="/discover/data" element={<DataArticle />} />
         </Routes>
       </Suspense>
 

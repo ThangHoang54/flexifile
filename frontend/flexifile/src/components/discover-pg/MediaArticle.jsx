@@ -49,8 +49,7 @@ const MediaArticle = () => {
                         {/* Introduction and Timeline */}
                         <section className="mb-16">
                             
-                            <p className="text-xl leading-relaxed text-gray-700 mb-12">The power of digital media lies in its ability to deliver rich, high-quality audio and video efficiently. However, balancing file size, quality, and universal playback compatibility remains a core challenge.</p>
-                            <p className="text-xl leading-relaxed text-gray-700 mb-12">This guide explores the most influential media standards—the streaming king MP4, the audio pioneer MP3, and the archival heavyweight AVI—to understand their roles in modern digital distribution.</p>
+                            <p className="text-xl leading-relaxed text-gray-700 mb-12">Sound and motion transformed from physical media to digital streams through decades of codec innovation and compression breakthroughs. From the MP3 revolution that made music portable to the streaming standards that deliver billions of videos daily, media formats have shaped how we consume entertainment, communicate, and preserve memories. This exploration covers 20 formats—10 audio and 10 video—that power everything from podcasts to cinema.</p>
                             <Timeline />
                         </section>
 
@@ -63,10 +62,10 @@ const MediaArticle = () => {
 
                         {/* Conclusion */}
                         <section className="mt-20 pt-10 border-t text-center">
-                            <h2 className="font-sans text-3xl font-bold text-gray-900">The Future of Streaming and Sound</h2>
+                            <h2 className="font-sans text-3xl font-bold text-gray-900">The FSymphony of Bytes</h2>
             
-                            <p className="max-w-3xl mx-auto mt-4 text-lg text-gray-600">The evolution of media formats is a race for efficiency. While MP4 dominates streaming and MP3 remains the universal audio standard, codecs continue to advance, promising higher quality at even smaller file sizes.</p>
-                            <p className="max-w-3xl mx-auto mt-4 text-lg text-gray-600">For any digital media project, choose the MP4 container for its web efficiency and use AVI only for raw, uncompressed archival work.</p>
+                            <p className="max-w-3xl mx-auto mt-4 text-lg text-gray-600">From MP3's portable revolution to FLAC's lossless fidelity, from MP4's streaming dominance to MKV's feature-rich flexibility—each format represents a careful balance between quality, size, and compatibility. Whether preserving audiophile-grade music, streaming video to billions, or archiving professional footage, these 20 formats are the invisible infrastructure that brings sound and motion to life in the digital age.</p>
+                           
                         </section>
                     </main>
                 </div>

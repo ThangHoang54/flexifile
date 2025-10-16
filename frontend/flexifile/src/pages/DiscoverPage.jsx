@@ -1,13 +1,26 @@
-import React, { useState } from "react";
+import React, { Suspense, useState, lazy } from "react";
 import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
 import { useScrollToTop } from "../hooks/useScrollToTop";
 
 import Navs from "../components/discover-pg/Navs";
-import General from "../components/discover-pg/General";
-import DocumentArticle from "../components/discover-pg/DocumentArticle";
-import ImageArticle from "../components/discover-pg/ImageArticle";
-import MediaArticle from "../components/discover-pg/MediaArticle";
-import ArchiveArticle from "../components/discover-pg/ArchiveArticle";
+
+// Lazy load article components
+const General = lazy(() => import('../components/discover-pg/General'));
+const DocumentArticle = lazy(() => import('../components/discover-pg/DocumentArticle'));
+const ImageArticle = lazy(() => import('../components/discover-pg/ImageArticle'));
+const MediaArticle = lazy(() => import('../components/discover-pg/MediaArticle'));
+const ArchiveArticle = lazy(() => import('../components/discover-pg/ArchiveArticle'));
+const DataArticle = lazy(() => import('../components/discover-pg/DataArticle'))
+
+// Loading fallback component
+const PageLoader = () => (
+  <div className="flex items-center justify-center min-h-[60vh]">
+    <div className="text-center">
+      <div className="inline-block w-12 h-12 border-4 border-gray-300 border-t-blue-600 rounded-full animate-spin"></div>
+      <p className="mt-4 text-gray-600">Loading...</p>
+    </div>
+  </div>
+);
 
 const DiscoverPage = () => {
   const hasAnimated = useIntersectionObserver();
@@ -26,7 +39,9 @@ const DiscoverPage = () => {
       case "Media":
         return <MediaArticle />;
       case "Archive":
-        return <ArchiveArticle />
+        return <ArchiveArticle />;
+      case "Data":
+        return <DataArticle />;
       default:
         return <General />;
     }
@@ -43,7 +58,10 @@ const DiscoverPage = () => {
           hasAnimated ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
         }`}
       >
-        {renderContent()}
+        {/* Lazy-loaded article section */}
+        <Suspense fallback={<PageLoader />}>
+          {renderContent()}
+        </Suspense>
       </section>
 
       {/* Optional scroll-to-top button */}

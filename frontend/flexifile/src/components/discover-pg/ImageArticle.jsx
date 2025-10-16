@@ -48,8 +48,7 @@ const ImageArticle = () => {
           <main className="col-span-12 lg:col-span-9">
             {/* Introduction and Timeline */}
             <section className="mb-16">
-                 <p className="text-xl leading-relaxed text-gray-700 mb-12">The image format you choose dictates the critical balance between visual fidelity and web performance. Over the past few decades, we've seen an evolution from limited-color standards to modern formats that dramatically speed up page load times.</p>
-                <p className="text-xl leading-relaxed text-gray-700 mb-12">This journey tracks the four core formats, JPG, PNG, WebP, and GIF, that define how we see and share images on the modern web, helping you pick the right tool for every visual task.</p>
+                 <p className="text-xl leading-relaxed text-gray-700 mb-12">Every image we see online is the result of decades of innovation in compression, color science, and digital representation. From the limited 256-color palettes of the 1980s to today's high-dynamic-range formats, image formats have evolved to balance three competing demands: quality, file size, and compatibility. This journey explores 15 formats that transformed how we capture, share, and display visual information.</p>
                 <Timeline />
             </section>
             
@@ -62,9 +61,8 @@ const ImageArticle = () => {
 
             {/* Conclusion */}
             <section className="mt-20 pt-10 border-t text-center">
-               <h2 className="font-sans text-3xl font-bold text-gray-900">Optimizing the Digital Canvas</h2>
-                <p className="max-w-3xl mx-auto mt-4 text-lg text-gray-600">Mastering the capabilities of these formats is the key to a faster, richer web experience. By choosing the right tool—be it the efficiency of WebP or the lossless fidelity of PNG, you ensure your visuals are displayed perfectly and perform optimally.</p>
-                <p className="max-w-3xl mx-auto mt-4 text-lg text-gray-600">Always prioritize the modern standard, WebP, and use older formats only as necessary fallbacks to build the most efficient digital experience.</p>
+               <h2 className="font-sans text-3xl font-bold text-gray-900">Painting the Digital Canvas</h2>
+                <p className="max-w-3xl mx-auto mt-4 text-lg text-gray-600">From JPEG's ubiquitous compression to PNG's transparent precision, from WebP's modern efficiency to RAW's uncompromising quality—each format serves a specific role in our visual ecosystem. Whether optimizing for web performance, preserving professional photography, or enabling creative design workflows, these 15 formats give us the tools to capture and share the world as we see it, pixel by pixel.</p>
             </section>
           </main>
         </div>

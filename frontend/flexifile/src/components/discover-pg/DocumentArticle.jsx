@@ -62,7 +62,7 @@ const DocumentArticle = () => {
             {/* Conclusion */}
             <section className="mt-20 pt-10 border-t text-center">
                 <h2 className="font-sans text-3xl font-bold text-gray-900">A Legacy Written in Code</h2>
-                <p className="max-w-3xl mx-auto mt-4 text-lg text-gray-600">Each format, a chapter in our digital story, serves a unique purpose. From the raw simplicity of TXT to the universal promise of PDF, they are the invisible architecture of modern communication.</p>
+                <p className="max-w-3xl mx-auto mt-4 text-lg text-gray-600">Each format, a chapter in our digital story, serves a unique purpose. From the raw simplicity of TXT to the universal promise of PDF, from the web-native structure of HTML to the academic precision of LaTeX—they are the invisible architecture of modern communication. Together, these 12 formats enable us to write, publish, and preserve human knowledge across every platform and purpose.</p>
             </section>
           </main>
         </div>

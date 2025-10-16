@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FileText, Image, Film, Archive, Sparkles } from "lucide-react";
+import { FileText, Image, Film, Archive, Sparkles, Database } from "lucide-react";
 
 const Navs = ({ active, onSelect }) => {
   const navItems = [
@@ -46,6 +46,15 @@ const Navs = ({ active, onSelect }) => {
       bg: "bg-gradient-to-r from-gray-600 to-gray-700", 
       border: "border-gray-600",
       text: "text-gray-600",
+      hover: "hover:bg-gray-50"
+    },
+    { 
+      label: "Data", 
+      key: "Data", 
+      icon: Database,
+      bg: "bg-gradient-to-r from-indigo-500 to-violet-600", 
+      border: "border-indigo-500",
+      text: "text-indigo-500",
       hover: "hover:bg-gray-50"
     }
   ];
