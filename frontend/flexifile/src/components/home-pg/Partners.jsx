@@ -23,7 +23,7 @@ const Partners = ({ hasAnimated }) => {
                         animate={hasAnimated.partners ? { scale: 1, opacity: 1 } : {}}
                         transition={{ duration: 0.5, delay: 0.2 }}
                     >
-                        <span className="w-2 h-2 bg-green-5C00 rounded-full animate-pulse"></span>
+                        <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
                         <span>Trusted Partners</span>
                     </motion.div>
                     {/* Name */}

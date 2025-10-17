@@ -23,19 +23,19 @@ export const heroData = {
         },
         {
             name: "LinkedIn",
-            url: "https://linkedin.com/in/yourusername",
+            url: "https://www.linkedin.com/in/thanghoangm54",
             icon: "Linkedin"
         }
     ],
     ctaButtons: [
         {
             text: "Start Converting",
-            href: "/feature",
+            href: "/convert",
             variant: "primary"
         },
         {
             text: "Explore File Gallary",
-            href: "/Discover",
+            href: "/discover",
             variant: "secondary"
         }
     ]
