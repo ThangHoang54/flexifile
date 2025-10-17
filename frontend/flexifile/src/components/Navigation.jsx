@@ -6,7 +6,7 @@ const Navigation = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const [activeNav, setActiveNav] = useState("Home");
-    const location = useLocation(); // Track curren route
+    const location = useLocation(); // Track current route
 
     const toggleMobileMenu = () => {
         setIsMobileMenuOpen(!isMobileMenuOpen);
