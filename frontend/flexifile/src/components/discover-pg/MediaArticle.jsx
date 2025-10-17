@@ -62,7 +62,7 @@ const MediaArticle = () => {
 
                         {/* Conclusion */}
                         <section className="mt-20 pt-10 border-t text-center">
-                            <h2 className="font-sans text-3xl font-bold text-gray-900">The FSymphony of Bytes</h2>
+                            <h2 className="font-sans text-3xl font-bold text-gray-900">The Symphony of Bytes</h2>
             
                             <p className="max-w-3xl mx-auto mt-4 text-lg text-gray-600">From MP3's portable revolution to FLAC's lossless fidelity, from MP4's streaming dominance to MKV's feature-rich flexibility—each format represents a careful balance between quality, size, and compatibility. Whether preserving audiophile-grade music, streaming video to billions, or archiving professional footage, these 20 formats are the invisible infrastructure that brings sound and motion to life in the digital age.</p>
                            

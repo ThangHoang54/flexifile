@@ -5,6 +5,16 @@ const jpg_video = "https://www.youtube.com/watch?v=Kv1Hiv3ox8I";
 const png_video = "https://www.youtube.com/watch?v=j-qWvyeLtyo";
 const webp_video = "https://www.youtube.com/watch?v=8czf2lc1nXI&t=25s";
 const gif_video = "https://www.youtube.com/watch?v=pzC40p-6Tc8";
+const bmp_video = "https://www.youtube.com/watch?v=kpHFFFu9qeU";
+const tiff_video = "https://www.youtube.com/watch?v=prm_GAXsWcI";
+const ico_video = "https://www.youtube.com/watch?v=iCixfrMY5ME";
+const svg_video = "https://www.youtube.com/watch?v=emFMHH2Bfvo";
+const heic_video = "https://www.youtube.com/watch?v=eS4I4QJEOWU";
+const avif_video = "https://www.youtube.com/watch?v=5eGN_94zbKo";
+const psd_video = "https://www.youtube.com/watch?v=-WfqSJ4zwbo";
+const raw_video = "https://www.youtube.com/watch?v=CZ2-4Zxj1B4";
+const exr_video = "https://www.youtube.com/watch?v=NxzMAYckaV4";
+const tga_video = "https://www.youtube.com/watch?v=KHSxOy9vAwI";
 
 export const imageData = {
   title: "The Digital Canvas: A Guide to Image Formats",
@@ -101,8 +111,8 @@ export const mainSections = [
     Icon: Image,
     color: "text-gray-600",
     accent: "bg-gray-50",
-    video: "",
-    alt: "BMP format",
+    video: bmp_video,
+    alt: "How Bitmap File Format Works",
     description: [
       "BMP (Bitmap) is a raster graphics format developed by Microsoft for Windows. It stores images as a grid of pixels with minimal or no compression, resulting in very large file sizes but perfect quality retention.",
       "BMP was the default image format for early Windows applications and MS Paint. While largely obsolete for modern use due to its inefficiency, it remains useful for situations requiring simple, uncompressed image data or maximum compatibility with legacy Windows software."
@@ -118,8 +128,8 @@ export const mainSections = [
     Icon: Layers,
     color: "text-indigo-700",
     accent: "bg-indigo-50",
-    video: "",
-    alt: "TIFF format",
+    video: tiff_video,
+    alt: "What is a TIFF?",
     description: [
       "TIFF is the gold standard for professional photography, print publishing, and archival storage. Developed by Aldus Corporation (now Adobe), it supports lossless compression, multiple layers, and high bit depths (16-bit per channel), making it ideal for preserving maximum image quality.",
       "TIFF files can be uncompressed or use lossless compression algorithms like LZW or ZIP. They support multiple pages, making them popular for scanned documents. While file sizes are large, TIFF's flexibility and quality make it indispensable for professional workflows."
@@ -135,8 +145,8 @@ export const mainSections = [
     Icon: Frame,
     color: "text-yellow-600",
     accent: "bg-yellow-50",
-    video: "",
-    alt: "ICO format",
+    video: ico_video,
+    alt: "Introduction to Icons",
     description: [
       "ICO is a specialized format designed specifically for icons in Windows. Its unique feature is the ability to store multiple image resolutions and color depths within a single file, allowing the operating system to select the most appropriate version for different contexts.",
       "Most commonly used for favicons (website icons) and application icons, ICO files typically contain versions at 16x16, 32x32, 48x48, and sometimes 256x256 pixels. Modern ICO files can even contain PNG-compressed images for better quality at larger sizes."
@@ -152,8 +162,8 @@ export const mainSections = [
     Icon: Zap,
     color: "text-emerald-600",
     accent: "bg-emerald-50",
-    video: "",
-    alt: "SVG format",
+    video: svg_video,
+    alt: "SVG Explained in 100 Seconds",
     description: [
       "SVG is fundamentally different from other image formats—it's vector-based rather than raster. Instead of storing pixels, SVG uses XML to define shapes, paths, and colors mathematically. This means SVG images can scale infinitely without any quality loss.",
       "SVG is the format of choice for logos, icons, illustrations, and any graphic that needs to look sharp at any size. It's also interactive and animatable with CSS and JavaScript, making it incredibly powerful for modern web design and data visualization."
@@ -169,8 +179,8 @@ export const mainSections = [
     Icon: Aperture,
     color: "text-blue-600",
     accent: "bg-blue-100",
-    video: "",
-    alt: "HEIC format",
+    video: heic_video,
+    alt: "What Are HEIC Files?",
     description: [
       "HEIC (High Efficiency Image Container) is based on the HEIF standard and has been Apple's default photo format since iOS 11 (2017). It uses advanced HEVC (H.265) compression to achieve file sizes 50% smaller than JPEG while maintaining or improving image quality.",
       "HEIC supports modern features like 16-bit color depth, transparency, image sequences (burst photos), and multiple images in one file. While initially Apple-exclusive, support has expanded to Windows 10, Android, and many professional applications."
@@ -186,8 +196,8 @@ export const mainSections = [
     Icon: Zap,
     color: "text-red-600",
     accent: "bg-red-50",
-    video: "",
-    alt: "AVIF format",
+    video: avif_video,
+    alt: "Is AVIF the Future of Web Images?",
     description: [
       "AVIF is the newest image format gaining widespread adoption, based on the AV1 video codec developed by the Alliance for Open Media. It offers better compression than WebP and JPEG, with support for HDR, wide color gamut, and both lossy and lossless compression.",
       "Designed specifically for the web, AVIF delivers superior quality at smaller file sizes. Modern browsers (Chrome, Firefox, Edge, Safari) now support it, making AVIF the cutting-edge choice for performance-critical websites and next-generation image delivery."
@@ -203,8 +213,8 @@ export const mainSections = [
     Icon: Layers,
     color: "text-sky-600",
     accent: "bg-sky-50",
-    video: "",
-    alt: "PSD format",
+    video: psd_video,
+    alt: "What is a PSD file?",
     description: [
       "PSD is Adobe Photoshop's native file format, designed to preserve all editing information including layers, masks, adjustment layers, text, effects, and color profiles. It's the industry standard for professional photo editing and digital art creation.",
       "Unlike flattened image formats, PSD files maintain complete editability. Designers can return to a PSD file months later and adjust any element without starting over. This non-destructive workflow makes PSD essential for professional design work, though files can become very large."
@@ -220,8 +230,8 @@ export const mainSections = [
     Icon: Aperture,
     color: "text-amber-700",
     accent: "bg-amber-50",
-    video: "",
-    alt: "RAW format",
+    video: raw_video,
+    alt: "Raw vs JPEG Explained | What Difference Does It Make",
     description: [
       "RAW isn't a single format but a category of formats (CR2, NEF, ARW, DNG, etc.) that store unprocessed data directly from a camera's sensor. Unlike JPEG, which applies in-camera processing and compression, RAW files preserve every bit of information captured.",
       "Professional photographers prefer RAW because it offers maximum editing latitude—you can adjust exposure, white balance, and color with far more flexibility than processed formats. However, RAW files require specialized software and processing before they can be shared or displayed."
@@ -237,8 +247,8 @@ export const mainSections = [
     Icon: Layers,
     color: "text-violet-600",
     accent: "bg-violet-50",
-    video: "",
-    alt: "OpenEXR format",
+    video: exr_video,
+    alt: "Why I never render PNG",
     description: [
       "OpenEXR was developed by Industrial Light & Magic for visual effects and high dynamic range (HDR) imaging. It supports 16-bit and 32-bit floating-point values per channel, allowing it to store an enormous range of brightness values far beyond standard images.",
       "Used extensively in film production, 3D rendering, and visual effects, EXR can store multiple layers, deep image data, and arbitrary channels in a single file. This makes it perfect for compositing workflows where maximum quality and flexibility are paramount."
@@ -254,8 +264,8 @@ export const mainSections = [
     Icon: Frame,
     color: "text-rose-600",
     accent: "bg-rose-50",
-    video: "",
-    alt: "TGA format",
+    video: tga_video,
+    alt: "What is TARGA",
     description: [
       "TGA (Truevision Advanced Raster Graphics Adapter) was developed in 1984 by Truevision for their graphics cards. It became popular in video game development and 3D graphics because of its simplicity, support for alpha channels, and lack of patent restrictions.",
       "While largely superseded by modern formats, TGA remains in use in game development and 3D modeling due to its straightforward structure and universal support in game engines. It supports RLE compression and up to 32-bit color with alpha channels."

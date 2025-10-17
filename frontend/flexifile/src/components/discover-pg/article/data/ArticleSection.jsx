@@ -73,7 +73,7 @@ const renderMediaFigure = (section, itemVariants) => {
           <div className="w-full rounded-xl shadow-lg border border-gray-100 overflow-hidden bg-gray-100 flex items-center justify-center">
             <img
               src={imageUrl}
-              alt={section.title}
+              alt={section.alt}
               className="w-full"
             />
           </div>

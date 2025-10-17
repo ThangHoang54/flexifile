@@ -1,9 +1,25 @@
 import hero from "../assets/article/media/hero.jpg";
 import { Music, Film, HardDrive, Headphones, Video, Disc } from "lucide-react";
 
-const mp3_video = "https://www.youtube.com/watch?v=pSJi5YuK3gQ";
+const mp3_video = "https://www.youtube.com/watch?v=iF_26I5sqfE";
+const wav_video = "https://www.youtube.com/watch?v=5Lpx12aVGms";
+const ogg_image = "https://www.free-codecs.com/guides/pictures/how-spotify-streams-ogg-vorbis.png"
+const flac_video = "https://www.youtube.com/watch?v=aYM5yfi4VWg"
+const acc_video = "https://www.youtube.com/watch?v=O_j-jjnXQiM";
+const opus_video = "https://www.youtube.com/watch?v=5yqC-4XMqyQ";
+const wma_image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDWHru98ESoaruN8AMFFnjrwHSM7u2qMesvQ&s";
+const aiff_video = "https://www.youtube.com/watch?v=H2l-zA6-jJ8";
+const wv_video = "https://www.youtube.com/watch?v=2RkxJ9uGjrw";
+
 const mp4_video = "https://www.youtube.com/watch?v=Wa_VZISu6fc";
 const avi_video = "https://www.youtube.com/watch?v=Ttrd2-FKc20";
+const mov_image = "https://cdn.prod.website-files.com/60d04919d1bfb15197ff937e/66096020d67a00a8745800f6_uc.jpeg";
+const mkv_video = "https://www.youtube.com/watch?v=ZPQmacDLvaQ";
+const webm_video = "https://www.youtube.com/watch?v=pFK35DrsFY8";
+const gif_video = "https://www.youtube.com/watch?v=qvXQSxs6xTE";
+const flv_format = "https://www.anymp4.com/images/glossary/what-is-flv/what-is-flv.jpg";
+const wmv_video = "https://www.youtube.com/watch?v=9s27fHAhQTs";
+const ts_image = "https://cdn.prod.website-files.com/60d04919d1bfb15197ff937e/6763f15ce816a5c38e76065f_6763f12d1e60610d333348cf_image.webp"
 
 export const mediaData = {
   title: "The Sound and Motion: A Guide to Media Formats",
@@ -34,7 +50,7 @@ export const mainSections = [
     color: "text-indigo-600",
     accent: "bg-indigo-50",
     video: mp3_video, 
-    alt: "The strange story of the MP3 player",
+    alt: "The Wild Evolution of MP3s: From MP3 CDs to Pocket Players",
     description: [
       "MP3 is the quintessential digital audio format. It achieved massive success by using psychoacoustic compression, which removes sound frequencies the human ear is least likely to perceive, drastically reducing file size.",
       "While it is a lossy format, its efficiency made digital music portable and manageable for early internet speeds and digital players. Although newer formats like AAC or Ogg Vorbis offer better quality at the same bitrates, MP3 remains the most universally compatible audio file globally."
@@ -50,8 +66,8 @@ export const mainSections = [
     Icon: Headphones,
     color: "text-blue-700",
     accent: "bg-blue-50",
-    video: "",
-    alt: "WAV format",
+    video: wav_video,
+    alt: "MP3 vs. WAV: The Battle of Audio Formats",
     description: [
       "WAV is Microsoft and IBM's standard for storing uncompressed PCM (Pulse Code Modulation) audio on PCs. It's the raw, unprocessed audio format that captures sound exactly as it was recorded, with no quality loss whatsoever.",
       "WAV files are the gold standard in professional audio production, music recording, and sound design. They serve as the master format before any compression is applied. However, their uncompressed nature means file sizes are enormous—roughly 10MB per minute of stereo CD-quality audio."
@@ -67,7 +83,7 @@ export const mainSections = [
     Icon: Music,
     color: "text-green-600",
     accent: "bg-green-50",
-    video: "",
+    image: ogg_image,
     alt: "OGG Vorbis format",
     description: [
       "OGG Vorbis is a completely open and patent-free audio compression format developed by the Xiph.Org Foundation. It was designed to provide better sound quality than MP3 at equivalent bit rates while remaining free from licensing restrictions.",
@@ -84,7 +100,7 @@ export const mainSections = [
     Icon: Disc,
     color: "text-emerald-600",
     accent: "bg-emerald-50",
-    video: "",
+    video: flac_video,
     alt: "FLAC format",
     description: [
       "FLAC revolutionized high-quality audio by offering lossless compression—preserving perfect audio fidelity while reducing file sizes by 30-50%. Unlike lossy formats (MP3, AAC), FLAC is bit-for-bit identical to the original when decompressed.",
@@ -101,8 +117,8 @@ export const mainSections = [
     Icon: Music,
     color: "text-purple-600",
     accent: "bg-purple-50",
-    video: "",
-    alt: "AAC format",
+    video: acc_video,
+    alt: "LOSSLESS AUDIO Explained! AAC | Lossless",
     description: [
       "AAC is the successor to MP3, designed to provide better sound quality at the same or lower bit rates. It's the default format for Apple's iTunes, YouTube, streaming services, and is part of the MPEG-4 standard. M4A is simply the AAC audio in an MP4 container.",
       "AAC achieves superior compression through more efficient encoding algorithms. It's particularly effective at lower bit rates, making it ideal for streaming where bandwidth is limited. Its adoption by major platforms ensures excellent compatibility across modern devices."
@@ -118,8 +134,8 @@ export const mainSections = [
     Icon: Headphones,
     color: "text-cyan-600",
     accent: "bg-cyan-50",
-    video: "",
-    alt: "Opus codec",
+    video: opus_video,
+    alt: "Why Higher Bitrate Doesn't Always Mean Better Quality",
     description: [
       "Opus is a cutting-edge audio codec designed for real-time applications like VoIP, video conferencing, and live streaming. It combines the best of two previous codecs (SILK for speech, CELT for music) into a single, highly versatile format.",
       "Opus delivers exceptional quality at both low bitrates (for voice calls) and high bitrates (for music), with extremely low latency. It's the mandatory codec for WebRTC and is used by Discord, WhatsApp, and YouTube for live streaming. Its flexibility and performance make it the future of real-time audio."
@@ -135,7 +151,7 @@ export const mainSections = [
     Icon: Music,
     color: "text-blue-500",
     accent: "bg-blue-50",
-    video: "",
+    image: wma_image,
     alt: "WMA format",
     description: [
       "WMA is Microsoft's proprietary audio format, developed as a competitor to MP3 and AAC. It was designed to offer better compression and quality, particularly at lower bitrates, and includes robust DRM (Digital Rights Management) capabilities.",
@@ -152,8 +168,8 @@ export const mainSections = [
     Icon: Disc,
     color: "text-gray-700",
     accent: "bg-gray-100",
-    video: "",
-    alt: "AIFF format",
+    video: aiff_video,
+    alt: "What is AIFF | AIFF File Format | Is AIFF Better Than MP3",
     description: [
       "AIFF is Apple's equivalent to Microsoft's WAV format—an uncompressed audio format that stores raw PCM data. Developed in 1988, it became the standard for professional audio work on Mac systems and remains widely used in music production.",
       "AIFF is functionally identical to WAV in terms of audio quality and file size. The primary difference is in metadata handling and compatibility—AIFF is preferred on Mac systems while WAV dominates on Windows. Both formats serve as master quality sources in professional audio workflows."
@@ -169,8 +185,8 @@ export const mainSections = [
     Icon: Headphones,
     color: "text-teal-600",
     accent: "bg-teal-50",
-    video: "",
-    alt: "WavPack format",
+    video: wv_video,
+    alt: "How to Make a WAV File Smaller (WavPack)",
     description: [
       "WavPack is a unique audio compression format that supports both lossless and lossy compression modes, as well as a hybrid mode that combines both. In hybrid mode, it creates a lossy file for immediate playback and a correction file that can restore perfect quality.",
       "This flexibility makes WavPack ideal for archival purposes—you can keep the lossless files for master storage while using the lossy versions for everyday listening. Despite its advantages, WavPack remains relatively niche compared to FLAC for lossless audio."
@@ -220,7 +236,7 @@ export const mainSections = [
     Icon: Video,
     color: "text-indigo-600",
     accent: "bg-indigo-50",
-    video: "",
+    image: mov_image,
     alt: "MOV QuickTime format",
     description: [
       "MOV is Apple's QuickTime multimedia container format, developed in 1991. It became the de facto standard for professional video editing, particularly on Mac systems. MOV shares many similarities with MP4—in fact, MP4 was based on the QuickTime format.",
@@ -237,8 +253,8 @@ export const mainSections = [
     Icon: Video,
     color: "text-purple-700",
     accent: "bg-purple-50",
-    video: "",
-    alt: "MKV Matroska format",
+    video: mkv_video,
+    alt: "What is MKV and why MakeMKV Is the Best to Save Your DVDs",
     description: [
       "Matroska (MKV) is an open-source, royalty-free container format designed to serve as a universal format for storing multimedia content. It can hold an unlimited number of video, audio, subtitle tracks, and metadata in a single file—making it incredibly versatile.",
       "MKV is the format of choice for high-quality video archiving, particularly for movies with multiple language tracks, subtitles, and chapter markers. While not as web-friendly as MP4, its flexibility and feature set make it popular among enthusiasts and for local media libraries."
@@ -254,8 +270,8 @@ export const mainSections = [
     Icon: Film,
     color: "text-green-600",
     accent: "bg-green-50",
-    video: "",
-    alt: "WebM format",
+    video: webm_video,
+    alt: "Google I/O 2013 - Demystifying Video Encoding: WebM/VP8 for the Rest of Us",
     description: [
       "WebM is an open, royalty-free media container format developed by Google specifically for the web. It's designed to work with HTML5 video and uses the VP8/VP9 video codecs and Vorbis/Opus audio codecs—all patent-free.",
       "WebM was created to provide a completely open alternative to proprietary formats like MP4 with H.264. Modern browsers universally support WebM, making it ideal for web video where licensing costs are a concern. YouTube uses WebM extensively for its video delivery."
@@ -271,8 +287,8 @@ export const mainSections = [
     Icon: Film,
     color: "text-pink-600",
     accent: "bg-pink-50",
-    video: "",
-    alt: "Animated GIF",
+    video: gif_video,
+    alt: "The Image Format That Changed The Internet",
     description: [
       "While technically an image format, animated GIFs function as short, looping video clips. They've become ubiquitous in internet culture for reactions, memes, and short demonstrations. GIFs require no special player and auto-play in browsers and messaging apps.",
       "However, GIFs are extremely inefficient for video—a 5-second GIF can be 10-50x larger than an equivalent MP4 video. Modern platforms often convert uploaded GIFs to MP4 or WebM behind the scenes while maintaining the GIF-like behavior (auto-play, loop)."
@@ -288,8 +304,8 @@ export const mainSections = [
     Icon: Video,
     color: "text-orange-600",
     accent: "bg-orange-50",
-    video: "",
-    alt: "FLV Flash Video",
+    image: flv_format,
+    alt: "FLV Flash",
     description: [
       "FLV was the dominant format for web video in the 2000s, popularized by YouTube, Vimeo, and countless video sharing sites. It was designed to stream efficiently over the internet using Adobe Flash Player, which was ubiquitous before HTML5 video.",
       "With the death of Flash Player in 2020, FLV has become largely obsolete. Modern browsers no longer support it natively, and all major platforms have migrated to MP4 and WebM. FLV files are now primarily encountered in video archives and legacy content."
@@ -305,8 +321,8 @@ export const mainSections = [
     Icon: Video,
     color: "text-blue-600",
     accent: "bg-blue-100",
-    video: "",
-    alt: "WMV format",
+    video: wmv_video,
+    alt: "What is a WMV File?",
     description: [
       "WMV is Microsoft's proprietary video format, developed as part of the Windows Media framework. It was designed to compete with other streaming formats and offered good compression with built-in DRM support for content protection.",
       "WMV was widely used in the 2000s, particularly for video downloads and streaming on Windows systems. However, its proprietary nature and the rise of open standards like MP4 and WebM have made it largely obsolete. It's now primarily encountered in legacy content and Windows-centric environments."
@@ -322,7 +338,7 @@ export const mainSections = [
     Icon: Disc,
     color: "text-violet-600",
     accent: "bg-violet-50",
-    video: "",
+    image: ts_image,
     alt: "Transport Stream format",
     description: [
       "M2TS (MPEG-2 Transport Stream) and TS are container formats used for transmitting and storing video in broadcast television and on Blu-ray discs. They're designed for environments where data loss or corruption may occur, with built-in error correction.",

@@ -4,13 +4,13 @@ import { Package, Archive, FileDown, HardDrive, FolderArchive, Layers } from "lu
 const zip_video = "https://www.youtube.com/watch?v=1sV-3-vPx3I";
 const tar_video = "https://www.youtube.com/watch?v=Euub2EAt8jQ";
 const gz_video = "https://www.youtube.com/watch?v=NLtt4S9ErIA";
-const bz2 = "https://www.youtube.com/watch?v=V_EnfrxZlNE";
-const xz = "https://www.youtube.com/watch?v=05pMg5fyamQ";
-const seven_z = "https://cleanerone.trendmicro.com/blog/wp-content/uploads/2022/10/7z-cover-1024x576.jpg";
-const rar = "https://www.youtube.com/watch?v=fTgZRVVr3_Y";
-const tar_gz = "https://www.youtube.com/watch?v=ArHXYO-Ktzs";
-const tar_bz2 = "https://www.youtube.com/watch?v=UmuhSXe0LGU";
-const tar_xz = "https://www.youtube.com/watch?v=IBv_I8VUnIA";
+const bz2_video = "https://www.youtube.com/watch?v=V_EnfrxZlNE";
+const xz_video = "https://www.youtube.com/watch?v=05pMg5fyamQ";
+const seven_z_image = "https://cleanerone.trendmicro.com/blog/wp-content/uploads/2022/10/7z-cover-1024x576.jpg";
+const rar_video = "https://www.youtube.com/watch?v=fTgZRVVr3_Y";
+const tar_gz_video = "https://www.youtube.com/watch?v=ArHXYO-Ktzs";
+const tar_bz2_video = "https://www.youtube.com/watch?v=UmuhSXe0LGU";
+const tar_xz_video = "https://www.youtube.com/watch?v=IBv_I8VUnIA";
 
 export const archiveData = {
   title: "The Art of Bundling: A Guide to Archive Formats",
@@ -90,7 +90,7 @@ export const mainSections = [
     Icon: HardDrive,
     color: "text-indigo-600",
     accent: "bg-indigo-50",
-    video: bz2,
+    video: bz2_video,
     alt: "How to open BZ2 files",
     description: [
       "Bzip2 is a compression algorithm that achieves better compression ratios than Gzip by using the Burrows-Wheeler transform and Huffman coding. It's particularly effective for text files and source code, often producing archives 10-15% smaller than GZ.",
@@ -107,7 +107,7 @@ export const mainSections = [
     Icon: Layers,
     color: "text-purple-600",
     accent: "bg-purple-50",
-    video: xz,
+    video: xz_video,
     alt: "The History of Xz (and the \"Hack\"!)",
     description: [
       "XZ is a modern compression format that uses the LZMA2 algorithm to achieve some of the best compression ratios available. It significantly outperforms both GZ and BZ2, often producing archives 20-30% smaller than Gzip while maintaining reasonable decompression speeds.",
@@ -124,7 +124,7 @@ export const mainSections = [
     Icon: FolderArchive,
     color: "text-orange-600",
     accent: "bg-orange-50",
-    image: seven_z,
+    image: seven_z_image,
     alt: "7-Zip",
     description: [
       "7Z is the native format of the 7-Zip archiver, designed to provide superior compression ratios using the LZMA algorithm. It's an open-source format that typically outperforms ZIP by 30-70% in compression efficiency while supporting modern features like solid compression and encryption.",
@@ -141,7 +141,7 @@ export const mainSections = [
     Icon: Package,
     color: "text-red-600",
     accent: "bg-red-50",
-    video: rar,
+    video: rar_video,
     alt: "WinRAR and the infinite 40-day trial",
     description: [
       "RAR is a proprietary archive format developed by Eugene Roshal for the WinRAR software. It offers excellent compression ratios, particularly with the RAR5 version, and includes advanced features like recovery records (for repairing damaged archives), solid compression, and multi-volume archives.",
@@ -158,7 +158,7 @@ export const mainSections = [
     Icon: Archive,
     color: "text-teal-600",
     accent: "bg-teal-50",
-    video: tar_gz,
+    video: tar_gz_video,
     alt: "Why are Tarballs still a thing",
     description: [
       "TAR.GZ, often called a 'tarball', is the combination of TAR bundling and GZIP compression. It's the de facto standard for distributing software source code, system backups, and file collections on Unix/Linux systems. The process involves first creating a TAR archive, then compressing it with GZIP.",
@@ -175,7 +175,7 @@ export const mainSections = [
     Icon: HardDrive,
     color: "text-cyan-600",
     accent: "bg-cyan-50",
-    video: tar_bz2,
+    video: tar_bz2_video,
     alt: "How to easily install tar.bz2 files in any Linux computer?",
     description: [
       "TAR.BZ2 combines TAR's bundling capabilities with BZIP2's superior compression algorithm. It produces smaller archives than TAR.GZ (typically 10-15% smaller) at the cost of slower compression and decompression speeds.",
@@ -192,7 +192,7 @@ export const mainSections = [
     Icon: Layers,
     color: "text-violet-600",
     accent: "bg-violet-50",
-    video: tar_xz,
+    video: tar_xz_video,
     alt: "How to install tar.xz file in any Linux Computer?",
     description: [
       "TAR.XZ represents the modern evolution of the tarball format, combining TAR's bundling with XZ's LZMA2 compression algorithm. It achieves the best compression ratios of the TAR variants—typically 20-30% smaller than TAR.GZ—making it ideal for large software distributions and backups.",

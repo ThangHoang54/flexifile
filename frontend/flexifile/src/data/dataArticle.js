@@ -3,6 +3,14 @@ import { Database, Table, FileJson, FileSpreadsheet, Braces, FileText } from "lu
 
 const csv_video = "https://www.youtube.com/watch?v=UofTplCVkYI";
 const json_video = "https://www.youtube.com/watch?v=iiADhChRriM";
+const yaml_video = "https://www.youtube.com/watch?v=BEki_rsWu4E";
+const xlsx_video = "https://www.youtube.com/watch?v=oDtY1f8t9aI";
+const parquet_video = "https://www.youtube.com/watch?v=5NA57Pfpdr4";
+const xml_video = "https://www.youtube.com/watch?v=O7fmNwbtCjo";
+const ndjson_image = "https://opengraph.githubassets.com/f7ab94a576a92044e9896ed07a345e9bbe0e8561b5630f350f8d7cb54e961bc0/ndjson/ndjson-spec";
+const tsv_video = "https://www.youtube.com/watch?v=tb0ZsCa8Mfk";
+const feather_image = "https://www.dremio.com/wp-content/uploads/2022/07/Graph-Fig_.jpg";
+const yml_image = "https://wp.keploy.io/wp-content/uploads/2025/01/Whats-the-Correct-Syntax.webp";
 
 export const dataData = {
   title: "Structured Data: Formats for the Digital Age",
@@ -63,8 +71,8 @@ export const mainSections = [
     Icon: FileText,
     color: "text-purple-600",
     accent: "bg-purple-50",
-    video: "",
-    alt: "YAML format",
+    video: yaml_video,
+    alt: "YAML Tutorial | Learn YAML in 10 Minutes",
     description: [
       "YAML was designed to be the most human-readable data serialization format. It uses indentation (like Python) instead of brackets and minimizes punctuation, making configuration files easy to read and write. YAML is a superset of JSON—any valid JSON is also valid YAML.",
       "YAML has become the standard for configuration files in DevOps tools (Docker, Kubernetes, Ansible, GitHub Actions). It supports comments, multi-line strings, and references, making it ideal for complex configurations. The .yml and .yaml extensions are used interchangeably."
@@ -80,8 +88,8 @@ export const mainSections = [
     Icon: FileSpreadsheet,
     color: "text-emerald-600",
     accent: "bg-emerald-50",
-    video: "",
-    alt: "XLSX format",
+    video: xlsx_video,
+    alt: "30 years of Excel | the Story of Excellence!",
     description: [
       "XLSX is Microsoft Excel's modern file format, introduced in 2007 as part of Office Open XML. Unlike older .xls files, XLSX is actually a ZIP archive containing XML files, making it more robust, compact, and easier to process programmatically.",
       "XLSX supports multiple sheets, formulas, formatting, charts, and complex data types. It's the de facto standard for business data exchange, financial reports, and data analysis. While less efficient than specialized formats like Parquet, its rich features and universal business adoption make it essential."
@@ -97,8 +105,8 @@ export const mainSections = [
     Icon: Database,
     color: "text-orange-600",
     accent: "bg-orange-50",
-    video: "",
-    alt: "Parquet format",
+    video: parquet_video,
+    alt: "Parquet File Format - Explained to a 5 Year Old!",
     description: [
       "Parquet is a columnar storage format designed for big data analytics. Unlike row-based formats (CSV, JSON), Parquet stores data by column, which dramatically improves performance for analytical queries that read only specific columns. It's a core technology in the Hadoop ecosystem.",
       "Parquet uses efficient compression and encoding schemes optimized for each column's data type. This results in smaller file sizes and faster query performance compared to CSV or JSON. It's the format of choice for data lakes, data warehouses, and large-scale analytics with tools like Spark, Presto, and BigQuery."
@@ -114,8 +122,8 @@ export const mainSections = [
     Icon: FileText,
     color: "text-red-600",
     accent: "bg-red-50",
-    video: "",
-    alt: "XML format",
+    video: xml_video,
+    alt: "Introduction to XML",
     description: [
       "XML was designed in the late 1990s as a flexible, self-describing data format for document exchange. It uses tags (like HTML) to define hierarchical data structures and supports attributes, namespaces, and schema validation. XML became the backbone of enterprise integration and web services.",
       "While JSON has largely replaced XML for web APIs due to its simplicity, XML remains important in enterprise systems, configuration files (Maven, Android), document formats (DOCX, SVG), and industries with established XML standards (finance, healthcare). Its verbosity is both a strength (self-documenting) and weakness (file size)."
@@ -131,8 +139,8 @@ export const mainSections = [
     Icon: Braces,
     color: "text-cyan-600",
     accent: "bg-cyan-50",
-    video: "",
-    alt: "NDJSON format",
+    image: ndjson_image,
+    alt: "NDJSON Specification | GitHub",
     description: [
       "NDJSON (also called JSON Lines) is a format where each line is a valid JSON object, separated by newlines. This simple convention makes it perfect for streaming data, log files, and processing large datasets line-by-line without loading everything into memory.",
       "NDJSON is the standard format for log aggregation systems (Elasticsearch, Logstash), data pipelines, and streaming APIs. Each line can be processed independently, enabling parallel processing and append-only operations. It combines JSON's expressiveness with the simplicity of line-based processing."
@@ -148,7 +156,7 @@ export const mainSections = [
     Icon: Table,
     color: "text-gray-600",
     accent: "bg-gray-50",
-    video: "",
+    video: tsv_video,
     alt: "TSV format",
     description: [
       "TSV is essentially CSV but uses tabs instead of commas as delimiters. This simple change eliminates the most common CSV problem—data values containing commas don't need escaping or quoting, making TSV more reliable for certain types of data like natural language text.",
@@ -165,8 +173,8 @@ export const mainSections = [
     Icon: Database,
     color: "text-indigo-600",
     accent: "bg-indigo-50",
-    video: "",
-    alt: "Feather format",
+    image: feather_image,
+    alt: "Origins of Apache Arrow",
     description: [
       "Feather is a fast, lightweight columnar format built on Apache Arrow, designed for quickly reading and writing data frames between Python (pandas) and R. It uses Arrow's in-memory format directly on disk, enabling zero-copy reads—data can be accessed without deserialization.",
       "Feather excels at temporary storage and data interchange between analytical tools. It's significantly faster than CSV or Parquet for reading/writing (up to 100x faster than CSV), though it sacrifices some compression and cross-platform guarantees. It's ideal for intermediate results in data pipelines."
@@ -182,7 +190,7 @@ export const mainSections = [
     Icon: FileText,
     color: "text-violet-600",
     accent: "bg-violet-50",
-    video: "",
+    image: yml_image,
     alt: "YML configuration",
     description: [
       "YML is simply an alternative file extension for YAML files—there is no technical difference between .yml and .yaml. The .yml extension became popular because it follows the 8.3 filename convention from DOS/early Windows, while .yaml is the official extension.",
