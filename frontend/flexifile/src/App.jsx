@@ -1,6 +1,8 @@
 import React, { Suspense, lazy } from 'react'
 import { Route, Routes } from 'react-router-dom';
-import PageLoader from './components/discover-pg/Navs'
+import PageLoader from './pages/DiscoverPage'
+
+import ScrollToTop from './hooks/scrollToTop';
 
 // Eagerly load components that are always visible
 import Navigation from './components/Navigation';
@@ -14,6 +16,7 @@ const DiscoverPage = lazy(() => import('./pages/DiscoverPage'));
 const HelpPage = lazy(() => import('./pages/HelpPage'));
 
 // Lazy load article components
+const GeneralPage = lazy(() => import('./components/discover-pg/General'));
 const DocumentArticle = lazy(() => import('./components/discover-pg/DocumentArticle'));
 const ImageArticle = lazy(() => import('./components/discover-pg/ImageArticle'));
 const MediaArticle = lazy(() => import('./components/discover-pg/MediaArticle'));
@@ -25,20 +28,26 @@ const App = () => {
   return (
     <div className="min-h-screen bg-white text-black">
       <Navigation />
-      
+      <ScrollToTop /> {/* resets scroll on every route change */}
+
       <Suspense fallback={<PageLoader />}>
         <Routes>
+
           <Route path="*" element={<NotFoundPage />} />
           <Route path="/" element={<HomePage />} />
           <Route path="/convert" element={<ConvertPage />} />
-          <Route path="/discover" element={<DiscoverPage />} />
-          <Route path="/help" element={<HelpPage />} />
 
-          <Route path="/discover/documents" element={<DocumentArticle />} />
-          <Route path="/discover/images" element={<ImageArticle />} />
-          <Route path="/discover/media" element={<MediaArticle />} />
-          <Route path="/discover/archives" element={<ArchiveArticle />} />
-          <Route path="/discover/data" element={<DataArticle />} />
+          <Route path="/discover" element={<DiscoverPage />}> {/* Nested Routes*/}
+            <Route index element={<GeneralPage />} /> {/* Default */}
+            <Route path="documents" element={<DocumentArticle />} />
+            <Route path="images" element={<ImageArticle />} />
+            <Route path="media" element={<MediaArticle />} />
+            <Route path="archives" element={<ArchiveArticle />} />
+            <Route path="data" element={<DataArticle />} />
+          </Route>
+
+          <Route path="/help" element={<HelpPage />} />
+          
         </Routes>
       </Suspense>
 

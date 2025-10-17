@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Home, RefreshCw, Compass, HelpCircle } from "lucide-react";
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const Navigation = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const [activeNav, setActiveNav] = useState("Home");
+    const location = useLocation(); // Track curren route
 
     const toggleMobileMenu = () => {
         setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -22,6 +23,14 @@ const Navigation = () => {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
+    // Automatically update activeNav whenever the route change
+    useEffect(() => {
+        if (location.pathname.startsWith("/convert")) setActiveNav("Convert");
+        else if (location.pathname.startsWith("/discover")) setActiveNav("Discover");
+        else if (location.pathname.startsWith("/help")) setActiveNav("Help");
+        else setActiveNav("Hove");
+    }, [location.pathname]);
 
     const navItems = [
         { href: "/", label: "Home", icon: Home },

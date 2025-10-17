@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from 'framer-motion';
 import { featuresData, gradientMap, bgColorMap } from '../../data/features' 
 import { Check, Sparkles, Zap, Shield, ArrowRight} from 'lucide-react';
@@ -182,15 +183,20 @@ const Features = () => {
                     transition={{ duration: 0.5, delay: 0.2 }}
                 >
                     <p className="text-xs text-slate-600 mb-3">
-                        Need something specific? We support 25+ file formats.
+                        Need something specific? We support 67+ file formats.
                     </p>
                     <motion.button
                         className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
                         whileHover={{ scale: 1.05, y: -2 }}
                         whileTap={{ scale: 0.98 }}
                     >
-                        <span>View All Formats</span>
-                        <ArrowRight className="w-4 h-4" />
+                        <Link 
+                            to="/discover" 
+                            className="flex items-center gap-2 text-white no-underline"
+                        >
+                            <span>View All Formats</span>
+                            <ArrowRight className="w-4 h-4" />
+                        </Link>
                     </motion.button>
                 </motion.div>
             </div>

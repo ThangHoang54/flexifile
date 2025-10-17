@@ -1,16 +1,9 @@
 import React, { Suspense, useState, lazy } from "react";
+import { Outlet } from "react-router-dom";
 import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
 import { useScrollToTop } from "../hooks/useScrollToTop";
 
-import Navs from "../components/discover-pg/Navs";
-
-// Lazy load article components
-const General = lazy(() => import('../components/discover-pg/General'));
-const DocumentArticle = lazy(() => import('../components/discover-pg/DocumentArticle'));
-const ImageArticle = lazy(() => import('../components/discover-pg/ImageArticle'));
-const MediaArticle = lazy(() => import('../components/discover-pg/MediaArticle'));
-const ArchiveArticle = lazy(() => import('../components/discover-pg/ArchiveArticle'));
-const DataArticle = lazy(() => import('../components/discover-pg/DataArticle'))
+const Navs = lazy(() => import("../components/discover-pg/Navs")); // Lazy import
 
 // Loading fallback component
 const PageLoader = () => (
@@ -27,25 +20,7 @@ const DiscoverPage = () => {
   const showScrollTop = useScrollToTop();
 
   // Track current active tab
-  const [activeTab, setActiveTab] = useState("general");
-
-  // Component swap logic
-  const renderContent = () => {
-    switch (activeTab) {
-      case "Document":
-        return <DocumentArticle />;
-      case "Image":
-        return <ImageArticle />;
-      case "Media":
-        return <MediaArticle />;
-      case "Archive":
-        return <ArchiveArticle />;
-      case "Data":
-        return <DataArticle />;
-      default:
-        return <General />;
-    }
-  };
+  const [activeTab, setActiveTab] = useState("General");
 
   return (
     <main className="min-h-screen bg-white text-gray-800 pt-20">
@@ -60,11 +35,11 @@ const DiscoverPage = () => {
       >
         {/* Lazy-loaded article section */}
         <Suspense fallback={<PageLoader />}>
-          {renderContent()}
+          <Outlet />
         </Suspense>
       </section>
 
-      {/* Optional scroll-to-top button */}
+      {/* scroll-to-top button */}
       {showScrollTop && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
