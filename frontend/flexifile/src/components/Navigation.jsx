@@ -29,7 +29,7 @@ const Navigation = () => {
         if (location.pathname.startsWith("/convert")) setActiveNav("Convert");
         else if (location.pathname.startsWith("/discover")) setActiveNav("Discover");
         else if (location.pathname.startsWith("/help")) setActiveNav("Help");
-        else setActiveNav("Hove");
+        else setActiveNav("Home");
     }, [location.pathname]);
 
     const navItems = [

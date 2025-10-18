@@ -1,12 +1,12 @@
 import React, { Suspense, lazy } from 'react'
 import { Route, Routes } from 'react-router-dom';
-import PageLoader from './pages/DiscoverPage'
+import PageLoader from '../components/PageLoader'
 
-import ScrollToTop from './hooks/scrollToTop';
+import ScrollToTop from '../hooks/scrollToTop';
 
 // Eagerly load components that are always visible
-import Navigation from './components/Navigation';
-import Footer from './components/Footer';
+import Navigation from '../components/Navigation';
+import Footer from '../components/Footer';
 
 // Lazy load pages
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
@@ -16,12 +16,12 @@ const DiscoverPage = lazy(() => import('./pages/DiscoverPage'));
 const HelpPage = lazy(() => import('./pages/HelpPage'));
 
 // Lazy load article components
-const GeneralPage = lazy(() => import('./components/discover-pg/General'));
-const DocumentArticle = lazy(() => import('./components/discover-pg/DocumentArticle'));
-const ImageArticle = lazy(() => import('./components/discover-pg/ImageArticle'));
-const MediaArticle = lazy(() => import('./components/discover-pg/MediaArticle'));
-const ArchiveArticle = lazy(() => import('./components/discover-pg/ArchiveArticle'));
-const DataArticle = lazy(() => import('./components/discover-pg/DataArticle'))
+const GeneralPage = lazy(() => import('../components/discover-pg/General'));
+const DocumentArticle = lazy(() => import('../components/discover-pg/DocumentArticle'));
+const ImageArticle = lazy(() => import('../components/discover-pg/ImageArticle'));
+const MediaArticle = lazy(() => import('../components/discover-pg/MediaArticle'));
+const ArchiveArticle = lazy(() => import('../components/discover-pg/ArchiveArticle'));
+const DataArticle = lazy(() => import('../components/discover-pg/DataArticle'))
 
 const App = () => {
 
@@ -30,7 +30,7 @@ const App = () => {
       <Navigation />
       <ScrollToTop /> {/* resets scroll on every route change */}
 
-      <Suspense fallback={<PageLoader />}>
+      <Suspense fallback={<PageLoader fullscreen text="Preparing FlexiFile..." />}>
         <Routes>
 
           <Route path="*" element={<NotFoundPage />} />

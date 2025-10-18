@@ -1,19 +1,10 @@
 import React, { Suspense, useState, lazy } from "react";
 import { Outlet } from "react-router-dom";
-import { useIntersectionObserver } from "../hooks/useIntersectionObserver";
-import { useScrollToTop } from "../hooks/useScrollToTop";
+import { useIntersectionObserver } from "../../hooks/useIntersectionObserver";
+import { useScrollToTop } from "../../hooks/useScrollToTop";
+import PageLoader from "../../components/PageLoader";
 
-const Navs = lazy(() => import("../components/discover-pg/Navs")); // Lazy import
-
-// Loading fallback component
-const PageLoader = () => (
-  <div className="flex items-center justify-center min-h-[60vh]">
-    <div className="text-center">
-      <div className="inline-block w-12 h-12 border-4 border-gray-300 border-t-blue-600 rounded-full animate-spin"></div>
-      <p className="mt-4 text-gray-600">Loading...</p>
-    </div>
-  </div>
-);
+const Navs = lazy(() => import("../../components/discover-pg/Navs")); // Lazy import
 
 const DiscoverPage = () => {
   const hasAnimated = useIntersectionObserver();
@@ -34,7 +25,7 @@ const DiscoverPage = () => {
         }`}
       >
         {/* Lazy-loaded article section */}
-        <Suspense fallback={<PageLoader />}>
+        <Suspense fallback={<PageLoader fullscreen text="Loading article..." />}>
           <Outlet />
         </Suspense>
       </section>
