@@ -461,6 +461,54 @@ const ConvertFile = () => {
                                             </>
                                         )}
                                     </motion.button>
+
+                                    {loading && (
+                                        <motion.div
+                                            className="relative mt-4 w-full h-2 rounded-full bg-slate-200 overflow-hidden"
+                                            initial={{ opacity: 0 }}
+                                            animate={{ opacity: 1 }}
+                                            exit={{ opacity: 0 }}
+                                            transition={{ duration: 0.3 }}
+                                        >
+                                            {/* Animated multicolor gradient */}
+                                            <motion.div
+                                                className="absolute top-0 left-0 h-full"
+                                                style={{
+                                                    background:
+                                                        "linear-gradient(90deg, #2563eb, #16a34a, #facc15, #9ca3af)",
+                                                    backgroundSize: "400% 100%",
+                                                }}
+                                                initial={{ width: "0%", backgroundPosition: "0% 50%" }}
+                                                animate={{
+                                                    width: ["0%", "100%"],
+                                                    backgroundPosition: ["0% 50%", "100% 50%"],
+                                                }}
+                                                transition={{
+                                                    duration: 2.5,
+                                                    repeat: Infinity,
+                                                    ease: "linear",
+                                                }}
+                                            />
+
+                                            {/* Optional: soft glowing overlay */}
+                                            <motion.div
+                                                className="absolute inset-0 bg-white/10 backdrop-blur-[1px]"
+                                                initial={{ opacity: 0 }}
+                                                animate={{ opacity: 0.3 }}
+                                                transition={{ duration: 1 }}
+                                            />
+
+                                            {/* Text below the bar */}
+                                            <motion.span
+                                                className="absolute inset-x-0 -bottom-6 text-center text-xs font-medium text-slate-600"
+                                                initial={{ opacity: 0 }}
+                                                animate={{ opacity: 1 }}
+                                                transition={{ delay: 0.4 }}
+                                            >
+                                                Processing your file...
+                                            </motion.span>
+                                        </motion.div>
+                                    )}
                                 </motion.div>
                             )}
                         </AnimatePresence>
