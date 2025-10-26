@@ -79,6 +79,14 @@ async def convert_jpg_to_webp(input_file: UploadFile = File(...), background_tas
         cleanup_file(temp_webp.name)
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
+@router.post("/jpg-to-bmp")
+async def convert_jpg_to_bmp(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/jpg-to-tiff")
+async def convert_jpg_to_tiff(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
 @router.post("/jpg-to-gif") # checked
 async def convert_jpg_to_gif(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
     """Converts JPG → GIF."""
@@ -192,43 +200,14 @@ async def convert_png_to_webp(input_file: UploadFile = File(...), background_tas
         cleanup_file(temp_webp.name)
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
-@router.post("/png-to-gif") # checked
-async def convert_png_to_gif(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
-    """Converts PNG → GIF."""
-    if not input_file.filename.lower().endswith(".png"):
-        raise HTTPException(status_code=400, detail="Input file must be a .png file.")
+@router.post("/png-to-bmp")
+async def convert_png_to_bmp(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
 
-    temp_png = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
-    temp_gif = tempfile.NamedTemporaryFile(suffix=".gif", delete=False)
+@router.post("/png-to-tiff")
+async def convert_png_to_tiff(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
 
-    try:
-        # Save uploaded PNG
-        content = await input_file.read()
-        temp_png.write(content)
-        temp_png.close()
-
-        # Convert PNG → GIF
-        with Image.open(temp_png.name) as img:
-            # Convert transparency properly for GIF palette
-            img = img.convert("RGBA")
-            img.save(temp_gif.name, "GIF", save_all=True, optimize=True)
-
-        # Schedule cleanup
-        if background_tasks:
-            background_tasks.add_task(cleanup_file, temp_png.name)
-            background_tasks.add_task(cleanup_file, temp_gif.name)
-
-        return FileResponse(
-            temp_gif.name,
-            media_type="image/gif",
-            filename=input_file.filename.replace(".png", ".gif")
-        )
-
-    except Exception as e:
-        cleanup_file(temp_png.name)
-        cleanup_file(temp_gif.name)
-        raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
-    
 # ================= WebP =============== #
 @router.post("/webp-to-png") # checked
 async def convert_webp_to_png(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
@@ -302,42 +281,10 @@ async def convert_webp_to_jpg(input_file: UploadFile = File(...), background_tas
         cleanup_file(temp_jpg.name)
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
-@router.post("/webp-to-gif") # checked
-async def convert_webp_to_gif(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
-    """Converts WEBP → GIF."""
-    if not input_file.filename.lower().endswith(".webp"):
-        raise HTTPException(status_code=400, detail="Input file must be a .webp file.")
+@router.post("/webp-to-tiff")
+async def convert_webp_to_tiff(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
 
-    temp_webp = tempfile.NamedTemporaryFile(suffix=".webp", delete=False)
-    temp_gif = tempfile.NamedTemporaryFile(suffix=".gif", delete=False)
-
-    try:
-        # Save uploaded WEBP
-        content = await input_file.read()
-        temp_webp.write(content)
-        temp_webp.close()
-
-        # Convert WEBP → GIF
-        with Image.open(temp_webp.name) as img:
-            img = img.convert("RGBA")
-            img.save(temp_gif.name, "GIF", save_all=True, optimize=True)
-
-        # Schedule cleanup
-        if background_tasks:
-            background_tasks.add_task(cleanup_file, temp_webp.name)
-            background_tasks.add_task(cleanup_file, temp_gif.name)
-
-        return FileResponse(
-            temp_gif.name,
-            media_type="image/gif",
-            filename=input_file.filename.replace(".webp", ".gif")
-        )
-
-    except Exception as e:
-        cleanup_file(temp_webp.name)
-        cleanup_file(temp_gif.name)
-        raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
-    
 # ================= GIF =============== #
 @router.post("/gif-to-png") # checked
 async def convert_gif_to_png(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
@@ -413,41 +360,127 @@ async def convert_gif_to_jpg(input_file: UploadFile = File(...), background_task
         cleanup_file(temp_jpg.name)
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
-@router.post("/gif-to-webp") # checked
-async def convert_gif_to_webp(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
-    """Converts GIF → WEBP (supports both static and animated GIFs)."""
-    if not input_file.filename.lower().endswith(".gif"):
-        raise HTTPException(status_code=400, detail="Input file must be a .gif file.")
+@router.post("/gif-to-mp4")
+async def convert_gif_to_mp4(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
 
-    temp_gif = tempfile.NamedTemporaryFile(suffix=".gif", delete=False)
-    temp_webp = tempfile.NamedTemporaryFile(suffix=".webp", delete=False)
+# ============ BMP =============== #
 
-    try:
-        # Save uploaded GIF
-        content = await input_file.read()
-        temp_gif.write(content)
-        temp_gif.close()
+@router.post("/bmp-to-png")
+async def convert_bmp_to_png(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
 
-        # Convert GIF → WEBP (preserve animation if exists)
-        with Image.open(temp_gif.name) as img:
-            if getattr(img, "is_animated", False):
-                img.save(temp_webp.name, "WEBP", save_all=True, optimize=True, loop=0, quality=90, method=6)
-            else:
-                img.convert("RGBA").save(temp_webp.name, "WEBP", quality=90, method=6)
+@router.post("/bmp-to-jpg")
+async def convert_bmp_to_jpg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
 
-        # Schedule cleanup
-        if background_tasks:
-            background_tasks.add_task(cleanup_file, temp_gif.name)
-            background_tasks.add_task(cleanup_file, temp_webp.name)
+# ============ TIFF =============== #
 
-        return FileResponse(
-            temp_webp.name,
-            media_type="image/webp",
-            filename=input_file.filename.replace(".gif", ".webp")
-        )
+@router.post("/tiff-to-png")
+async def convert_tiff_to_png(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
 
-    except Exception as e:
-        cleanup_file(temp_gif.name)
-        cleanup_file(temp_webp.name)
-        raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
-    
+@router.post("/tiff-to-jpg")
+async def convert_tiff_to_jpg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/tiff-to-webp")
+async def convert_tiff_to_webp(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ ICO =============== #
+
+@router.post("/ico-to-png")
+async def convert_ico_to_png(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/bmp-to-jpg")
+async def convert_ico_to_jpg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ SVG =============== #
+
+@router.post("/svg-to-png")
+async def convert_svg_to_png(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/svg-to-jpg")
+async def convert_svg_to_jpg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/svg-to-pdf")
+async def convert_svg_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ HEIC =============== #
+
+@router.post("/heic-to-png")
+async def convert_heic_to_png(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/heic-to-jpg")
+async def convert_heic_to_jpg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/heic-to-webp")
+async def convert_heic_to_webp(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ AVIF =============== #
+
+@router.post("/avif-to-png")
+async def convert_avif_to_png(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/avif-to-jpg")
+async def convert_avif_to_jpg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/avif-to-webp")
+async def convert_avif_to_webp(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ PSD =============== #
+
+@router.post("/psd-to-png")
+async def convert_psd_to_png(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/bsd-to-jpg")
+async def convert_psd_to_jpg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ RAW =============== #
+
+@router.post("/raw-to-tiff")
+async def convert_raw_to_tiff(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/raw-to-jpg")
+async def convert_raw_to_jpg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ EXR =============== #
+
+@router.post("/exr-to-png")
+async def convert_exr_to_png(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/exr-to-jpg")
+async def convert_exr_to_jpg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/exr-to-tiff")
+async def convert_exr_to_tiff(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ TGA =============== #
+
+@router.post("/tga-to-png")
+async def convert_tga_to_png(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/tga-to-jpg")
+async def convert_tga_to_jpg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+

@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import api from '../../../api';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Upload, File, X, Download, ArrowRight, CheckCircle2, AlertCircle, Loader2, FileText, Image, Music, Video, Archive } from 'lucide-react';
+import { Upload, File, X, Download, ArrowRight, CheckCircle2, AlertCircle, Loader2, FileText, Image, Video, Archive, FileAudioIcon } from 'lucide-react';
 import { conversionOptions } from '../../data/convert/options';
+import { getOutputExtension } from '../../data/convert/outputExtenstion'
 
 const getFileExtension = (filename) => {
     return filename.split('.').pop().toLowerCase();
@@ -11,7 +12,7 @@ const getFileExtension = (filename) => {
 const getFileIcon = (extension) => {
     if (['pdf', 'docx', 'txt', 'md'].includes(extension)) return FileText;
     if (['jpg', 'png', 'webp', 'gif'].includes(extension)) return Image;
-    if (['mp3', 'wav'].includes(extension)) return Music;
+    if (['mp3', 'wav'].includes(extension)) return FileAudioIcon;
     if (['mp4', 'avi'].includes(extension)) return Video;
     if (['zip', 'tar', 'gz'].includes(extension)) return Archive;
     return File;
@@ -102,32 +103,6 @@ const ConvertFile = () => {
         }
     };
 
-    const getOutputExtension = () => {
-        if (!mode) return '';
-        const parts = mode.split('-to-');
-        if (parts.length === 2) {
-            const output = parts[1];
-            switch (output) {
-                case 'docx': return '.docx';
-                case 'pdf': return '.pdf';
-                case 'txt': return '.txt';
-                case 'markdown': return '.md';
-                case 'png': return '.png';
-                case 'jpg': return '.jpg';
-                case 'webp': return '.webp';
-                case 'gif': return '.gif';
-                case 'mp3': return '.mp3';
-                case 'mp4': return '.mp4';
-                case 'avi': return '.avi';
-                case 'zip': return '.zip';
-                case 'tar': return '.tar';
-                case 'gz': return '.gz';
-                default: return '';
-            }
-        }
-        return '';
-    };
-
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -160,7 +135,7 @@ const ConvertFile = () => {
                 filename = contentDisposition.split("filename=")[1].replace(/"/g, "");
             } else {
                 const baseName = file.name.split('.').slice(0, -1).join('.') || 'converted-file';
-                const outputExt = getOutputExtension();
+                const outputExt = getOutputExtension(mode); // pass mode into function to get corresponding output extension
                 filename = `${baseName}${outputExt}`
             }
 
@@ -383,7 +358,7 @@ const ConvertFile = () => {
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                         {availableOptions.map((option) => {
                                             const OptionIcon = option.icon;
-                                            const isSelected = mode === option.value;
+                                            const isSelected = mode === option.value; // end point mode.
 
                                             return (
                                                 <motion.button

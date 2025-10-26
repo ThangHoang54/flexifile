@@ -1,8 +1,9 @@
 # --- Core backend ---
 fastapi               # Main web framework
 uvicorn               # ASGI server for FastAPI
-pydantic              # Data validation & settings management
-pydantic-settings
+gunicorn
+pydantic              # Data validation & settings management 
+pydantic_settings
 
 # --- File upload & response handling ---
 python-multipart       # Enables FastAPI to handle file uploads
@@ -13,9 +14,12 @@ pypandoc               # Convert between docx, pdf, md, txt, etc.
 python-docx            # For direct docx manipulations
 docx2pdf               # DOCX → PDF (via MS Word or LibreOffice)
 pdf2docx               # PDF → DOCX conversion
+pypdf
+fpdf
 reportlab              # PDF generation (used in some conversion utilities)
-pypdf                  # PDF -> TXT
-fpdf                   # TXT -> PDF
+playwright             # please write `playwright install` under venv activate
+markdown-it-py
+linkify-it-py
 
 # --- Image conversions ---
 pillow                 # Image processing (JPG, PNG, GIF, WEBP, etc.)

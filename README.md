@@ -118,7 +118,7 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 | `.webm` | `.mp4`, `.mov`, `.avi` | Web-optimized format |
 | `.mov` | `.mp4`, `.webm` | Apple QuickTime format |
 | `.mkv` | `.mp4`, `.webm` | High-quality Matroska container |
-| `.avi` | `.mp4`, `.webm` | Legacy video format |
+| `.avi` | `.mp4`, `.webm`, `.mp3` | Legacy video format |
 | `.flv` | `.mp4`, `.webm` | Flash Video conversion |
 | `.wmv` | `.mp4`, `.webm` | Windows Media Video |
 | `.m2ts` / `.ts` | `.mp4`, `.mkv` | Transport stream formats |
@@ -138,8 +138,8 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 
 | From Format | Convert To | Notes |
 |-------------|------------|-------|
-| `.zip` | `.tar`, `.tar.gz`, `.7z` | Universal archive format |
-| `.tar` | `.zip`, `.7z` | Unix tape archive |
+| `.zip` | `.tar`, `.gz`, `.tar.gz`, `.7z` | Universal archive format |
+| `.tar` | `.zip`, `.gz`, `.7z` | Unix tape archive |
 | `.tar.gz` | `.zip`, `.7z` | Gzip-compressed tar |
 | `.tar.bz2` | `.zip`, `.tar.gz` | Bzip2-compressed tar |
 | `.tar.xz` | `.zip`, `.tar.gz` | XZ-compressed tar |
@@ -216,7 +216,7 @@ cd flexifile
 cd backend
 python -m venv vern # Create and activate a virtual environment
 source venv/bin/activate  # (Window: .\venv\Scripts\Activate.ps1)
-pip install -r ..\requirements.txt # Install Python dependencies
+pip install -r .\requirements.txt # Install Python dependencies
 python main.py # Run the backend server
 deactivate # deactivate venv
 ```

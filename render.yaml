@@ -1,0 +1,21 @@
+services:
+  # === Backend (Python FastAPI) ===
+  - type: web
+    name: flexifile-backend
+    env: python
+    rootDir: backend
+    region: singapore
+    buildCommand: |
+      apt-get update && apt-get install -y ffmpeg
+      pip install -r requirements.txt
+      playwright install --with-deps
+    startCommand: guicorn main:app -k uvicorn.workers.UvicornWorker --workers 4 --bind 0.0.0.0:$PORT
+    plan: free 
+  # === Frontend (React + Vite) ===
+  - type: static
+    name: flexifile
+    rootDir: frontend/flexifile
+    region: singapore
+    buildCommand: npm install && npm run build
+    publishDir: dist
+    plan: free 

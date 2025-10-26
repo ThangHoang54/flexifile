@@ -2,7 +2,7 @@ import os
 import tempfile
 from fastapi import APIRouter, UploadFile, File, HTTPException, BackgroundTasks
 from fastapi.responses import FileResponse
-from support import cleanup_file
+from support import cleanup_file, run_playwright_conversion
 import docx2pdf
 from pdf2docx import Converter
 import pypandoc
@@ -16,6 +16,9 @@ from reportlab.lib.units import inch
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 from reportlab.lib.enums import TA_LEFT
 import fitz  # PyMuPDF
+import re
+import asyncio
+from markdown_it import MarkdownIt
 
 router = APIRouter()
 
@@ -343,6 +346,138 @@ async def convert_pdf_to_markdown(input_file: UploadFile = File(...), background
             detail=f"Conversion failed: {str(e)}"
         )
     
+@router.post("/pdf-to-epub") # checked
+async def convert_pdf_to_epub(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    """
+    Converts a PDF file (.pdf) → ePub (.epub)
+    This is a two-step process:
+    1. PDF → Markdown (using PyMuPDF/fitz)
+    2. Markdown → ePub (using pypandoc)
+    """
+    # 1. Validation
+    if not input_file.filename.lower().endswith(".pdf"):
+        raise HTTPException(status_code=400, detail="Input file must be a .pdf file.")
+
+    # 2. Initialize temp paths
+    temp_pdf_path = None
+    temp_md_path = None
+    temp_epub_path = None
+    base_filename = input_file.filename.rsplit('.', 1)[0]
+    
+    # Keep track of all files to clean up
+    files_to_cleanup = []
+
+    try:
+        # === STEP 1: PDF -> Markdown (using PyMuPDF logic) ===
+        
+        print(f"\n{'='*60}")
+        print(f"PDF→ePub (Step 1: PDF→MD): {input_file.filename}")
+        print(f"{'='*60}")
+
+        # Save PDF
+        fd_pdf, temp_pdf_path = tempfile.mkstemp(suffix=".pdf")
+        os.close(fd_pdf)
+        files_to_cleanup.append(temp_pdf_path)
+        
+        pdf_content = await input_file.read()
+        with open(temp_pdf_path, "wb") as f:
+            f.write(pdf_content)
+        print(f"✓ Saved PDF: {len(pdf_content)} bytes")
+
+        # Create intermediate markdown file
+        fd_md, temp_md_path = tempfile.mkstemp(suffix=".md")
+        os.close(fd_md)
+        files_to_cleanup.append(temp_md_path)
+
+        # Extract text with PyMuPDF (logic from your /pdf-to-markdown)
+        doc = fitz.open(temp_pdf_path)
+        markdown_parts = []
+        
+        # Add a title page for the ePub
+        markdown_parts.append(f"# {base_filename}\n\n")
+        markdown_parts.append(f"*Converted from PDF - {doc.page_count} pages*\n\n")
+        markdown_parts.append("---\n\n") # Horizontal rule
+
+        # Extract text from each page
+        for page_num in range(doc.page_count):
+            page = doc[page_num]
+            text = page.get_text("text") # Get plain text
+            
+            if text.strip():
+                markdown_parts.append(text)
+                # Add a separator between pages
+                markdown_parts.append("\n\n---\n\n") 
+        doc.close()
+
+        # Combine and clean up
+        markdown_content = "".join(markdown_parts)
+        markdown_content = re.sub(r'\n{4,}', '\n\n\n', markdown_content)
+        markdown_content = markdown_content.replace("\r\n", "\n")
+        
+        print(f"✓ Extracted {len(markdown_content)} characters to Markdown")
+
+        # Write intermediate markdown file
+        with open(temp_md_path, "w", encoding="utf-8") as f:
+            f.write(markdown_content)
+
+        # === STEP 2: Markdown -> ePub (using pypandoc) ===
+
+        print(f"\n{'='*60}")
+        print(f"PDF→ePub (Step 2: MD→ePub)")
+        print(f"{'='*60}")
+
+        # Create path for final ePub output
+        fd_epub, temp_epub_path = tempfile.mkstemp(suffix=".epub")
+        os.close(fd_epub)
+        files_to_cleanup.append(temp_epub_path)
+
+        # Convert the intermediate Markdown file to ePub
+        pypandoc.convert_file(
+            temp_md_path,    # <-- INPUT is now the .md file
+            "epub",
+            format="md",     # <-- Explicitly state input format is markdown
+            outputfile=temp_epub_path,
+            extra_args=[
+                "--standalone", # Create a full, self-contained ePub
+                "--toc",        # Generate a Table of Contents
+                f"--metadata=title:{base_filename}" # Set ePub title metadata
+            ]
+        )
+        
+        print(f"✓ Converted Markdown to ePub: {temp_epub_path}")
+
+        # 6. Schedule background cleanup for ALL temp files
+        if background_tasks:
+            for f_path in files_to_cleanup:
+                background_tasks.add_task(cleanup_file, f_path)
+        
+        # 7. Return the generated ePub file
+        return FileResponse(
+            temp_epub_path,
+            media_type="application/epub+zip",
+            filename=f"{base_filename}.epub"
+        )
+
+    except Exception as e:
+        # 8. Handle errors and perform immediate cleanup
+        for f_path in files_to_cleanup:
+            if f_path and os.path.exists(f_path):
+                cleanup_file(f_path)
+        
+        # Consistent, detailed error logging
+        print("\n" + "!" * 60)
+        print(f"PDF→ePub Conversion Error")
+        print(f"File: {input_file.filename}")
+        print(f"Error: {type(e).__name__}: {str(e)}")
+        print("Traceback:")
+        traceback.print_exc()
+        print("!" * 60 + "\n")
+        
+        raise HTTPException(
+            status_code=500, 
+            detail=f"Conversion failed: {type(e).__name__}: {str(e)}"
+        )
+
 # ============ TXT =============== #
 @router.post("/txt-to-docx") # checked
 async def convert_txt_to_docx(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
@@ -588,7 +723,7 @@ async def convert_txt_to_markdown(input_file: UploadFile = File(...), background
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
     
 # ============ MD =============== #
-@router.post("/markdown-to-docx")
+@router.post("/markdown-to-docx") # checked
 async def convert_markdown_to_docx(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
     """
     Converts a Markdown (.md) file → DOCX
@@ -628,99 +763,285 @@ async def convert_markdown_to_docx(input_file: UploadFile = File(...), backgroun
         cleanup_file(temp_docx_path)
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
-@router.post("/markdown-to-pdf")
-async def convert_markdown_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+@router.post("/markdown-to-pdf") # checked
+async def convert_markdown_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None): 
     """
     Converts a Markdown (.md) file → PDF
-    Uses pypandoc for high-quality document rendering.
+    Uses a 2-step process:
+    1. MD → HTML (with markdown-it-py)
+    2. HTML → PDF (with Playwright's sync API in a separate thread)
     """
-    if not input_file.filename.lower().endswith(".md"):
-        raise HTTPException(status_code=400, detail="Input file must be a .md file.")
+    if not input_file.filename.lower().endswith((".md", ".markdown")):
+        raise HTTPException(status_code=400, detail="Input file must be a .md or .markdown file.")
 
+    files_to_cleanup = []
+    temp_pdf_path = None
+    
     try:
-        # Save uploaded Markdown
-        temp_md_path = tempfile.NamedTemporaryFile(suffix=".md", delete=False).name
-        with open(temp_md_path, "wb") as f:
-            f.write(await input_file.read())
+        # 5. Read the file asynchronously
+        md_content_bytes = await input_file.read()
+        md_content = md_content_bytes.decode('utf-8')
 
-        temp_pdf_path = tempfile.NamedTemporaryFile(suffix=".pdf", delete=False).name
+        # === STEP 1: Markdown → HTML (Pure Python) ===
+        print(f"MD→PDF Step 1 (MD→HTML) for {input_file.filename}")
+        md = MarkdownIt("gfm-like")
+        html_content = md.render(md_content)
+        
+        # Add some basic styling for the PDF
+        html_with_style = f"""
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <style>
+                body {{ 
+                    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                    line-height: 1.6; 
+                    padding: 2em; 
+                    max-width: 800px; /* Optional: Constrain width */
+                    margin: 0 auto;     /* Optional: Center content */
+                }}
+                pre {{ 
+                    background-color: #f4f4f4; 
+                    padding: 1em; 
+                    border-radius: 5px; 
+                    overflow-x: auto; 
+                }}
+                code {{ 
+                    font-family: "Courier New", Courier, monospace; 
+                }}
+                blockquote {{ 
+                    border-left: 5px solid #ccc; 
+                    padding-left: 1em; 
+                    margin-left: 0; 
+                    color: #555;
+                }}
 
-        # Markdown → PDF conversion
-        pypandoc.convert_file(
-            temp_md_path,
-            "pdf",
-            outputfile=temp_pdf_path,
-            extra_args=["--standalone"]
+                /* === NEW & IMPROVED TABLE STYLES === */
+                table {{ 
+                    border-collapse: collapse; 
+                    width: 100%; 
+                    margin-bottom: 1.5em; /* Space after table */
+                    font-size: 0.95em;
+                }}
+                th, td {{ 
+                    border: 1px solid #ddd; 
+                    padding: 10px 12px; /* More padding */
+                    text-align: left;    /* Align text left */
+                }}
+                th {{ 
+                    background-color: #f2f2f2; 
+                    font-weight: 600; /* Bolder header */
+                }}
+                /* "Zebra striping" for rows */
+                tr:nth-child(even) {{ 
+                    background-color: #f9f9f9; 
+                }}
+            </style>
+        </head>
+        <body>
+            {html_content}
+        </body>
+        </html>
+        """
+
+        # 2. Create path for final PDF output
+        temp_pdf = tempfile.NamedTemporaryFile(suffix=".pdf", delete=False)
+        temp_pdf_path = temp_pdf.name
+        files_to_cleanup.append(temp_pdf_path)
+        temp_pdf.close() # Close handle
+
+        # === STEP 2: HTML → PDF (with Playwright) ===
+        
+        # 6. Run the blocking function in a separate thread
+        await asyncio.to_thread(
+            run_playwright_conversion, 
+            html_with_style, 
+            temp_pdf_path
         )
+        
+        print(f"✓ Main thread received completion from Playwright")
 
-        # Cleanup after response
-        background_tasks.add_task(cleanup_file, temp_md_path)
-        background_tasks.add_task(cleanup_file, temp_pdf_path)
+        # 4. Schedule cleanup
+        if background_tasks:
+            for f_path in files_to_cleanup:
+                background_tasks.add_task(cleanup_file, f_path)
 
+        # 5. Return File Response
         return FileResponse(
             temp_pdf_path,
             media_type="application/pdf",
-            filename=input_file.filename.replace(".md", ".pdf")
+            filename=input_file.filename.replace(".md", ".pdf").replace(".markdown", ".pdf")
         )
 
     except Exception as e:
-        cleanup_file(temp_md_path)
-        cleanup_file(temp_pdf_path)
-        raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
+        # 6. Robust error handling
+        print("\n" + "!" * 60)
+        print(f"Markdown→PDF Conversion Error")
+        print(f"File: {input_file.filename}")
+        print(f"Error: {type(e).__name__}: {str(e)}")
+        print("Traceback:")
+        traceback.print_exc()
+        print("!" * 60 + "\n")
 
-@router.post("/markdown-to-txt") 
-async def convert_markdown_to_txt(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+        # Clean up all temp files immediately on error
+        for f_path in files_to_cleanup:
+            if f_path and os.path.exists(f_path):
+                cleanup_file(f_path)
+            
+        raise HTTPException(
+            status_code=500, 
+            detail=f"Conversion failed: {type(e).__name__}: {str(e)}"
+        )
+    
+@router.post("/markdown-to-html") # checked
+async def convert_markdown_to_html(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
     """
-    Converts a Markdown (.md) file → plain text (.txt).
-    Strips Markdown syntax while preserving readable text.
+    Converts a Markdown (.md) file → HTML (.html)
+    Uses pypandoc for accurate structure preservation.
     """
-    if not input_file.filename.lower().endswith(".md"):
-        raise HTTPException(status_code=400, detail="Input file must be a .md file.")
+    # 1. Validation
+    if not input_file.filename.lower().endswith((".md", ".markdown")):
+        raise HTTPException(status_code=400, detail="Input file must be a .md or .markdown file.")
 
-    # Initialize for cleanup scope
-    temp_txt_path = None 
+    # 2. Initialize temp paths
+    temp_md_path = None
+    temp_html_path = None
+    base_filename = input_file.filename.rsplit('.', 1)[0]
 
     try:
-        md_content = await input_file.read()
-        text = md_content.decode("utf-8", errors="ignore")
+        # 3. Save uploaded Markdown
+        temp_md = tempfile.NamedTemporaryFile(suffix=".md", delete=False)
+        temp_md_path = temp_md.name
+        temp_md.write(await input_file.read())
+        temp_md.close()
 
-        # --- Enhanced and Targeted Markdown Stripping ---
-        
-        # 1. Remove code blocks (and often lists/headings) by replacing the whole line
-        plain_text = re.sub(r'(`{3}.*?`{3}|^- .*|^#+ .*|^\s*[-*+] .*|^> ?.*)', '', text, flags=re.MULTILINE | re.DOTALL)
-        
-        # 2. Remove inline code, links, and images (preserving the link text)
-        plain_text = re.sub(r'\[(.*?)\]\(.*?\)', r'\1', plain_text) # [Link Text](URL) -> Link Text
-        plain_text = re.sub(r'!\[(.*?)\]\(.*?\)', r'\1', plain_text) # ![Image Alt Text](URL) -> Image Alt Text
-        plain_text = re.sub(r'`(.*?)`', r'\1', plain_text) # `inline code` -> inline code
+        # 4. Create path for HTML output
+        temp_html = tempfile.NamedTemporaryFile(suffix=".html", delete=False)
+        temp_html_path = temp_html.name
+        temp_html.close()
 
-        # 3. Remove bold/italic markers
-        plain_text = re.sub(r'(\*\*|__|__|\*|_)', '', plain_text)
-        
-        # 4. Collapse multiple newlines and normalize whitespace
-        plain_text = re.sub(r'\n{2,}', '\n\n', plain_text).strip()
-        plain_text = re.sub(r'[ \t]+', ' ', plain_text) # Tabs/multiple spaces -> single space
+        # 5. Markdown → HTML conversion
+        pypandoc.convert_file(
+            temp_md_path,
+            "html",
+            outputfile=temp_html_path,
+            extra_args=[
+                "--standalone",  # Create a full HTML doc (<html>, <head>, <body>)
+                "--self-contained", # Embed assets like CSS (if any)
+                f"--metadata=title:{base_filename}" # Set the HTML <title>
+            ]
+        )
 
-        # Temporary file creation using mkstemp for robustness
-        fd, temp_txt_path = tempfile.mkstemp(suffix=".txt")
-
-        # Write to file descriptor
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(plain_text)
-
-        # Schedule file cleanup
+        # 6. Schedule cleanup
         if background_tasks:
-            background_tasks.add_task(cleanup_file, temp_txt_path)
+            background_tasks.add_task(cleanup_file, temp_md_path)
+            background_tasks.add_task(cleanup_file, temp_html_path)
 
-        # Return file response
+        # 7. Return File Response
         return FileResponse(
-            temp_txt_path,
-            media_type="text/plain",
-            filename=input_file.filename.replace(".md", ".txt")
+            temp_html_path,
+            media_type="text/html",
+            filename=f"{base_filename}.html"
         )
 
     except Exception as e:
-        # Robust cleanup on error
-        if temp_txt_path:
-            cleanup_file(temp_txt_path)
-        raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
+        # 8. Error handling and cleanup
+        if temp_md_path:
+            cleanup_file(temp_md_path)
+        if temp_html_path:
+            cleanup_file(temp_html_path)
+
+        # Consistent error logging
+        print("\n" + "!" * 60)
+        print(f"Markdown→HTML Conversion Error")
+        print(f"File: {input_file.filename}")
+        print(f"Error: {type(e).__name__}: {str(e)}")
+        print("Traceback:")
+        traceback.print_exc()
+        print("!" * 60 + "\n")
+            
+        raise HTTPException(
+            status_code=500, 
+            detail=f"Conversion failed: {type(e).__name__}: {str(e)}"
+        )
+    
+# ============ HTML =============== #
+
+@router.post("/html-to-pdf")
+async def convert_html_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/html-to-markdown")
+async def convert_html_to_markdown(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/html-to-txt")
+async def convert_html_to_txt(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ ODT =============== #
+
+@router.post("/odt-to-pdf")
+async def convert_odt_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/odt-to-docx")
+async def convert_odt_to_docx(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ RTF =============== #
+
+@router.post("/rtf-to-pdf")
+async def convert_rtf_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/rtf-to-markdown")
+async def convert_rtf_to_markdown(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/rtf-to-txt")
+async def convert_rtf_to_txt(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ EPUB =============== #
+
+@router.post("/epub-to-pdf")
+async def convert_epub_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/epub-to-markdown")
+async def convert_epub_to_markdown(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ MOBI =============== #
+
+@router.post("/mobi-to-pdf")
+async def convert_mobi_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/mobi-to-epub")
+async def convert_mobi_to_epub(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ TEX =============== #
+
+@router.post("/tex-to-pdf")
+async def convert_tex_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ PPTX =============== #
+
+@router.post("/pptx-to-pdf")
+async def convert_pptx_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ============ MDX =============== #
+
+@router.post("/mdx-to-pdf")
+async def convert_mdx_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/mdx-to-html")
+async def convert_mdx_to_html(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass

@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from routers import router_document, router_image, router_media, router_archive
+from routers import router_document, router_image, router_media, router_archive, router_data
 from fastapi.middleware.cors import CORSMiddleware
 from core.config import settings
 
@@ -18,7 +18,7 @@ app.include_router(router_document, prefix="/convert")
 app.include_router(router_image, prefix="/convert")
 app.include_router(router_media, prefix="/convert")
 app.include_router(router_archive, prefix="/convert")
-
+app.include_router(router_data, prefix="/convert")
 
 if __name__ == "__main__":
     import uvicorn

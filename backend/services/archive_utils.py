@@ -88,6 +88,14 @@ async def convert_zip_to_gz(input_file: UploadFile = File(...), background_tasks
         cleanup_file(temp_gz_path)
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
+@router.post("/zip-to-tar.gz")
+async def convert_zip_to_tar_gz(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/zip-to-7z") 
+async def convert_zip_to_7z(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
+    pass
+
 # ================= TAR =============== #
 @router.post("/tar-to-zip") # checked
 async def convert_tar_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
@@ -169,7 +177,38 @@ async def convert_tar_to_gz(input_file: UploadFile = File(...), background_tasks
         cleanup_file(temp_tar_path)
         cleanup_file(temp_targz_path)
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
-    
+
+@router.post("/tar-to-7z") 
+async def convert_tar_to_7z(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ================= TAR.GZ =============== #
+@router.post("/tar.gz-to-zip") 
+async def convert_tar_gz_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/tar.gz-to-7z") 
+async def convert_tar_gz_to_7z(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ================= TAR.BZ2 =============== #
+@router.post("/tar.bz2-to-zip") 
+async def convert_tar_bz2_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/tar.bz2-to-tar.gz") 
+async def convert_tar_bz2_to_tar_gz(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ================= TAR.XZ =============== #
+@router.post("/tar.xz-to-zip") 
+async def convert_tar_xz_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/tar.xz-to-tar.gz") 
+async def convert_tar_xz_to_tar_gz(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
 # ================= GZ =============== #
 @router.post("/gz-to-zip") # checked
 async def convert_gz_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
@@ -301,3 +340,38 @@ async def convert_gz_to_tar(input_file: UploadFile = File(...), background_tasks
         shutil.rmtree(temp_dir, ignore_errors=True)
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
     
+# ================= BZ2 =============== #
+@router.post("/bz2-to-zip") 
+async def convert_bz2_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/bz2-to-tar") 
+async def convert_bz2_to_tar(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ================= XZ =============== #
+@router.post("/xz-to-zip") 
+async def convert_xz_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/xz-to-tar") 
+async def convert_xz_to_tar(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ================= 7Z =============== #
+@router.post("/7z-to-zip") 
+async def convert_7z_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/7z-to-tar") 
+async def convert_7z_to_tar(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+# ================= RAR =============== #
+@router.post("/rar-to-zip") 
+async def convert_rar_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
+
+@router.post("/rar-to-tar") 
+async def convert_rar_to_tar(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+    pass
