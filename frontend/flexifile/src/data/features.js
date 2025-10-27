@@ -1,4 +1,4 @@
-import { FileText, Image, Film, Music, Archive, Database } from 'lucide-react';
+import { FileText, Image, Film, Archive, Database } from 'lucide-react';
 
 export const featuresData = {
     title: "What can FlexiFile Do?",
@@ -6,7 +6,7 @@ export const featuresData = {
     features: [
         {
             category: "Documents",
-            icon: FileText,
+            icon: FileText, 
             tagline: "From classroom to boardroom",
             description: "Convert between 12 formats. Perfect for reports, resumes, ebooks, presentations, and publishing online.",
             highlight: [
@@ -17,7 +17,7 @@ export const featuresData = {
         },
         {
             category: "Images",
-            icon: Image,
+            icon: Image, 
             tagline: "Pictures that fit anywhere",
             description: "Transform between 15 formats. Ideal for photographers, designers, bloggers, and social media.",
             highlight: [
@@ -39,7 +39,7 @@ export const featuresData = {
         },
         {
             category: "Archives",
-            icon: Archive,
+            icon: Archive, 
             tagline: "Pack it up, unzip it fast",
             description: "Convert between 10 archive formats. Move projects, back up data, or share large files effortlessly.",
             highlight: [
@@ -50,7 +50,7 @@ export const featuresData = {
         },
         {
             category: "Data",
-            icon: Database,
+            icon: Database, 
             tagline: "Structured data, any format",
             description: "Convert between 10 data formats. Essential for developers, analysts, and automation workflows.",
             highlight: [
@@ -73,7 +73,7 @@ export const gradientMap = {
 export const bgColorMap = {
     Documents: "bg-blue-50",
     Images: "bg-purple-50",
-    "Audio & Video": "from-orange-50",
+    "Audio & Video": "bg-orange-50",
     Archives: "bg-green-50",
     Data: "bg-indigo-50"
 };

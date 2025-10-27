@@ -59,7 +59,7 @@ const Navigation = () => {
                         onClick={() => handleNavClick("Home")}
                     >
                         <div className="w-7 h-7 bg-gray rounded-lg flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-12">
-                            <img src='../FlexiFile-Logo.png'/>
+                            <img src='../FlexiFile-Logo.png' className='select-none pointer-events-none'/>
                         </div>
                         <span className="text-lg font-bold text-black transition-all duration-300 group-hover:tracking-wider">
                             FlexiFile

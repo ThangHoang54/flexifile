@@ -1,5 +1,6 @@
-import hero from "../assets/article/data/hero.avif";
 import { Database, Table, FileJson, FileSpreadsheet, Braces, FileText } from "lucide-react";
+
+const cloudinaryBase = import.meta.env.VITE_CLOUDINARY_BASE;
 
 const csv_video = "https://www.youtube.com/watch?v=UofTplCVkYI";
 const json_video = "https://www.youtube.com/watch?v=iiADhChRriM";
@@ -15,7 +16,7 @@ const yml_image = "https://wp.keploy.io/wp-content/uploads/2025/01/Whats-the-Cor
 export const dataData = {
   title: "Structured Data: Formats for the Digital Age",
   subtitle: "Understanding 10 data formats from CSV and JSON to Parquet and Feather for analytics, APIs, and big data processing.",
-  heroImage: hero,
+  heroImage: `${cloudinaryBase}v1761573254/hero_qufrz6.avif`,
 };
 
 export const timelineEvents = [

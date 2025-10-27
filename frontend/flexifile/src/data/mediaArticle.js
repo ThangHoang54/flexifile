@@ -1,5 +1,6 @@
-import hero from "../assets/article/media/hero.jpg";
 import { Music, Film, HardDrive, Headphones, Video, Disc } from "lucide-react";
+
+const cloudinaryBase = import.meta.env.VITE_CLOUDINARY_BASE;
 
 const mp3_video = "https://www.youtube.com/watch?v=iF_26I5sqfE";
 const wav_video = "https://www.youtube.com/watch?v=5Lpx12aVGms";
@@ -24,7 +25,7 @@ const ts_image = "https://cdn.prod.website-files.com/60d04919d1bfb15197ff937e/67
 export const mediaData = {
   title: "The Sound and Motion: A Guide to Media Formats",
   subtitle: "Understanding 20 audio and video formats from MP3 and MP4 to FLAC, WebM, and MKV for streaming, quality, and archival.",
-  heroImage: hero
+  heroImage: `${cloudinaryBase}v1761573232/hero_qidjd8.jpg`
 };
 
 export const timelineEvents = [

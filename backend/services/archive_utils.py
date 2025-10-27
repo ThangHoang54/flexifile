@@ -93,7 +93,7 @@ async def convert_zip_to_tar_gz(input_file: UploadFile = File(...), background_t
     pass
 
 @router.post("/zip-to-7z") 
-async def convert_zip_to_7z(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
+async def convert_zip_to_7z(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
     pass
 
 # ================= TAR =============== #

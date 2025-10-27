@@ -1,5 +1,6 @@
-import hero from "../assets/article/img/hero.jpg";
 import { Image, Frame, Zap, PlaySquare, Aperture, Layers } from "lucide-react";
+
+const cloudinaryBase = import.meta.env.VITE_CLOUDINARY_BASE;
 
 const jpg_video = "https://www.youtube.com/watch?v=Kv1Hiv3ox8I";
 const png_video = "https://www.youtube.com/watch?v=j-qWvyeLtyo";
@@ -19,7 +20,7 @@ const tga_video = "https://www.youtube.com/watch?v=KHSxOy9vAwI";
 export const imageData = {
   title: "The Digital Canvas: A Guide to Image Formats",
   subtitle: "Understanding 15 image formats from JPG and PNG to modern WebP, HEIC, and professional RAW for web, photography, and design.",
-  heroImage: hero
+  heroImage: `${cloudinaryBase}v1761573224/hero_zlkidf.jpg`
 };
 
 export const timelineEvents = [

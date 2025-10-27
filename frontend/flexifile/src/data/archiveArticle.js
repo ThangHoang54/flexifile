@@ -1,5 +1,6 @@
-import hero from "../assets/article/archive/hero.jpg";
 import { Package, Archive, FileDown, HardDrive, FolderArchive, Layers } from "lucide-react";
+
+const cloudinaryBase = import.meta.env.VITE_CLOUDINARY_BASE;
 
 const zip_video = "https://www.youtube.com/watch?v=1sV-3-vPx3I";
 const tar_video = "https://www.youtube.com/watch?v=Euub2EAt8jQ";
@@ -15,7 +16,7 @@ const tar_xz_video = "https://www.youtube.com/watch?v=IBv_I8VUnIA";
 export const archiveData = {
   title: "The Art of Bundling: A Guide to Archive Formats",
   subtitle: "Understanding 10 archive formats from ZIP and TAR to 7Z and RAR for efficient data transfer, storage, and software distribution.",
-  heroImage: hero, 
+  heroImage: `${cloudinaryBase}v1761573268/hero_cj8z60.jpg`, 
 };
 
 export const timelineEvents = [

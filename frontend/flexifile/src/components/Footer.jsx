@@ -52,7 +52,7 @@ function Footer() {
                                 <img 
                                     src="/FlexiFile-Logo.png" 
                                     alt="FlexiFile" 
-                                    className="w-6 h-6 object-contain rounded"
+                                    className="w-6 h-6 object-contain rounded select-none pointer-events-none"
                                     aria-hidden="true"
                                 />
                             </div>

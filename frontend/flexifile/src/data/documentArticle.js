@@ -1,5 +1,6 @@
-import hero from "../assets/article/document/hero.jpg";
 import { FileText, Type, FileJson, FileBadge, BookOpen, FileCode } from "lucide-react";
+
+const cloudinaryBase = import.meta.env.VITE_CLOUDINARY_BASE;
 
 const txt_video = "https://www.youtube.com/watch?v=Lq9KXnU4_yE";
 const md_video = "https://www.youtube.com/watch?v=f49LJV1i-_w";
@@ -16,7 +17,7 @@ const pptx_video ="https://www.youtube.com/watch?v=Hjz6QRQ9kvc";
 export const documentData = {
   title: "The Evolution of Digital Documents",
   subtitle: "From raw text to interactive pages, a journey through 12 formats that define how we read, write, and share information.",
-  heroImage: hero,
+  heroImage: `${cloudinaryBase}v1761573243/hero_kpcfst.jpg`,
 };
 
 export const timelineEvents = [

@@ -243,6 +243,7 @@ npm install --save-dev terser
 npm install @emailjs/browser # EmailJS (for sending welcome emails)
 npm install lucide-react # Icons (Lucide React)
 npm install framer-motion # For animations, hooks
+npm i @cloudinary/url-gen @cloudinary/react # Install Cloudinary
 npm run dev
 ```
 
