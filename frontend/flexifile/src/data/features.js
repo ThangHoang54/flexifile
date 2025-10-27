@@ -1,4 +1,4 @@
-import { FileText, Image, Film, Archive, Database } from 'lucide-react';
+import { FileText, Image as ImageIcon, Film, Archive, Database } from 'lucide-react';
 
 export const featuresData = {
     title: "What can FlexiFile Do?",
@@ -17,7 +17,7 @@ export const featuresData = {
         },
         {
             category: "Images",
-            icon: Image, 
+            icon: ImageIcon, 
             tagline: "Pictures that fit anywhere",
             description: "Transform between 15 formats. Ideal for photographers, designers, bloggers, and social media.",
             highlight: [

@@ -1,209 +1,274 @@
 import React, { useState } from 'react';
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from 'framer-motion';
-import { featuresData, gradientMap, bgColorMap } from '../../data/features' 
-import { Check, Sparkles, Zap, Shield, ArrowRight} from 'lucide-react';
+import { featuresData, gradientMap, bgColorMap } from '../../data/features';
+import { Check, Sparkles, Zap, Shield, ArrowRight } from 'lucide-react';
+
+const iconColorMap = {
+    Documents: "text-blue-600",
+    Images: "text-purple-600",
+    "Audio & Video": "text-orange-600",
+    Archives: "text-green-600",
+    Data: "text-indigo-600"
+};
+
+// Animation variants
+const containerVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.5,
+            ease: "easeInOut",
+            when: "beforeChildren",
+            staggerChildren: 0.1
+        }
+    }
+};
+
+const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+};
+
+const contentVariants = {
+    hidden: { opacity: 0, y: 30, scale: 0.98 },
+    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease: "easeInOut" } },
+    exit: { opacity: 0, y: -30, scale: 0.98, transition: { duration: 0.3, ease: "easeInOut" } }
+};
 
 const Features = () => {
     const [activeFeature, setActiveFeature] = useState(0);
 
+    if (!featuresData.features || featuresData.features.length === 0) {
+        return <div>Error: Features data is missing.</div>;
+    }
+
+    const activeData = featuresData.features[activeFeature];
+    const activeGradient = gradientMap[activeData.category];
+    const activeBg = bgColorMap[activeData.category];
+    const ActiveIcon = activeData.icon;
+
     return (
-        <section id="feature" className="relative py-12 bg-gradient-to-b from-white via-slate-50 to-white overflow-hidden">
-            {/* Simplified Background Elements */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <motion.div 
-                    className="absolute top-10 right-10 w-64 h-64 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full opacity-15 blur-3xl"
-                    animate={{ scale: [1, 1.2, 1] }}
-                    transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+        <section id="feature" className="relative py-16 md:py-24 bg-gradient-to-b from-white via-slate-50 to-white overflow-hidden">
+            {/* Background Gradient Orbs */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+                <motion.div
+                    className="absolute -top-20 -right-20 w-96 h-96 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full opacity-20 blur-3xl"
+                    animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
+                    transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
                 />
-                <motion.div 
-                    className="absolute bottom-10 left-10 w-48 h-48 bg-gradient-to-br from-orange-100 to-pink-100 rounded-full opacity-15 blur-3xl"
-                    animate={{ scale: [1.2, 1, 1.2] }}
-                    transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+                <motion.div
+                    className="absolute -bottom-20 -left-20 w-80 h-80 bg-gradient-to-br from-orange-100 to-pink-100 rounded-full opacity-20 blur-3xl"
+                    animate={{ scale: [1.2, 1, 1.2], rotate: [0, -90, 0] }}
+                    transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
                 />
             </div>
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative justify-center">
-                {/* Compact Header */}
-                <motion.div 
-                    className="text-center mb-8"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                {/* Section Header */}
+                <motion.div
+                    className="text-center mb-12 md:mb-16"
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.5 }}
+                    variants={containerVariants}
                 >
                     <motion.div
-                        className="inline-flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-slate-900 to-slate-700 text-white rounded-full text-xs font-semibold mb-3 shadow-lg"
-                        initial={{ scale: 0.8, opacity: 0 }}
-                        whileInView={{ scale: 1, opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4 }}
+                        className="inline-flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-slate-900 to-slate-700 text-white rounded-full text-sm font-semibold mb-4 shadow-lg"
+                        variants={itemVariants}
                     >
-                        <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
+                        <Sparkles className="w-4 h-4 text-yellow-300" />
                         <span>Powerful Features</span>
                     </motion.div>
 
-                    <h2 className="text-3xl md:text-4xl font-bold mb-3 text-slate-900">
+                    <motion.h2 className="text-4xl md:text-5xl font-bold mb-4 text-slate-900" variants={itemVariants}>
                         {featuresData.title}
-                    </h2>
-                    
-                    <p className="text-sm md:text-base text-slate-600 max-w-2xl mx-auto">
-                        {featuresData.subtitle}
-                    </p>
+                    </motion.h2>
 
-                    {/* Compact Trust Indicators */}
-                    <div className="flex items-center justify-center gap-4 mt-4">
-                        <div className="flex items-center gap-1.5 text-xs text-slate-600">
+                    <motion.p className="text-base md:text-lg text-slate-600 max-w-2xl mx-auto" variants={itemVariants}>
+                        {featuresData.subtitle}
+                    </motion.p>
+
+                    {/* Trust Indicators */}
+                    <motion.div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-6" variants={itemVariants}>
+                        <div className="flex items-center gap-2 text-sm text-slate-700">
                             <Zap className="w-4 h-4 text-yellow-500" />
                             <span className="font-medium">Lightning Fast</span>
                         </div>
-                        <div className="w-px h-4 bg-slate-300"></div>
-                        <div className="flex items-center gap-1.5 text-xs text-slate-600">
+                        <div className="w-px h-5 bg-slate-300 hidden sm:block"></div>
+                        <div className="flex items-center gap-2 text-sm text-slate-700">
                             <Shield className="w-4 h-4 text-green-500" />
                             <span className="font-medium">100% Private</span>
                         </div>
-                        <div className="w-px h-4 bg-slate-300"></div>
-                        <div className="flex items-center gap-1.5 text-xs text-slate-600">
+                        <div className="w-px h-5 bg-slate-300 hidden sm:block"></div>
+                        <div className="flex items-center gap-2 text-sm text-slate-700">
                             <Sparkles className="w-4 h-4 text-blue-500" />
                             <span className="font-medium">No Watermarks</span>
                         </div>
-                    </div>
+                    </motion.div>
                 </motion.div>
 
-                {/* Compact Features Grid - 4 columns */}
-                <div className='flex justify-center'>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
-                        {featuresData.features.map((feature, index) => {
-                            const IconComponent = feature.icon;
-                            const gradientClass = gradientMap[feature.category];
-                            const bgClass = bgColorMap[feature.category];
-                            const isActive = activeFeature === index;
+                {/* Feature Selector Grid */}
+                <motion.div
+                    className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 mb-10 md:mb-14"
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.4 }}
+                    variants={containerVariants}
+                >
+                    {featuresData.features.map((feature, index) => {
+                        const IconComponent = feature.icon;
+                        const isActive = activeFeature === index;
+                        const gradient = gradientMap[feature.category];
+                        const colorBg = bgColorMap[feature.category];
 
-                            return (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.4, delay: index * 0.05 }}
-                                    onMouseEnter={() => setActiveFeature(index)}
-                                    className="group relative"
-                                >
-                                    <div className={`relative h-full bg-white rounded-2xl border-2 transition-all duration-300 overflow-hidden
-                                        ${isActive ? 'border-slate-900 shadow-xl scale-[1.02]' : 'border-slate-200 shadow-md hover:border-slate-300'}`}
+                        return (
+                            <motion.button
+                                key={index}
+                                onClick={() => setActiveFeature(index)}
+                                className={`
+                    group relative flex flex-col items-center justify-center w-full
+                    p-3 sm:p-4 rounded-2xl border transition-all duration-300 ease-out
+                    ${isActive
+                                        ? `bg-gradient-to-br ${gradient} text-white border-transparent shadow-lg`
+                                        : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-md hover:-translate-y-[2px]'
+                                    }
+                `}
+                                whileHover={{ y: -2 }}
+                                whileTap={{ scale: 0.98 }}
+                                variants={itemVariants}
+                            >
+                                <div className="flex flex-col items-center gap-2 text-center">
+                                    <div
+                                        className={`flex items-center justify-center w-9 h-9 rounded-lg transition 
+                        ${isActive ? 'bg-white/20' : `${colorBg} group-hover:bg-opacity-60`}
+                        `}
                                     >
-                                        {/* Gradient Top Bar */}
-                                        <div className={`h-1.5 bg-gradient-to-r ${gradientClass}`}></div>
-
-                                        <div className="p-4">
-                                            {/* Compact Icon */}
-                                            <motion.div 
-                                                className={`inline-flex items-center justify-center w-10 h-10 rounded-xl ${bgClass} mb-3 relative`}
-                                                whileHover={{ scale: 1.1, rotate: 5 }}
-                                                transition={{ type: "spring", stiffness: 300 }}
-                                            >
-                                                <IconComponent 
-                                                    className="w-5 h-5 relative z-10" 
-                                                    style={{
-                                                        stroke: index === 0 ? '#3b82f6' : 
-                                                                index === 1 ? '#a855f7' : 
-                                                                index === 2 ? '#f97316' : '#10b981',
-                                                        strokeWidth: 2
-                                                    }}
-                                                />
-                                            </motion.div>
-
-                                            {/* Category */}
-                                            <h3 className="text-base font-bold text-slate-900 mb-1">
-                                                {feature.category}
-                                            </h3>
-                                            <p className="text-[10px] font-medium text-slate-500 italic mb-2">
-                                                {feature.tagline}
-                                            </p>
-
-                                            {/* Compact Description */}
-                                            <p className="text-xs text-slate-600 leading-relaxed mb-3 line-clamp-2">
-                                                {feature.description}
-                                            </p>
-
-                                            {/* Compact Highlights - Show only 2 */}
-                                            <div className="space-y-1.5 mb-3">
-                                                {feature.highlight.slice(0, 2).map((item, idx) => (
-                                                    <div key={idx} className="flex items-start gap-2">
-                                                        <div className={`flex-shrink-0 w-3.5 h-3.5 rounded-full bg-gradient-to-br ${gradientClass} flex items-center justify-center mt-0.5`}>
-                                                            <Check className="w-2 h-2 text-white" strokeWidth={3} />
-                                                        </div>
-                                                        <span className="text-[10px] text-slate-700 leading-relaxed line-clamp-1">
-                                                            {item}
-                                                        </span>
-                                                    </div>
-                                                ))}
-                                            </div>
-
-                                            {/* Compact CTA */}
-                                            <motion.button
-                                                className={`w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-gradient-to-r ${gradientClass} text-white rounded-lg font-semibold text-[11px] shadow-md hover:shadow-lg transition-all duration-300`}
-                                                whileHover={{ scale: 1.03 }}
-                                                whileTap={{ scale: 0.98 }}
-                                            >
-                                                <span>Try Now</span>
-                                                <ArrowRight className="w-3 h-3" />
-                                            </motion.button>
-                                        </div>
-
-                                        {/* Hover Effect */}
-                                        <div className={`absolute inset-0 bg-gradient-to-br ${gradientClass} opacity-0 group-hover:opacity-5 transition-opacity duration-300 pointer-events-none`}></div>
+                                        {IconComponent && (
+                                            <IconComponent
+                                                className={`w-5 h-5 ${isActive ? 'text-white' : iconColorMap[feature.category]
+                                                    }`}
+                                                strokeWidth={2.4}
+                                            />
+                                        )}
                                     </div>
 
-                                    {/* Compact Badge */}
-                                    <AnimatePresence>
-                                        {isActive && (
-                                            <motion.div
-                                                initial={{ opacity: 0, scale: 0.8 }}
-                                                animate={{ opacity: 1, scale: 1 }}
-                                                exit={{ opacity: 0, scale: 0.8 }}
-                                                className={`absolute -top-2 -right-2 px-2 py-1 bg-gradient-to-r ${gradientClass} text-white text-[9px] font-bold rounded-full shadow-md`}
-                                            >
-                                                {feature.category == "Documents" ? "Popular" : "New"}
-                                            </motion.div>
+                                    <h3
+                                        className={`text-sm font-semibold transition-colors ${isActive ? 'text-white' : 'text-slate-800 group-hover:text-slate-900'
+                                            }`}
+                                    >
+                                        {feature.category}
+                                    </h3>
+                                </div>
+
+                                {/* Animated glow border */}
+                                {isActive && (
+                                    <motion.div
+                                        layoutId="activeGlow"
+                                        className="absolute inset-0 rounded-2xl ring-2 ring-white/40 shadow-[0_0_20px_rgba(0,0,0,0.1)]"
+                                        transition={{ type: 'spring', stiffness: 250, damping: 20 }}
+                                    />
+                                )}
+                            </motion.button>
+                        );
+                    })}
+                </motion.div>
+
+
+                {/* Animated Content Pane */}
+                <div className="relative min-h-[360px] sm:min-h-[320px]">
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={activeFeature}
+                            variants={contentVariants}
+                            initial="hidden"
+                            animate="visible"
+                            exit="exit"
+                            className="relative w-full bg-white rounded-3xl shadow-2xl overflow-hidden border-2 border-slate-200"
+                        >
+                            {/* Top Gradient Border */}
+                            <div className={`absolute top-0 left-0 right-0 h-2 bg-gradient-to-r ${activeGradient}`}></div>
+
+                            <div className="flex flex-col lg:flex-row">
+                                {/* Left: Description */}
+                                <div className={`w-full lg:w-3/5 p-6 sm:p-10 ${activeBg}`}>
+                                    <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white shadow-md mb-4">
+                                        {ActiveIcon && (
+                                            <ActiveIcon
+                                                className={`w-7 h-7 ${iconColorMap[activeData.category]}`}
+                                                strokeWidth={2.5}
+                                            />
                                         )}
-                                    </AnimatePresence>
-                                </motion.div>
-                            );
-                        })}
-                    </div>
+                                    </div>
+                                    <h3 className="text-sm font-semibold text-slate-600 italic mb-2">
+                                        {activeData.tagline}
+                                    </h3>
+                                    <h2 className="text-3xl font-bold text-slate-900 mb-4">
+                                        {activeData.category}
+                                    </h2>
+                                    <p className="text-base text-slate-700 leading-relaxed mb-6">
+                                        {activeData.description}
+                                    </p>
+                                    <motion.button
+                                        className={`inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r ${activeGradient} text-white rounded-xl font-semibold text-sm shadow-lg hover:shadow-xl transition-all duration-300`}
+                                        whileHover={{ scale: 1.05, y: -2 }}
+                                        whileTap={{ scale: 0.98 }}
+                                    >
+                                        <span>Try {activeData.category} Now</span>
+                                        <ArrowRight className="w-4 h-4" />
+                                    </motion.button>
+                                </div>
+
+                                {/* Right: Highlights */}
+                                <div className="w-full lg:w-2/5 p-6 sm:p-10 bg-white border-l border-slate-100">
+                                    <h4 className="text-lg font-bold text-slate-900 mb-5">Key Features</h4>
+                                    <ul className="space-y-3">
+                                        {activeData.highlight.map((item, idx) => (
+                                            <motion.li
+                                                key={idx}
+                                                className="flex items-start gap-3"
+                                                initial={{ opacity: 0, x: 10 }}
+                                                animate={{ opacity: 1, x: 0 }}
+                                                transition={{ duration: 0.3, delay: idx * 0.1 }}
+                                            >
+                                                <div className={`flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br ${activeGradient} flex items-center justify-center mt-0.5 shadow-sm`}>
+                                                    <Check className="w-3 h-3 text-white" strokeWidth={3} />
+                                                </div>
+                                                <span className="text-sm text-slate-700 leading-relaxed">{item}</span>
+                                            </motion.li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </AnimatePresence>
                 </div>
 
-                {/* Compact Bottom CTA */}
-                <motion.div 
-                    className="text-center"
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                {/* Bottom CTA */}
+                <motion.div
+                    className="text-center mt-12 md:mt-16"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
+                    transition={{ duration: 0.5, delay: 0.3 }}
                 >
-                    <p className="text-xs text-slate-600 mb-3">
+                    <p className="text-sm text-slate-600 mb-4">
                         Need something specific? We support 67+ file formats.
                     </p>
                     <motion.button
-                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                        className="inline-flex items-center gap-2.5 px-6 py-3 bg-slate-900 text-white rounded-xl text-sm font-semibold shadow-lg hover:shadow-xl hover:bg-slate-800 transition-all duration-300"
                         whileHover={{ scale: 1.05, y: -2 }}
                         whileTap={{ scale: 0.98 }}
                     >
-                        <Link 
-                            to="/discover" 
-                            className="flex items-center gap-2 text-white no-underline"
-                        >
+                        <Link to="/discover" className="flex items-center gap-2.5 text-white no-underline">
                             <span>View All Formats</span>
                             <ArrowRight className="w-4 h-4" />
                         </Link>
                     </motion.button>
                 </motion.div>
             </div>
-
-            {/* Minimal Decorative Elements */}
-            <div className="absolute top-1/4 left-8 w-12 h-12 border-2 border-blue-200 rounded-full opacity-20"></div>
-            <div className="absolute bottom-1/4 right-8 w-10 h-10 border-2 border-purple-200 rounded-full opacity-20"></div>
         </section>
     );
 };
