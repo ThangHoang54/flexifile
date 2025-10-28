@@ -237,11 +237,11 @@ export const conversionOptions = {
     ],
     "tar.bz2": [
         { value: "tar.bz2-to-zip", label: "TAR.BZ2 → ZIP", icon: Archive },
-        { value: "tar.bz2-to-tar.gz", label: "TAR.BZ2 → TARGZ", icon: Archive }
+        { value: "tar.bz2-to-tar.gz", label: "TAR.BZ2 → TAR.GZ", icon: Archive }
     ],
     "tar.xz": [
         { value: "tar.xz-to-zip", label: "TAR.XZ → ZIP", icon: Archive },
-        { value: "tar.xz-to-tar.gz", label: "TAR.XZ → TARGZ", icon: Archive }
+        { value: "tar.xz-to-tar.gz", label: "TAR.XZ → TAR.GZ", icon: Archive }
     ],
     "tgz": [
         { value: "tar.gz-to-zip", label: "TGZ → ZIP", icon: Archive },
@@ -249,11 +249,11 @@ export const conversionOptions = {
     ],
     "tbz": [
         { value: "tar.bz2-to-zip", label: "TBZ → ZIP", icon: Archive },
-        { value: "tar.bz2-to-tar.gz", label: "TBZ → TARGZ", icon: Archive }
+        { value: "tar.bz2-to-tar.gz", label: "TBZ → TAR.GZ", icon: Archive }
     ],
     "txz": [
         { value: "tar.xz-to-zip", label: "TXZ → ZIP", icon: Archive },
-        { value: "tar.xz-to-tar.gz", label: "TXZ → TARGZ", icon: Archive }
+        { value: "tar.xz-to-tar.gz", label: "TXZ → TAR.GZ", icon: Archive }
     ],
     gz: [
         { value: "gz-to-zip", label: "GZ → ZIP", icon: Archive },

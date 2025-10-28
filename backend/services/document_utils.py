@@ -24,7 +24,7 @@ router = APIRouter()
 
 # ============ DOCX =============== #
 @router.post("/docx-to-pdf") # checked
-async def convert_docx_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_docx_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts a DOCX file to PDF and returns it as a downloadable response.
     """
@@ -59,7 +59,7 @@ async def convert_docx_to_pdf(input_file: UploadFile = File(...), background_tas
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
 @router.post("/docx-to-txt") # checked
-async def convert_docx_to_txt(input_file: UploadFile = File(...),background_tasks: BackgroundTasks = None):
+async def convert_docx_to_txt(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts a DOCX file → TXT using pypandoc
     """
@@ -96,7 +96,7 @@ async def convert_docx_to_txt(input_file: UploadFile = File(...),background_task
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
 @router.post("/docx-to-markdown") # checked
-async def convert_docx_to_markdown(input_file: UploadFile = File(...),background_tasks: BackgroundTasks = None):
+async def convert_docx_to_markdown(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts a DOCX file → Markdown (.md)
     Uses pypandoc for accurate structure preservation.
@@ -137,7 +137,7 @@ async def convert_docx_to_markdown(input_file: UploadFile = File(...),background
 
 # ============ PDF =============== #
 @router.post("/pdf-to-docx") # checked
-async def convert_pdf_to_docx(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_pdf_to_docx(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts a PDF file to DOCX and returns it as a downloadable response.
     """
@@ -174,7 +174,7 @@ async def convert_pdf_to_docx(input_file: UploadFile = File(...), background_tas
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
 @router.post("/pdf-to-txt") # checked
-async def convert_pdf_to_txt(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_pdf_to_txt(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts a PDF file to TXT using the pure Python library 'pypdf' for extraction.
     This avoids reliance on external system tools like Pandoc.
@@ -239,7 +239,7 @@ async def convert_pdf_to_txt(input_file: UploadFile = File(...), background_task
         raise HTTPException(status_code=500, detail=f"Conversion failed: {type(e).__name__}: {str(e)}")
 
 @router.post("/pdf-to-markdown") # checked
-async def convert_pdf_to_markdown(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_pdf_to_markdown(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts PDF to Markdown using PyMuPDF (fastest and most reliable)
     """
@@ -347,7 +347,7 @@ async def convert_pdf_to_markdown(input_file: UploadFile = File(...), background
         )
     
 @router.post("/pdf-to-epub") # checked
-async def convert_pdf_to_epub(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_pdf_to_epub(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts a PDF file (.pdf) → ePub (.epub)
     This is a two-step process:
@@ -480,7 +480,7 @@ async def convert_pdf_to_epub(input_file: UploadFile = File(...), background_tas
 
 # ============ TXT =============== #
 @router.post("/txt-to-docx") # checked
-async def convert_txt_to_docx(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_txt_to_docx(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts a TXT file → DOCX using python-docx directly
     """
@@ -570,7 +570,7 @@ async def convert_txt_to_docx(input_file: UploadFile = File(...), background_tas
         )
     
 @router.post("/txt-to-pdf") # checked
-async def convert_txt_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_txt_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts TXT to PDF using ReportLab - more robust and feature-rich
     """
@@ -674,7 +674,7 @@ async def convert_txt_to_pdf(input_file: UploadFile = File(...), background_task
         )
        
 @router.post("/txt-to-markdown") # checked
-async def convert_txt_to_markdown(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_txt_to_markdown(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts a TXT file → Markdown (.md)
     Each non-empty line becomes a blockquote.
@@ -724,7 +724,7 @@ async def convert_txt_to_markdown(input_file: UploadFile = File(...), background
     
 # ============ MD =============== #
 @router.post("/markdown-to-docx") # checked
-async def convert_markdown_to_docx(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_markdown_to_docx(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts a Markdown (.md) file → DOCX
     Uses pypandoc for structured document generation.
@@ -764,7 +764,7 @@ async def convert_markdown_to_docx(input_file: UploadFile = File(...), backgroun
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
 @router.post("/markdown-to-pdf") # checked
-async def convert_markdown_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None): 
+async def convert_markdown_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)): 
     """
     Converts a Markdown (.md) file → PDF
     Uses a 2-step process:
@@ -895,7 +895,7 @@ async def convert_markdown_to_pdf(input_file: UploadFile = File(...), background
         )
     
 @router.post("/markdown-to-html") # checked
-async def convert_markdown_to_html(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_markdown_to_html(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts a Markdown (.md) file → HTML (.html)
     Uses pypandoc for accurate structure preservation.
@@ -967,81 +967,73 @@ async def convert_markdown_to_html(input_file: UploadFile = File(...), backgroun
         )
     
 # ============ HTML =============== #
-
 @router.post("/html-to-pdf")
-async def convert_html_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_html_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/html-to-markdown")
-async def convert_html_to_markdown(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_html_to_markdown(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/html-to-txt")
-async def convert_html_to_txt(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_html_to_txt(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ============ ODT =============== #
-
 @router.post("/odt-to-pdf")
-async def convert_odt_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_odt_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/odt-to-docx")
-async def convert_odt_to_docx(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_odt_to_docx(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ============ RTF =============== #
-
 @router.post("/rtf-to-pdf")
-async def convert_rtf_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_rtf_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/rtf-to-markdown")
-async def convert_rtf_to_markdown(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_rtf_to_markdown(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/rtf-to-txt")
-async def convert_rtf_to_txt(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_rtf_to_txt(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ============ EPUB =============== #
-
 @router.post("/epub-to-pdf")
-async def convert_epub_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_epub_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/epub-to-markdown")
-async def convert_epub_to_markdown(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_epub_to_markdown(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ============ MOBI =============== #
-
 @router.post("/mobi-to-pdf")
-async def convert_mobi_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mobi_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/mobi-to-epub")
-async def convert_mobi_to_epub(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mobi_to_epub(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ============ TEX =============== #
-
 @router.post("/tex-to-pdf")
-async def convert_tex_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_tex_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ============ PPTX =============== #
-
 @router.post("/pptx-to-pdf")
-async def convert_pptx_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_pptx_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ============ MDX =============== #
-
 @router.post("/mdx-to-pdf")
-async def convert_mdx_to_pdf(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mdx_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/mdx-to-html")
-async def convert_mdx_to_html(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mdx_to_html(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass

@@ -6,102 +6,102 @@ router_archive = APIRouter()
 
 # ============ ZIP =============== #
 @router_archive.post("/zip-to-tar") # checked
-async def zip_to_tar(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_zip_to_tar(input_file, background_tasks)
+async def zip_to_tar(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_zip_to_tar(background_tasks, input_file)
 
 @router_archive.post("/zip-to-gz") # checked
-async def zip_to_gz(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_zip_to_gz(input_file, background_tasks)
+async def zip_to_gz(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_zip_to_gz(background_tasks, input_file)
 
-@router_archive.post("/zip-to-tar.gz") 
-async def zip_to_tar_gz(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_zip_to_tar_gz(input_file, background_tasks)
+@router_archive.post("/zip-to-tar.gz") # checked
+async def zip_to_tar_gz(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_zip_to_tar_gz(background_tasks, input_file)
 
-@router_archive.post("/zip-to-7z") 
-async def zip_to_7z(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_zip_to_7z(input_file, background_tasks)
+@router_archive.post("/zip-to-7z") # checked
+async def zip_to_7z(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_zip_to_7z(background_tasks, input_file)
 
 # ============ TAR =============== #
 @router_archive.post("/tar-to-zip") # checked
-async def tar_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_tar_to_zip(input_file, background_tasks)
+async def tar_to_zip(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_tar_to_zip(background_tasks, input_file)
 
 @router_archive.post("/tar-to-gz") # checked
-async def tar_to_gz(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_tar_to_gz(input_file, background_tasks)
+async def tar_to_gz(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_tar_to_gz(background_tasks, input_file)
 
-@router_archive.post("/tar-to-7z") 
-async def tar_to_7z(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_tar_to_7z(input_file, background_tasks)
+@router_archive.post("/tar-to-7z") # checked
+async def tar_to_7z(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_tar_to_7z(background_tasks, input_file)
 
 # ================= TAR.GZ =============== #
-@router_archive.post("/tar.gz-to-zip") 
-async def tar_gz_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_tar_gz_to_zip(input_file, background_tasks)
+@router_archive.post("/tar.gz-to-zip") # checked
+async def tar_gz_to_zip(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_tar_gz_to_zip(background_tasks, input_file)
 
-@router_archive.post("/tar.gz-to-7z") 
-async def tar_gz_to_7z(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_tar_gz_to_7z(input_file, background_tasks)
+@router_archive.post("/tar.gz-to-7z") # checked
+async def tar_gz_to_7z(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_tar_gz_to_7z(background_tasks, input_file)
 
 # ================= TAR.BZ2 =============== #
-@router_archive.post("/tar.bz2-to-zip") 
-async def tar_bz2_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_tar_bz2_to_zip(input_file, background_tasks)
+@router_archive.post("/tar.bz2-to-zip") # checked
+async def tar_bz2_to_zip(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_tar_bz2_to_zip(background_tasks, input_file)
 
-@router_archive.post("/tar.bz2-to-tar.gz") 
-async def tar_bz2_to_tar_gz(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_tar_bz2_to_tar_gz(input_file, background_tasks)
+@router_archive.post("/tar.bz2-to-tar.gz") # checked
+async def tar_bz2_to_tar_gz(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_tar_bz2_to_tar_gz(background_tasks, input_file)
 
 # ================= TAR.XZ =============== #
-@router_archive.post("/tar.xz-to-zip") 
-async def tar_xz_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_tar_xz_to_zip(input_file, background_tasks)
+@router_archive.post("/tar.xz-to-zip") # checked
+async def tar_xz_to_zip(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_tar_xz_to_zip(background_tasks, input_file)
 
-@router_archive.post("/tar.xz-to-tar.gz") 
-async def tar_xz_to_tar_gz(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_tar_xz_to_tar_gz(input_file, background_tasks)
+@router_archive.post("/tar.xz-to-tar.gz") # checked
+async def tar_xz_to_tar_gz(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_tar_xz_to_tar_gz(background_tasks, input_file)
 
 # ============ GZ =============== #
 @router_archive.post("/gz-to-zip") # checked
-async def gz_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_gz_to_zip(input_file, background_tasks)
+async def gz_to_zip(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_gz_to_zip(background_tasks, input_file)
 
 @router_archive.post("/gz-to-tar") # checked
-async def gz_to_tar(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_gz_to_tar(input_file, background_tasks)
+async def gz_to_tar(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_gz_to_tar(background_tasks, input_file)
 
 # ================= BZ2 =============== #
-@router_archive.post("/bz2-to-zip") 
-async def bz2_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_bz2_to_zip(input_file, background_tasks)
+@router_archive.post("/bz2-to-zip") # checked
+async def bz2_to_zip(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_bz2_to_zip(background_tasks, input_file)
 
-@router_archive.post("/bz2-to-tar") 
-async def bz2_to_tar(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_bz2_to_tar(input_file, background_tasks)
+@router_archive.post("/bz2-to-tar") # checked
+async def bz2_to_tar(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_bz2_to_tar(background_tasks, input_file)
 
 # ================= XZ =============== #
-@router_archive.post("/xz-to-zip") 
-async def xz_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_xz_to_zip(input_file, background_tasks)
+@router_archive.post("/xz-to-zip") # checked
+async def xz_to_zip(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_xz_to_zip(background_tasks, input_file)
 
-@router_archive.post("/xz-to-tar") 
-async def xz_to_tar(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_xz_to_tar(input_file, background_tasks)
+@router_archive.post("/xz-to-tar") # checked
+async def xz_to_tar(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_xz_to_tar(background_tasks, input_file)
 
 # ================= 7Z =============== #
-@router_archive.post("/7z-to-zip") 
-async def sevenz_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_7z_to_zip(input_file, background_tasks)
+@router_archive.post("/7z-to-zip") # checked
+async def sevenz_to_zip(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_7z_to_zip(background_tasks, input_file)
 
-@router_archive.post("/7z-to-tar") 
-async def sevenz_to_tar(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_7z_to_tar(input_file, background_tasks)
+@router_archive.post("/7z-to-tar") # checked
+async def sevenz_to_tar(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_7z_to_tar(background_tasks, input_file)
 
 # ================= RAR =============== #
-@router_archive.post("/rar-to-zip") 
-async def rar_to_zip(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_rar_to_zip(input_file, background_tasks)
+@router_archive.post("/rar-to-zip") # checked
+async def rar_to_zip(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_rar_to_zip(background_tasks, input_file)
 
-@router_archive.post("/rar-to-tar") 
-async def rar_to_tar(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None) -> FileResponse:
-    return await convert_rar_to_tar(input_file, background_tasks)
+@router_archive.post("/rar-to-tar") # checked
+async def rar_to_tar(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)) -> FileResponse:
+    return await convert_rar_to_tar(background_tasks, input_file)

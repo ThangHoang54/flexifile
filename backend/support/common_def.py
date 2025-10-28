@@ -1,4 +1,4 @@
-import os, time
+import os, time, shutil
 from playwright.sync_api import sync_playwright
 
 def cleanup_file(path: str):
@@ -6,6 +6,13 @@ def cleanup_file(path: str):
     try:
         if os.path.exists(path):
             os.remove(path)
+    except Exception as e:
+        print(f"Error cleaning up file {path}: {e}")
+
+def cleanup_dir(path: str):
+    """Delete a directory recursively safely"""
+    try:
+        shutil.rmtee(path, ignore_errors=True)
     except Exception as e:
         print(f"Error cleaning up file {path}: {e}")
 

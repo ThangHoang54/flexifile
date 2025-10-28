@@ -29,125 +29,125 @@ async def check_audio(input_file: UploadFile = File(...)):
 
 # ================= MP3 =============== #
 @router.post("/mp3-to-wav")
-async def convert_mp3_to_wav(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mp3_to_wav(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/mp3-to-ogg")
-async def convert_mp3_to_ogg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mp3_to_ogg(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/mp3-to-flac")
-async def convert_mp3_to_flac(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mp3_to_flac(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/mp3-to-aac")
-async def convert_mp3_to_aac(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mp3_to_aac(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/mp3-to-m4c")
-async def convert_mp3_to_m4c(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mp3_to_m4c(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= WAV =============== #
 @router.post("/wav-to-mp3")
-async def convert_wav_to_mp3(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_wav_to_mp3(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/wav-to-ogg")
-async def convert_wav_to_ogg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_wav_to_ogg(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/wav-to-flac")
-async def convert_wav_to_flac(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_wav_to_flac(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/wav-to-aac")
-async def convert_wav_to_aac(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_wav_to_aac(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= FLAC =============== #
 @router.post("/flac-to-mp3")
-async def convert_flac_to_mp3(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_flac_to_mp3(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/flac-to-wav")
-async def convert_flac_to_wav(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_flac_to_wav(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/flac-to-ogg")
-async def convert_flac_to_ogg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_flac_to_ogg(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= OGG =============== #
 @router.post("/ogg-to-mp3")
-async def convert_ogg_to_mp3(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_ogg_to_mp3(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/ogg-to-wav")
-async def convert_ogg_to_wav(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_ogg_to_wav(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= AAC =============== #
 @router.post("/aac-to-mp3")
-async def convert_aac_to_mp3(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_aac_to_mp3(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/acc-to-wav")
-async def convert_aac_to_wav(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_aac_to_wav(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= M4C =============== #
 @router.post("/m4c-to-mp3")
-async def convert_m4c_to_mp3(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_m4c_to_mp3(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/m4c-to-wav")
-async def convert_m4c_to_wav(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_m4c_to_wav(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= OPUS =============== #
 @router.post("/opus-to-mp3")
-async def convert_opus_to_mp3(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_opus_to_mp3(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/opus-to-wav")
-async def convert_opus_to_wav(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_opus_to_wav(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/opus-to-ogg")
-async def convert_opus_to_ogg(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_opus_to_ogg(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= WMA =============== #
 @router.post("/wma-to-mp3")
-async def convert_wma_to_mp3(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_wma_to_mp3(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/wma-to-wav")
-async def convert_wma_to_wav(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_wma_to_wav(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= AIFF =============== #
 @router.post("/aiff-to-mp3")
-async def convert_aiff_to_mp3(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_aiff_to_mp3(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/aiff-to-wav")
-async def convert_aiff_to_wav(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_aiff_to_wav(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= WV =============== #
 @router.post("/wv-to-flac")
-async def convert_wv_to_flac(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_wv_to_flac(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/wv-to-wav")
-async def convert_wv_to_wav(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_wv_to_wav(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= MP4 =============== #
 @router.post("/mp4-to-avi") # Checked
-async def convert_mp4_to_avi(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mp4_to_avi(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """Converts MP4 → AVI."""
 
     if not input_file.filename.lower().endswith(".mp4"):
@@ -182,7 +182,7 @@ async def convert_mp4_to_avi(input_file: UploadFile = File(...), background_task
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
 @router.post("/mp4-to-mp3") # Checked
-async def convert_mp4_to_mp3(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mp4_to_mp3(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """Extracts audio from MP4 → MP3."""
 
     if not input_file.filename.lower().endswith(".mp4"):
@@ -195,7 +195,7 @@ async def convert_mp4_to_mp3(input_file: UploadFile = File(...), background_task
         temp_mp4.write(content)
         temp_mp4.close()
 
-        # ✅ Probe metadata
+        # Probe metadata
         probe = ffmpeg.probe(temp_mp4.name)
         has_audio = any(stream.get("codec_type") == "audio" for stream in probe.get("streams", []))
         if not has_audio:
@@ -229,59 +229,59 @@ async def convert_mp4_to_mp3(input_file: UploadFile = File(...), background_task
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
 @router.post("/mp4-to-wav")
-async def convert_mp4_to_wav(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mp4_to_wav(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/mp4-to-mov")
-async def convert_mp4_to_mov(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mp4_to_mov(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/mp4-to-mkv")
-async def convert_mp4_to_mkv(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mp4_to_mkv(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/mp4-to-webm")
-async def convert_mp4_to_webm(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mp4_to_webm(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/mp4-to-gif")
-async def convert_mp4_to_gif(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mp4_to_gif(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= WEBM =============== #
 @router.post("/webm-to-mp4")
-async def convert_webm_to_mp4(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_webm_to_mp4(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/webm-to-mov")
-async def convert_webm_to_mov(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_webm_to_mov(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/webm-to-avi")
-async def convert_webm_to_avi(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_webm_to_avi(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= MOV =============== #
 @router.post("/mov-to-mp4")
-async def convert_mov_to_mp4(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mov_to_mp4(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/mov-to-webm")
-async def convert_mov_to_webm(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mov_to_webm(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= MKV =============== #
 @router.post("/mkv-to-mp4")
-async def convert_mkv_to_mp4(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mkv_to_mp4(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/mkv-to-webm")
-async def convert_mkv_to_webm(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_mkv_to_webm(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= AVI =============== #
 @router.post("/avi-to-mp4") # Checked
-async def convert_avi_to_mp4(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_avi_to_mp4(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """Converts AVI → MP4 using FFmpeg."""
 
     if not input_file.filename.lower().endswith(".avi"):
@@ -316,7 +316,7 @@ async def convert_avi_to_mp4(input_file: UploadFile = File(...), background_task
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
 @router.post("/avi-to-mp3") # Checked
-async def convert_avi_to_mp3(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_avi_to_mp3(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """Extracts audio from AVI → MP3."""
 
     if not input_file.filename.lower().endswith(".avi"):
@@ -363,41 +363,41 @@ async def convert_avi_to_mp3(input_file: UploadFile = File(...), background_task
         raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
 @router.post("/avi-to-webm")
-async def convert_avi_to_webm(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_avi_to_webm(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= FLV =============== #
 @router.post("/flv-to-mp4")
-async def convert_flv_to_mp4(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_flv_to_mp4(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/flv-to-webm")
-async def convert_flv_to_webm(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_flv_to_webm(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= WMV =============== #
 @router.post("/wmv-to-mp4")
-async def convert_wmv_to_mp4(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_wmv_to_mp4(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/wmv-to-webm")
-async def convert_wmv_to_webm(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_wmv_to_webm(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= M2TS =============== #
 @router.post("/m2ts-to-mp4")
-async def convert_m2ts_to_mp4(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_m2ts_to_mp4(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/m2ts-to-mkv")
-async def convert_m2ts_to_mkv(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_m2ts_to_mkv(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 # ================= TS =============== #
 @router.post("/ts-to-mp4")
-async def convert_ts_to_mp4(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_ts_to_mp4(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass
 
 @router.post("/ts-to-mkv")
-async def convert_ts_to_mkv(input_file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
+async def convert_ts_to_mkv(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     pass

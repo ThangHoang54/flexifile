@@ -28,5 +28,9 @@ wand                   # ImageMagick bindings for advanced image operations
 # --- Media conversions ---
 ffmpeg-python          # Python wrapper for FFmpeg (MP4, AVI, MP3, WAV, etc.)
 
+# --- Archive conversions ---
+py7zr
+rarfile         
+
 # --- Utility / internal ---
 python-dotenv          # Load environment variables from .env
