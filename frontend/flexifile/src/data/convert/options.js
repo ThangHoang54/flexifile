@@ -1,4 +1,4 @@
-import { FileText, Image, Film, Archive, FileAudioIcon, PlaySquare, Braces } from "lucide-react";
+import { FileText, Image, Film, Archive, FileAudioIcon, PlaySquare, DatabaseIcon } from "lucide-react";
 
 export const conversionOptions = {
     // ===== DOCUMENTS =====
@@ -33,8 +33,7 @@ export const conversionOptions = {
         { value: "odt-to-docx", label: "ODT → DOCX", icon: FileText },
     ],
     rtf: [
-        { value: "rtf-to-pdf", label: "RTF → PDF", icon: FileText },
-        { value: "rtf-to-txt", label: "RTF → DOCX", icon: FileText },
+        { value: "rtf-to-txt", label: "RTF → TXT", icon: FileText },
         { value: "rtf-to-markdown", label: "RTF → Markdown", icon: FileText }
     ],
     epub: [
@@ -45,11 +44,8 @@ export const conversionOptions = {
         { value: "mobi-to-pdf", label: "MOBI → PDF", icon: FileText },
         { value: "mobi-to-epub", label: "MOBI → EPUB", icon: FileText }
     ],
-    tex: [
-        { value: "tex-to-pdf", label: "TEX → PDF", icon: FileText }
-    ],
     pptx: [
-        { value: "pptx-to-PDF", label: "PPTX → PDF", icon: FileText }
+        { value: "pptx-to-pdf", label: "PPTX → PDF", icon: FileText }
     ],
     mdx: [
         { value: "mdx-to-pdf", label: "MDX → PDF", icon: FileText },
@@ -278,47 +274,47 @@ export const conversionOptions = {
 
     // ===== DATA =====
     csv: [
-        { value: "csv-to-json", label: "CSV → JSON", icon: Braces },
-        { value: "csv-to-xlsx", label: "CSV → XLSX", icon: Braces },
-        { value: "csv-to-yaml", label: "CSV → YAML", icon: Braces },
-        { value: "csv-to-parquet", label: "CSV → PARQUET", icon: Braces },
-        { value: "csv-to-tsv", label: "CSV → TSV", icon: Braces }
+        { value: "csv-to-json", label: "CSV → JSON", icon: DatabaseIcon },
+        { value: "csv-to-xlsx", label: "CSV → XLSX", icon: DatabaseIcon },
+        { value: "csv-to-yaml", label: "CSV → YAML", icon: DatabaseIcon },
+        { value: "csv-to-parquet", label: "CSV → PARQUET", icon: DatabaseIcon },
+        { value: "csv-to-tsv", label: "CSV → TSV", icon: DatabaseIcon }
     ],
     json: [
-        { value: "json-to-csv", label: "JSON → CSV", icon: Braces },
-        { value: "json-to-yaml", label: "JSON → YAML", icon: Braces },
-        { value: "json-to-ndjson", label: "JSON → NDJSON", icon: Braces }
+        { value: "json-to-csv", label: "JSON → CSV", icon: DatabaseIcon },
+        { value: "json-to-yaml", label: "JSON → YAML", icon: DatabaseIcon },
+        { value: "json-to-ndjson", label: "JSON → NDJSON", icon: DatabaseIcon }
     ],
     yaml: [
-        { value: "yaml-to-json", label: "YAML → JSON", icon: Braces }
+        { value: "yaml-to-json", label: "YAML → JSON", icon: DatabaseIcon }
     ],
     yml: [
-        { value: "yml-to-json", label: "YML → JSON", icon: Braces }
+        { value: "yml-to-json", label: "YML → JSON", icon: DatabaseIcon }
     ],
     xlsx: [
-        { value: "xlsx-to-csv", label: "XLSX → CSV", icon: Braces },
-        { value: "xlsx-to-json", label: "XLSX → JSON", icon: Braces },
-        { value: "xlsx-to-parquet", label: "XLSX → PARQUET", icon: Braces }
+        { value: "xlsx-to-csv", label: "XLSX → CSV", icon: DatabaseIcon },
+        { value: "xlsx-to-json", label: "XLSX → JSON", icon: DatabaseIcon },
+        { value: "xlsx-to-parquet", label: "XLSX → PARQUET", icon: DatabaseIcon }
     ],
     parquet: [
-        { value: "parquet-to-csv", label: "PARQUET → JSON", icon: Braces },
-        { value: "parquet-to-feather", label: "PARQUET → FEATHER", icon: Braces },
-        { value: "parquet-to-json", label: "PARQUET → JSON", icon: Braces }
+        { value: "parquet-to-csv", label: "PARQUET → CSV", icon: DatabaseIcon },
+        { value: "parquet-to-feather", label: "PARQUET → FEATHER", icon: DatabaseIcon },
+        { value: "parquet-to-json", label: "PARQUET → JSON", icon: DatabaseIcon }
     ],
     xml: [
-        { value: "xml-to-json", label: "XML → JSON", icon: Braces },
-        { value: "xml-to-csv", label: "XML → CSV", icon: Braces }
+        { value: "xml-to-json", label: "XML → JSON", icon: DatabaseIcon },
+        { value: "xml-to-csv", label: "XML → CSV", icon: DatabaseIcon }
     ],
     ndjson: [
-        { value: "ndjson-to-json", label: "NDJSON → JSON", icon: Braces },
-        { value: "ndjson-to-csv", label: "NDJSON → CSV", icon: Braces }
+        { value: "ndjson-to-json", label: "NDJSON → JSON", icon: DatabaseIcon },
+        { value: "ndjson-to-csv", label: "NDJSON → CSV", icon: DatabaseIcon }
     ],
     tsv: [
-        { value: "tsv-to-json", label: "TSV → JSON", icon: Braces },
-        { value: "tsv-to-csv", label: "TSV → CSV", icon: Braces }
+        { value: "tsv-to-json", label: "TSV → JSON", icon: DatabaseIcon },
+        { value: "tsv-to-csv", label: "TSV → CSV", icon: DatabaseIcon }
     ],
     feather: [
-        { value: "feather-to-parquet", label: "FEATHER → PARQUET", icon: Braces },
-        { value: "feather-to-csv", label: "FEATHER → CSV", icon: Braces }
+        { value: "feather-to-parquet", label: "FEATHER → PARQUET", icon: DatabaseIcon },
+        { value: "feather-to-csv", label: "FEATHER → CSV", icon: DatabaseIcon }
     ],
 };

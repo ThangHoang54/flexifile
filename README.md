@@ -34,8 +34,8 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 **Purpose:** Human-readable files like reports, notes, presentations, and ebooks.  
 **Libraries:** `pypandoc`, `pdf2docx`, `python-docx`, `pdfminer.six`, `reportlab`, `pypdf`, `PyMuPDF`, `ebooklib`, `odfpy`, `python-pptx`
 
-**Supported Formats (12):**  
-`txt`, `md`, `html`, `pdf`, `docx`, `odt`, `rtf`, `epub`, `mobi`, `tex`, `pptx`, `mdx`
+**Supported Formats (11):**  
+`txt`, `md`, `html`, `pdf`, `docx`, `odt`, `rtf`, `epub`, `mobi`, `pptx`, `mdx`
 
 **Detailed Conversion Support:**
 
@@ -47,14 +47,13 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 | `.pdf` | `.txt`, `.md`, `.docx`, `.epub` | Text extraction via pdfminer/pdf2docx |
 | `.docx` | `.pdf`, `.txt`, `.md` | Microsoft Word document conversion |
 | `.odt` | `.docx`, `.pdf` | OpenDocument format via odfpy |
-| `.rtf` | `.pdf`, `.txt`, `.md` | Rich Text Format conversion |
+| `.rtf` | `.txt`, `.md` | Rich Text Format conversion |
 | `.epub` | `.pdf`, `.md` | E-book format via ebooklib |
 | `.mobi` | `.pdf`, `.epub` | Kindle format conversion |
-| `.tex` | `.pdf` | LaTeX document (requires LaTeX binary) |
 | `.pptx` | `.pdf` | PowerPoint presentations |
 | `.mdx` | `.html`, `.pdf` | Extended Markdown conversion |
 
-**Total:** 12 formats, 30+ conversion paths
+**Total:** 11 formats, 27 conversion paths
 
 ### 🖼️ 2. Images
 

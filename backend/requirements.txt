@@ -15,22 +15,37 @@ python-docx            # For direct docx manipulations
 docx2pdf               # DOCX → PDF (via MS Word or LibreOffice)
 pdf2docx               # PDF → DOCX conversion
 pypdf
+PyMuPDF
 fpdf
 reportlab              # PDF generation (used in some conversion utilities)
 playwright             # please write `playwright install` under venv activate
 markdown-it-py
 linkify-it-py
+beautifulsoup4
 
 # --- Image conversions ---
 pillow                 # Image processing (JPG, PNG, GIF, WEBP, etc.)
 wand                   # ImageMagick bindings for advanced image operations
+pillow-heif  
+cairosvg     
+psd-tools    
+rawpy        
+numpy        
 
 # --- Media conversions ---
 ffmpeg-python          # Python wrapper for FFmpeg (MP4, AVI, MP3, WAV, etc.)
 
 # --- Archive conversions ---
 py7zr
-rarfile         
+rarfile 
+
+# --- Data conversions ---
+pandas
+pyarrow
+fastparquet
+openpyxl
+lxml
+pyyaml
 
 # --- Utility / internal ---
 python-dotenv          # Load environment variables from .env

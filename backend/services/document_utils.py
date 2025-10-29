@@ -2,7 +2,7 @@ import os
 import tempfile
 from fastapi import APIRouter, UploadFile, File, HTTPException, BackgroundTasks
 from fastapi.responses import FileResponse
-from support import cleanup_file, run_playwright_conversion
+from support import cleanup_file, run_playwright_conversion, run_pandoc_conversion, run_unoconv_conversion, run_ebook_convert_conversion
 import docx2pdf
 from pdf2docx import Converter
 import pypandoc
@@ -15,10 +15,11 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 from reportlab.lib.enums import TA_LEFT
-import fitz  # PyMuPDF
+import fitz 
 import re
 import asyncio
 from markdown_it import MarkdownIt
+from bs4 import BeautifulSoup
 
 router = APIRouter()
 
@@ -967,73 +968,473 @@ async def convert_markdown_to_html(background_tasks: BackgroundTasks, input_file
         )
     
 # ============ HTML =============== #
-@router.post("/html-to-pdf")
+@router.post("/html-to-pdf") # checked
 async def convert_html_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts an HTML (.html) file → PDF
+    Uses Playwright for high-fidelity rendering.
+    """
+    if not input_file.filename.lower().endswith((".html", ".htm")):
+        raise HTTPException(status_code=400, detail="Input file must be a .html or .htm file.")
 
-@router.post("/html-to-markdown")
+    temp_pdf_path = None
+    
+    try:
+        # 1. Read HTML content
+        html_content_bytes = await input_file.read()
+        html_content = html_content_bytes.decode('utf-8', errors='ignore')
+
+        # 2. Create path for final PDF output
+        temp_pdf = tempfile.NamedTemporaryFile(suffix=".pdf", delete=False)
+        temp_pdf_path = temp_pdf.name
+        temp_pdf.close() # Close handle
+
+        # 3. Run Playwright conversion in a separate thread
+        await asyncio.to_thread(
+            run_playwright_conversion, 
+            html_content, 
+            temp_pdf_path
+        )
+        
+        print(f"✓ HTML-to-PDF conversion complete for {input_file.filename}")
+
+        # 4. Schedule cleanup
+        background_tasks.add_task(cleanup_file, temp_pdf_path)
+
+        # 5. Return File Response
+        return FileResponse(
+            temp_pdf_path,
+            media_type="application/pdf",
+            filename=input_file.filename.rsplit('.', 1)[0] + ".pdf"
+        )
+
+    except Exception as e:
+        print("\n" + "!" * 60)
+        print(f"HTML→PDF Conversion Error")
+        print(f"File: {input_file.filename}")
+        print(f"Error: {type(e).__name__}: {str(e)}")
+        traceback.print_exc()
+        print("!" * 60 + "\n")
+
+        if temp_pdf_path:
+            cleanup_file(temp_pdf_path)
+            
+        raise HTTPException(
+            status_code=500, 
+            detail=f"Conversion failed: {type(e).__name__}: {str(e)}"
+        )
+
+@router.post("/html-to-markdown") # checked
 async def convert_html_to_markdown(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts an HTML file → Markdown (.md)
+    Uses pypandoc.
+    """
+    if not input_file.filename.lower().endswith((".html", ".htm")):
+        raise HTTPException(status_code=400, detail="Input file must be a .html or .htm file.")
 
-@router.post("/html-to-txt")
+    return await run_pandoc_conversion(
+        background_tasks=background_tasks,
+        input_file=input_file,
+        input_format="html",
+        output_format="md",
+        output_suffix=".md",
+        output_media_type="text/markdown"
+    )
+
+@router.post("/html-to-txt") # checked
 async def convert_html_to_txt(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts an HTML file → TXT
+    Uses BeautifulSoup to strip HTML tags and extract text.
+    """
+    if not input_file.filename.lower().endswith((".html", ".htm")):
+        raise HTTPException(status_code=400, detail="Input file must be a .html or .htm file.")
+
+    temp_txt_path = None
+    
+    try:
+        # 1. Read HTML content
+        html_content_bytes = await input_file.read()
+        html_content = html_content_bytes.decode('utf-8', errors='ignore')
+
+        # 2. Extract text using BeautifulSoup
+        soup = BeautifulSoup(html_content, "html.parser")
+        
+        # Remove script and style elements
+        for script_or_style in soup(["script", "style"]):
+            script_or_style.decompose()
+        
+        text = soup.get_text(separator="\n", strip=True)
+
+        # 3. Save to temp file
+        fd_txt, temp_txt_path = tempfile.mkstemp(suffix=".txt")
+        with os.fdopen(fd_txt, "w", encoding="utf-8") as f:
+            f.write(text)
+
+        # 4. Schedule cleanup
+        background_tasks.add_task(cleanup_file, temp_txt_path)
+
+        # 5. Return response
+        return FileResponse(
+            temp_txt_path,
+            media_type="text/plain",
+            filename=input_file.filename.rsplit('.', 1)[0] + ".txt"
+        )
+    except Exception as e:
+        if temp_txt_path:
+            cleanup_file(temp_txt_path)
+        
+        print("\n" + "!" * 60)
+        print(f"HTML→TXT Conversion Error")
+        print(f"File: {input_file.filename}")
+        print(f"Error: {type(e).__name__}: {str(e)}")
+        traceback.print_exc()
+        print("!" * 60 + "\n")
+            
+        raise HTTPException(
+            status_code=500, 
+            detail=f"Conversion failed: {type(e).__name__}: {str(e)}"
+        )
 
 # ============ ODT =============== #
-@router.post("/odt-to-pdf")
+@router.post("/odt-to-pdf") # pending
 async def convert_odt_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts an ODT file → PDF
+    Uses unoconv (LibreOffice).
+    """
+    if not input_file.filename.lower().endswith(".odt"):
+        raise HTTPException(status_code=400, detail="Input file must be a .odt file.")
+    
+    return await run_unoconv_conversion(
+        background_tasks=background_tasks,
+        input_file=input_file,
+        output_format="pdf",
+        output_suffix=".pdf",
+        output_media_type="application/pdf"
+    )
 
-@router.post("/odt-to-docx")
+@router.post("/odt-to-docx") # pending
 async def convert_odt_to_docx(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts an ODT file → DOCX
+    Uses unoconv (LibreOffice).
+    """
+    if not input_file.filename.lower().endswith(".odt"):
+        raise HTTPException(status_code=400, detail="Input file must be a .odt file.")
+    
+    return await run_unoconv_conversion(
+        background_tasks=background_tasks,
+        input_file=input_file,
+        output_format="docx",
+        output_suffix=".docx",
+        output_media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    )
 
 # ============ RTF =============== #
-@router.post("/rtf-to-pdf")
-async def convert_rtf_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
-
-@router.post("/rtf-to-markdown")
+@router.post("/rtf-to-markdown") # checked
 async def convert_rtf_to_markdown(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts an RTF file → Markdown
+    Uses pypandoc.
+    """
+    if not input_file.filename.lower().endswith(".rtf"):
+        raise HTTPException(status_code=400, detail="Input file must be a .rtf file.")
 
-@router.post("/rtf-to-txt")
+    return await run_pandoc_conversion(
+        background_tasks=background_tasks,
+        input_file=input_file,
+        input_format="rtf",
+        output_format="md",
+        output_suffix=".md",
+        output_media_type="text/markdown"
+    )
+
+@router.post("/rtf-to-txt") # checked
 async def convert_rtf_to_txt(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts an RTF file → TXT
+    Uses pypandoc.
+    """
+    if not input_file.filename.lower().endswith(".rtf"):
+        raise HTTPException(status_code=400, detail="Input file must be a .rtf file.")
+
+    return await run_pandoc_conversion(
+        background_tasks=background_tasks,
+        input_file=input_file,
+        input_format="rtf",
+        output_format="plain",
+        output_suffix=".txt",
+        output_media_type="text/plain"
+    )
 
 # ============ EPUB =============== #
-@router.post("/epub-to-pdf")
+@router.post("/epub-to-pdf") # checked
 async def convert_epub_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts an EPUB file -> PDF using a 2-step process to avoid TeX Live.
+    1. EPUB -> HTML (using Pandoc)
+    2. HTML -> PDF (using Playwright)
+    """
+    if not input_file.filename.lower().endswith(".epub"):
+        raise HTTPException(status_code=400, detail="Input file must be a .epub file.")
 
-@router.post("/epub-to-markdown")
+    temp_epub_path = None
+    temp_html_path = None
+    temp_pdf_path = None
+    files_to_cleanup = []
+
+    try:
+        # === STEP 1: Save EPUB to disk ===
+        epub_content = await input_file.read()
+        fd_epub, temp_epub_path = tempfile.mkstemp(suffix=".epub")
+        files_to_cleanup.append(temp_epub_path)
+        with os.fdopen(fd_epub, "wb") as f:
+            f.write(epub_content)
+        print(f"EPUB->PDF (Step 1): Saved EPUB to {temp_epub_path}")
+
+        # === STEP 2: Convert EPUB -> HTML (using Pandoc) ===
+        fd_html, temp_html_path = tempfile.mkstemp(suffix=".html")
+        files_to_cleanup.append(temp_html_path)
+        os.close(fd_html) # Close handle, pandoc writes to path
+
+        pypandoc.convert_file(
+            temp_epub_path,
+            "html",
+            format="epub",
+            outputfile=temp_html_path,
+            extra_args=["--standalone", "--self-contained"] # Create a full HTML file
+        )
+        print(f"EPUB->PDF (Step 2): Converted EPUB to HTML at {temp_html_path}")
+
+        # === STEP 3: Read HTML content ===
+        if not os.path.exists(temp_html_path) or os.path.getsize(temp_html_path) == 0:
+            raise RuntimeError("Pandoc (EPUB->HTML) created an empty file.")
+        
+        with open(temp_html_path, "r", encoding="utf-8", errors="ignore") as f:
+            html_content = f.read()
+
+        # === STEP 4: Convert HTML -> PDF (using Playwright) ===
+        fd_pdf, temp_pdf_path = tempfile.mkstemp(suffix=".pdf")
+        files_to_cleanup.append(temp_pdf_path)
+        os.close(fd_pdf)
+        
+        # Call the same synchronous Playwright function
+        await asyncio.to_thread(
+            run_playwright_conversion, 
+            html_content, 
+            temp_pdf_path
+        )
+        print(f"EPUB->PDF (Step 3): Converted HTML to PDF at {temp_pdf_path}")
+        
+        if not os.path.exists(temp_pdf_path) or os.path.getsize(temp_pdf_path) == 0:
+            raise RuntimeError("Playwright (HTML->PDF) created an empty file.")
+
+        # === STEP 5: Schedule cleanup ===
+        if background_tasks:
+            for f_path in files_to_cleanup:
+                background_tasks.add_task(cleanup_file, f_path)
+
+        # === STEP 6: Return Response ===
+        return FileResponse(
+            temp_pdf_path,
+            media_type="application/pdf",
+            filename=input_file.filename.rsplit('.', 1)[0] + ".pdf"
+        )
+
+    except Exception as e:
+        # Immediate cleanup on error
+        for f_path in files_to_cleanup:
+            if f_path:
+                cleanup_file(f_path)
+        
+        print("\n" + "!" * 60)
+        print(f"EPUB→PDF Conversion Error")
+        print(f"File: {input_file.filename}")
+        print(f"Error: {type(e).__name__}: {str(e)}")
+        traceback.print_exc()
+        print("!" * 60 + "\n")
+        
+        raise HTTPException(
+            status_code=500, 
+            detail=f"Conversion failed: {type(e).__name__}: {str(e)}"
+        )
+
+@router.post("/epub-to-markdown") # checked
 async def convert_epub_to_markdown(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts an EPUB file → Markdown
+    Uses pypandoc.
+    """
+    if not input_file.filename.lower().endswith(".epub"):
+        raise HTTPException(status_code=400, detail="Input file must be a .epub file.")
+
+    return await run_pandoc_conversion(
+        background_tasks=background_tasks,
+        input_file=input_file,
+        input_format="epub",
+        output_format="md",
+        output_suffix=".md",
+        output_media_type="text/markdown"
+    )
 
 # ============ MOBI =============== #
-@router.post("/mobi-to-pdf")
+@router.post("/mobi-to-pdf") # pending
 async def convert_mobi_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts a MOBI file -> PDF
+    Uses Calibre's ebook-convert.
+    """
+    if not input_file.filename.lower().endswith(".mobi"):
+        raise HTTPException(status_code=400, detail="Input file must be a .mobi file.")
 
-@router.post("/mobi-to-epub")
+    # Use the new Calibre helper
+    return await run_ebook_convert_conversion(
+        background_tasks=background_tasks,
+        input_file=input_file,
+        output_suffix=".pdf",
+        output_media_type="application/pdf"
+    )
+
+@router.post("/mobi-to-epub") # pending
 async def convert_mobi_to_epub(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts a MOBI file -> EPUB
+    Uses Calibre's ebook-convert.
+    """
+    if not input_file.filename.lower().endswith(".mobi"):
+        raise HTTPException(status_code=400, detail="Input file must be a .mobi file.")
 
-# ============ TEX =============== #
-@router.post("/tex-to-pdf")
-async def convert_tex_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    # Use the new Calibre helper
+    return await run_ebook_convert_conversion(
+        background_tasks=background_tasks,
+        input_file=input_file,
+        output_suffix=".epub",
+        output_media_type="application/epub+zip"
+    )
 
 # ============ PPTX =============== #
-@router.post("/pptx-to-pdf")
+@router.post("/pptx-to-pdf") # pending
 async def convert_pptx_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts a PPTX file → PDF
+    Uses unoconv (LibreOffice).
+    """
+    if not input_file.filename.lower().endswith(".pptx"):
+        raise HTTPException(status_code=400, detail="Input file must be a .pptx file.")
+    
+    return await run_unoconv_conversion(
+        background_tasks=background_tasks,
+        input_file=input_file,
+        output_format="pdf",
+        output_suffix=".pdf",
+        output_media_type="application/pdf"
+    )
 
 # ============ MDX =============== #
-@router.post("/mdx-to-pdf")
+@router.post("/mdx-to-pdf") # checked
 async def convert_mdx_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts an MDX (.mdx) file → PDF
+    Uses the same 2-step process as Markdown-to-PDF.
+    WARNING: JSX components will NOT be rendered. They will be treated as text.
+    """
+    if not input_file.filename.lower().endswith(".mdx"):
+        raise HTTPException(status_code=400, detail="Input file must be a .mdx file.")
 
-@router.post("/mdx-to-html")
+    files_to_cleanup = []
+    temp_pdf_path = None
+    
+    try:
+        # 1. Read the file
+        mdx_content_bytes = await input_file.read()
+        mdx_content = mdx_content_bytes.decode('utf-8')
+
+        # === STEP 1: MDX → HTML (Pure Python) ===
+        # We treat MDX as "gfm-like" Markdown. JSX will be passed through as text.
+        print(f"MDX→PDF Step 1 (MDX→HTML) for {input_file.filename}")
+        md = MarkdownIt("gfm-like")
+        html_content = md.render(mdx_content)
+        
+        # (Same styling as markdown-to-pdf)
+        html_with_style = f"""
+        <!DOCTYPE html>
+        <html>
+        <head><meta charset="UTF-8"><style>
+        body {{ font-family: sans-serif; line-height: 1.6; padding: 2em; max-width: 800px; margin: 0 auto; }}
+        pre {{ background-color: #f4f4f4; padding: 1em; border-radius: 5px; overflow-x: auto; }}
+        code {{ font-family: "Courier New", monospace; }}
+        blockquote {{ border-left: 5px solid #ccc; padding-left: 1em; margin-left: 0; color: #555; }}
+        table {{ border-collapse: collapse; width: 100%; margin-bottom: 1.5em; }}
+        th, td {{ border: 1px solid #ddd; padding: 10px 12px; text-align: left; }}
+        th {{ background-color: #f2f2f2; font-weight: 600; }}
+        tr:nth-child(even) {{ background-color: #f9f9f9; }}
+        </style></head>
+        <body>{html_content}</body>
+        </html>
+        """
+
+        # 2. Create path for final PDF output
+        temp_pdf = tempfile.NamedTemporaryFile(suffix=".pdf", delete=False)
+        temp_pdf_path = temp_pdf.name
+        files_to_cleanup.append(temp_pdf_path)
+        temp_pdf.close()
+
+        # === STEP 2: HTML → PDF (with Playwright) ===
+        await asyncio.to_thread(
+            run_playwright_conversion, 
+            html_with_style, 
+            temp_pdf_path
+        )
+        
+        # 4. Schedule cleanup
+        background_tasks.add_task(cleanup_file, temp_pdf_path)
+
+        # 5. Return File Response
+        return FileResponse(
+            temp_pdf_path,
+            media_type="application/pdf",
+            filename=input_file.filename.replace(".mdx", ".pdf")
+        )
+
+    except Exception as e:
+        print("\n" + "!" * 60)
+        print(f"MDX→PDF Conversion Error")
+        print(f"File: {input_file.filename}")
+        print(f"Error: {type(e).__name__}: {str(e)}")
+        traceback.print_exc()
+        print("!" * 60 + "\n")
+
+        for f_path in files_to_cleanup:
+            cleanup_file(f_path)
+            
+        raise HTTPException(
+            status_code=500, 
+            detail=f"Conversion failed: {type(e).__name__}: {str(e)}"
+        )
+
+@router.post("/mdx-to-html") # checked
 async def convert_mdx_to_html(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
-    pass
+    """
+    Converts an MDX (.mdx) file → HTML (.html)
+    WARNING: JSX components will NOT be rendered. They will be treated as text.
+    """
+    if not input_file.filename.lower().endswith(".mdx"):
+        raise HTTPException(status_code=400, detail="Input file must be a .mdx file.")
+
+    base_filename = input_file.filename.rsplit('.', 1)[0]
+    
+    return await run_pandoc_conversion(
+        background_tasks=background_tasks,
+        input_file=input_file,
+        input_format="md", # Treat as Markdown
+        output_format="html",
+        output_suffix=".html",
+        output_media_type="text/html",
+        extra_args=[
+            "--standalone",
+            "--self-contained",
+            f"--metadata=title:{base_filename}"
+        ]
+    )

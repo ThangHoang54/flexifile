@@ -14,7 +14,6 @@ export const getOutputExtension = (mode) => {
                 case 'rtf': return '.rtf';
                 case 'epub': return '.epub';
                 case 'mobi': return '.mobi';
-                case 'tex': return '.tex';
                 case 'pptx': return '.pptx';
                 case 'mdx': return '.mdx';
                 // ===== IMAGE =====
