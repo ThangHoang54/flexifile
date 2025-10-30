@@ -26,11 +26,13 @@ beautifulsoup4
 # --- Image conversions ---
 pillow                 # Image processing (JPG, PNG, GIF, WEBP, etc.)
 wand                   # ImageMagick bindings for advanced image operations
-pillow-heif  
-cairosvg     
+OpenEXR
+Imath
+numpy
+pillow-heif
 psd-tools    
 rawpy        
-numpy        
+pillow-heif        
 
 # --- Media conversions ---
 ffmpeg-python          # Python wrapper for FFmpeg (MP4, AVI, MP3, WAV, etc.)

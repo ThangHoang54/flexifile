@@ -55,21 +55,21 @@ export const conversionOptions = {
     // ===== IMAGES =====
     jpg: [
         { value: "jpg-to-png", label: "JPG → PNG", icon: Image },
-        { value: "jpg-to-webp", label: "JPG → WebP", icon: Image },
+        { value: "jpg-to-webp", label: "JPG → WEBP", icon: Image },
         { value: "jpg-to-bmp", label: "JPG → BMP", icon: Image },
         { value: "jpg-to-tiff", label: "JPG → TIFF", icon: Image },
         { value: "jpg-to-gif", label: "JPG → GIF", icon: Image }
     ],
     png: [
         { value: "png-to-jpg", label: "PNG → JPG", icon: Image },
-        { value: "png-to-webp", label: "PNG → WebP", icon: Image },
+        { value: "png-to-webp", label: "PNG → WEBP", icon: Image },
         { value: "png-to-bmp", label: "PNG → BMP", icon: Image },
         { value: "png-to-tiff", label: "PNG → TIFF", icon: Image }
     ],
     webp: [
         { value: "webp-to-png", label: "WEBP → PNG", icon: Image },
-        { value: "webp-to-jpg", label: "WEDP → JPG", icon: Image },
-        { value: "webp-to-tiff", label: "WEDP → TIFF", icon: Image },
+        { value: "webp-to-jpg", label: "WEBP → JPG", icon: Image },
+        { value: "webp-to-tiff", label: "WEBP → TIFF", icon: Image },
     ],
     gif: [
         { value: "gif-to-png", label: "GIF → PNG", icon: Image },
@@ -82,7 +82,7 @@ export const conversionOptions = {
     ],
     tiff: [
         { value: "tiff-to-jpg", label: "TIFF → JPG", icon: Image },
-        { value: "tiff-to-webp", label: "TIFF → WEDP", icon: Image },
+        { value: "tiff-to-webp", label: "TIFF → WEBP", icon: Image },
         { value: "tiff-to-png", label: "TIFF → PNG", icon: Image }
     ],
     ico: [
@@ -112,6 +112,40 @@ export const conversionOptions = {
         { value: "raw-to-tiff", label: "RAW → TIFF", icon: Image },
         { value: "raw-to-jpg", label: "RAW → JPG", icon: Image }
     ],
+    // === RAW FORMAT ALIASES ===
+    cr2: [
+        { value: "raw-to-jpg", label: "CR2 → JPG", icon: Image },
+        { value: "raw-to-tiff", label: "CR2 → TIFF", icon: Image }
+    ],
+    nef: [
+        { value: "raw-to-jpg", label: "NEF → JPG", icon: Image },
+        { value: "raw-to-tiff", label: "NEF → TIFF", icon: Image }
+    ],
+    arw: [
+        { value: "raw-to-jpg", label: "ARW → JPG", icon: Image },
+        { value: "raw-to-tiff", label: "ARW → TIFF", icon: Image }
+    ],
+    raf: [
+        { value: "raw-to-jpg", label: "RAF → JPG", icon: Image },
+        { value: "raw-to-tiff", label: "RAF → TIFF", icon: Image }
+    ],
+    orf: [
+        { value: "raw-to-jpg", label: "ORF → JPG", icon: Image },
+        { value: "raw-to-tiff", label: "ORF → TIFF", icon: Image }
+    ],
+    rw2: [
+        { value: "raw-to-jpg", label: "RW2 → JPG", icon: Image },
+        { value: "raw-to-tiff", label: "RW2 → TIFF", icon: Image }
+    ],
+    pef: [
+        { value: "raw-to-jpg", label: "PEF → JPG", icon: Image },
+        { value: "raw-to-tiff", label: "PEF → TIFF", icon: Image }
+    ],
+    dng: [
+        { value: "raw-to-jpg", label: "DNG → JPG", icon: Image },
+        { value: "raw-to-tiff", label: "DNG → TIFF", icon: Image }
+    ],
+    // continue
     exr: [
         { value: "exr-to-png", label: "EXR → PNG", icon: Image },
         { value: "exr-to-jpg", label: "EXR → JPG", icon: Image },

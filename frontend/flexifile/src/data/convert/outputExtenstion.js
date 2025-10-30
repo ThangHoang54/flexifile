@@ -28,6 +28,14 @@ export const getOutputExtension = (mode) => {
                 case 'avif': return '.avif';
                 case 'psd': return '.psd';
                 case 'raw': return '.raw';
+                case 'cr2': return '.cr2';
+                case 'nef': return '.nef';
+                case 'arw': return '.arw';
+                case 'raf': return '.raf';
+                case 'orf': return '.orf';
+                case 'rw2': return '.rw2';
+                case 'pef': return '.pef';
+                case 'dng': return '.dng';
                 case 'exr': return '.exr';
                 case 'tga': return '.tga';
                 // ===== MEDIA =====

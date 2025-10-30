@@ -60,8 +60,8 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 **Purpose:** Photos, illustrations, icons, vector graphics, and professional image formats.  
 **Libraries:** `Pillow`, `pillow-heif`, `cairosvg`, `rawpy`, `psd-tools`, `imageio`
 
-**Supported Formats (15):**  
-`jpg`, `jpeg`, `png`, `webp`, `bmp`, `gif`, `tiff`, `ico`, `svg`, `heic`, `avif`, `psd`, `raw`, `exr`, `tga`
+**Supported Formats (23):**  
+`jpg`, `jpeg`, `png`, `webp`, `bmp`, `gif`, `tiff`, `ico`, `svg`, `heic`, `avif`, `psd`, `raw`, `exr`, `tga` [`.cr2`, `.nef`, `.arw`, `.raf`, `.orf`, `.rw2`, `.pef`, `.dng`]
 
 **Detailed Conversion Support:**
 
@@ -77,11 +77,11 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 | `.svg` | `.png`, `.pdf`, `.jpg` | Vector to raster via CairoSVG |
 | `.heic` / `.avif` | `.jpg`, `.png`, `.webp` | Modern Apple/web formats |
 | `.psd` | `.jpg`, `.png` | Photoshop layered export |
-| `.raw` | `.tiff`, `.jpg` | Camera raw formats via rawpy |
+| `.raw` / `.cr2` / `.nef` / `.arw` / `.raf` / `.orf` / `.rw2` / `.pef` / `.dng`| `.tiff`, `.jpg` | Camera raw formats via rawpy |
 | `.exr` | `.jpg`, `.png`, `.tiff` | High dynamic range images |
 | `.tga` | `.jpg`, `.png` | Targa image format |
 
-**Total:** 15 formats, 50+ conversion paths
+**Total:** 23 formats, 50+ conversion paths
 
 ### 🎧 3. Media (Audio + Video)
 
@@ -178,7 +178,7 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 
 | Category | Formats |
 |----------|---------|
-| 📄 Documents | 12 |
+| 📄 Documents | 11 |
 | 🖼️ Images | 15 | 
 | 🎧 Media | 20 | 
 | 🗜️ Archives | 10 | 
@@ -213,7 +213,7 @@ cd flexifile
 ### 2. Backend Setup (FastAPI)
 ```bash
 cd backend
-python -m venv vern # Create and activate a virtual environment
+python -m venv venv # Create and activate a virtual environment
 source venv/bin/activate  # (Window: .\venv\Scripts\Activate.ps1)
 pip install -r .\requirements.txt # Install Python dependencies
 python main.py # Run the backend server
