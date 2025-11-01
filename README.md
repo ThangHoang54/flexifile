@@ -61,7 +61,8 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 **Libraries:** `Pillow`, `pillow-heif`, `cairosvg`, `rawpy`, `psd-tools`, `imageio`
 
 **Supported Formats (23):**  
-`jpg`, `jpeg`, `png`, `webp`, `bmp`, `gif`, `tiff`, `ico`, `svg`, `heic`, `avif`, `psd`, `raw`, `exr`, `tga` [`.cr2`, `.nef`, `.arw`, `.raf`, `.orf`, `.rw2`, `.pef`, `.dng`]
+`jpg`, `jpeg`, `png`, `webp`, `bmp`, `gif`, `tiff`, `ico`, `svg`, `heic`, `avif`, `psd`, `raw`, [`.cr2`, `.nef`, `.arw`, `.raf`, `.orf`, `.rw2`, `.pef`, `.dng`]
+, `exr`, `tga` 
 
 **Detailed Conversion Support:**
 
@@ -90,7 +91,7 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 
 **Supported Formats (20):**  
 **Audio (10):** `mp3`, `wav`, `ogg`, `flac`, `aac`, `m4a`, `opus`, `wma`, `aiff`, `wv`  
-**Video (10):** `mp4`, `avi`, `mov`, `mkv`, `webm`, `gif`, `flv`, `wmv`, `m2ts`, `ts`
+**Video (9):** `mp4`, `avi`, `mov`, `mkv`, `webm`, `flv`, `wmv`, `m2ts`, `ts`
 
 **Detailed Conversion Support:**
 
@@ -123,7 +124,7 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 | `.m2ts` / `.ts` | `.mp4`, `.mkv` | Transport stream formats |
 | `.gif` (animated) | `.mp4` | Animation to video conversion |
 
-**Total:** 20 formats, 80+ conversion paths
+**Total:** 19 formats, 80+ conversion paths
 
 ### 🗜️ 4. Archives
 

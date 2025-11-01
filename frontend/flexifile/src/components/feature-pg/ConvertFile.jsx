@@ -1,61 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import api from '../../../api';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Upload, File, X, Download, ArrowRight, CheckCircle2, AlertCircle, Loader2, FileText, Image, Video, Archive, FileAudioIcon } from 'lucide-react';
+import { Upload, X, Download, ArrowRight, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { conversionOptions } from '../../data/convert/options';
-import { getOutputExtension } from '../../data/convert/outputExtenstion'
+import { getOutputExtension } from '../../data/convert/outputExtenstion';
+import { getFileExtension } from '../../data/convert/getFileExtension';
+import { getFileIcon } from '../../data/convert/getFileIcon';
+import { checkIfVideoHasAudio } from '../../data/convert/checkVideoHasAudio';
+import { estimateConversionTime } from '../../data/convert/estimateConversionTime';
 
-const getFileExtension = (filename) => {
-  if (typeof filename !== 'string') {
-    return '';
-  }
-
-  const lastDotIndex = filename.lastIndexOf('.');
-  if (lastDotIndex <= 0) {
-    // No dot found
-    return '';
-  }
-
-  // Use substring to avoid issues with multiple dots
-  const extension = filename.substring(lastDotIndex + 1).toLowerCase();
-  
-  if (extension === 'gz' || extension === 'bz2' || extension === 'xz') {
-    // Check if the part *before* this extension is .tar
-    const secondLastDotIndex = filename.lastIndexOf('.', lastDotIndex - 1);
-    if (secondLastDotIndex !== -1) {
-      const middlePart = filename.substring(secondLastDotIndex + 1, lastDotIndex);
-      if (middlePart.toLowerCase() === 'tar') {
-        return `tar.${extension}`;
-      }
-    }
-  }
-
-  return extension;
-};
-
-const getFileIcon = (extension) => {
-    if (['pdf', 'docx', 'txt', 'md'].includes(extension)) return FileText;
-    if (['jpg', 'png', 'webp', 'gif'].includes(extension)) return Image;
-    if (['mp3', 'wav'].includes(extension)) return FileAudioIcon;
-    if (['mp4', 'avi'].includes(extension)) return Video;
-    if (['zip', 'tar', 'gz'].includes(extension)) return Archive;
-    return File;
-};
-
-const checkIfVideoHasAudio = async (file) => {
-    const formData = new FormData();
-    formData.append("input_file", file);
-
-    try {
-        const res = await api.post("/convert/check-audio", formData, {
-            headers: { "Content-Type": "multipart/form-data" },
-        });
-        return res.data.has_audio;
-    } catch (err) {
-        console.error("Audio check failed:", err);
-        return false;
-    }
-};
+// Define expiry constants 
+const DOWNLOAD_EXPIRY_MS = 30 * 60 * 1000; // 30 minutes in milliseconds
+const DOWNLOAD_EXPIRY_SEC = 30 * 60; // 30 minutes in seconds
 
 const ConvertFile = () => {
     const [file, setFile] = useState(null);
@@ -68,6 +24,7 @@ const ConvertFile = () => {
     const [downloaded, setDownloaded] = useState(false);
     const fileInputRef = useRef(null);
     const autoDeleteTimeRef = useRef(null);
+    const [timeLeft, setTimeLeft] = useState(null);
 
     useEffect(() => {
         if (file) {
@@ -102,9 +59,23 @@ const ConvertFile = () => {
     };
 
     const handleFileSelection = (selectedFile) => {
+        const ext = getFileExtension(selectedFile.name);
+        const supported = Object.keys(conversionOptions);
+
+        // If extension not supported, show error and reset
+        if (!supported.includes(ext)) {
+            setError(`Unsupported file type: .${ext || "unknown"}. Please upload a supported format (PDF, DOCX, TXT, JPG, PNG, MP4, AVI, ZIP, etc.)`);
+            setFile(null);
+            setAvailableOptions([]);
+            setMode(null);
+            if (fileInputRef.current) fileInputRef.current.value = '';
+            return;
+        }
+
+        // Otherwise proceed normally
+        setError(null)
         setFile(selectedFile);
         setDownloadUrl(null);
-        setError(null);
     };
 
     const handleFileChange = (e) => {
@@ -118,13 +89,16 @@ const ConvertFile = () => {
         setDownloadUrl(null);
         setError(null);
         setDownloaded(false)
+
         if (fileInputRef.current) {
             fileInputRef.current.value = '';
         }
+
         if (autoDeleteTimeRef.current) {
-            clearTimeout(autoDeleteTimeRef.current);
+            clearInterval(autoDeleteTimeRef.current);
             autoDeleteTimeRef.current = null;
         }
+        setTimeLeft(null) // reset the countdown delay
     };
 
     const handleSubmit = async (e) => {
@@ -171,12 +145,37 @@ const ConvertFile = () => {
             setDownloadUrl({ url, filename });
             setDownloaded(false);
 
-            // Auto-delete after 30 minuts 
-            autoDeleteTimeRef.current = setTimeout(() => {
-                cleanupDownloadUrl({ url, filename });
-                setDownloadUrl(null);
-                setError("File expired after 30 minutes. Please conver again if needed.")
-            }, 1800000); // 30 minutes
+            // Clear any existing timer before starting new
+            if (autoDeleteTimeRef.current) {
+                clearInterval(autoDeleteTimeRef.current);
+                autoDeleteTimeRef.current = null;
+            }
+
+            // Reset timer state first
+            setTimeLeft(null);
+
+            // Set expiry time (30 minutes)
+            const expiryDuration = DOWNLOAD_EXPIRY_MS;
+            const expiryTime = Date.now() + expiryDuration;
+            setTimeLeft(expiryDuration / 1000); // in seconds
+
+            // Start countdown interval
+            const interval = setInterval(() => {
+                const remaining = Math.max(0, Math.floor((expiryTime - Date.now()) / 1000));
+        
+                setTimeLeft(remaining);
+
+                if (remaining <= 0) {
+                    clearInterval(interval);
+                    autoDeleteTimeRef.current = null;
+                    setDownloadUrl(null); 
+                    setError("File expired. Please convert again if needed.");
+                    setTimeLeft(null);
+                }
+            }, 1000);
+
+            // Save interval ref for cleanup
+            autoDeleteTimeRef.current = interval;
 
         } catch (err) {
             console.error("Conversion error:", err);
@@ -186,22 +185,19 @@ const ConvertFile = () => {
         }
     };
 
-    const cleanupDownloadUrl = (downloadData) => {
-        if (downloadData && downloadData.url) {
-            window.URL.revokeObjectURL(downloadData.url);
-        }
-    };
-
     const handleDownloadClick = () => {
         setDownloaded(true)
 
         // Clean up after download
         setTimeout(() => {
             if (autoDeleteTimeRef.current) {
-                clearTimeout(autoDeleteTimeRef.current);
+                clearInterval(autoDeleteTimeRef.current);
                 autoDeleteTimeRef.current = null;
             }
-            cleanupDownloadUrl(downloadUrl);
+            // revoke the url safely
+            if (downloadUrl && downloadUrl.url) {
+                try { window.URL.revokeObjectURL(downloadUrl.url); } catch (e) {}
+            }
             setDownloadUrl(null);
 
             // Show success message
@@ -209,16 +205,19 @@ const ConvertFile = () => {
         }, 1000); // Small delay to ensure download starts
     };
 
-    useEffect(() => {
-        return () => {
-            if (downloadUrl) {
-                cleanupDownloadUrl(downloadUrl);
-            }
-            if (autoDeleteTimeRef.current) {
-                clearTimeout(autoDeleteTimeRef.current);
-            }
-        };
-    }, [downloadUrl]);
+   useEffect(() => {
+    return () => {
+        if (autoDeleteTimeRef.current) {
+        clearInterval(autoDeleteTimeRef.current);
+        autoDeleteTimeRef.current = null;
+        }
+
+        if (downloadUrl) {
+        window.URL.revokeObjectURL(downloadUrl.url);
+        }
+    };
+    }, []); 
+
 
     useEffect(() => {
         const handleFileCheck = async () => {
@@ -226,13 +225,19 @@ const ConvertFile = () => {
                 const ext = getFileExtension(file.name);
                 const options = conversionOptions[ext] || [];
 
+                // Define all possible audio-only output formats
+                const audioOnlyFormats = ["mp3", "wav", "ogg", "aac", "flac", "m4c"];
+
                 // Check for audio if it's a video
-                if (["mp4", "avi"].includes(ext)) {
+                if (["mp4", "avi", "mkv", "mov", "webm", "flv"].includes(ext)) {
                     const hasAudio = await checkIfVideoHasAudio(file);
                     // Filter out mp3 option if no audio stream
                     const filtered = hasAudio
                         ? options
-                        : options.filter((opt) => !opt.value.endsWith("-to-mp3"));
+                        : options.filter((opt) => {
+                            const outputFormat = opt.value.split("-to-")[1];
+                            return !audioOnlyFormats.includes(outputFormat);
+                        });
                     setAvailableOptions(filtered);
                 } else {
                     setAvailableOptions(options);
@@ -382,28 +387,28 @@ const ConvertFile = () => {
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                         {availableOptions.map((option) => {
                                             const OptionIcon = option.icon;
-                                            const isSelected = mode === option.value; // end point mode.
+                                            const isSelected = mode === option.value;
+                                            const estimated = estimateConversionTime(file, option.value);
 
                                             return (
                                                 <motion.button
                                                     key={option.value}
                                                     onClick={() => setMode(option.value)}
                                                     className={`relative p-4 rounded-xl border-2 transition-all duration-200 text-left
-                                                        ${isSelected
+                                                    ${isSelected
                                                             ? 'border-slate-900 bg-slate-900 text-white shadow-lg'
                                                             : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
                                                         }`}
                                                     whileHover={{ scale: 1.02 }}
                                                     whileTap={{ scale: 0.98 }}
-                                                    initial={{ opacity: 0, y: 20 }}
-                                                    animate={{ opacity: 1, y: 0 }}
-                                                    transition={{ duration: 0.2 }}
                                                 >
                                                     <div className="flex items-center gap-3">
                                                         <OptionIcon className={`w-5 h-5 ${isSelected ? 'text-white' : 'text-slate-600'}`} />
                                                         <span className="font-semibold">{option.label}</span>
                                                     </div>
-
+                                                    <p className={`text-xs mt-1 ${isSelected ? 'text-slate-200' : 'text-slate-500'}`}>
+                                                        ~{estimated}s estimated
+                                                    </p>
                                                     {isSelected && (
                                                         <motion.div
                                                             className="absolute top-2 right-2"
@@ -527,19 +532,67 @@ const ConvertFile = () => {
                         </AnimatePresence>
 
                         <AnimatePresence>
-                            {downloadUrl && (
+                            {downloadUrl && timeLeft > 0 && (
                                 <motion.div
                                     className="mt-6 bg-green-50 border-2 border-green-200 rounded-xl p-6"
                                     initial={{ opacity: 0, scale: 0.95 }}
                                     animate={{ opacity: 1, scale: 1 }}
                                     exit={{ opacity: 0, scale: 0.95 }}
-                                >
+                                    >
                                     <div className="flex items-center gap-3 mb-4">
                                         <CheckCircle2 className="w-6 h-6 text-green-600" />
                                         <p className="text-green-800 font-bold text-lg">
                                             Conversion Successful!
                                         </p>
                                     </div>
+
+                                    {timeLeft !== null && (
+                                        <div className="flex items-center gap-4 mb-5 p-4 bg-green-100 rounded-xl border-2 border-green-200">
+                                            <div className="relative w-10 h-10 flex-shrink-0">
+                                                <svg className="w-full h-full" viewBox="0 0 36 36">
+                                                    {/* Background Circle */}
+                                                    <circle
+                                                        cx="18"
+                                                        cy="18"
+                                                        r="16"
+                                                        fill="none"
+                                                        className="stroke-current text-green-200"
+                                                        strokeWidth="3"
+                                                    />
+                                                    {/* Progress Circle */}
+                                                    <motion.circle
+                                                        cx="18"
+                                                        cy="18"
+                                                        r="16"
+                                                        fill="none"
+                                                        className="stroke-current text-green-600"
+                                                        strokeWidth="3"
+                                                        strokeLinecap="round"
+                                                        transform="rotate(-90 18 18)"
+                                                        initial={{ pathLength: 1 }}
+                                                        animate={{ pathLength: 0 }}
+                                                        transition={{
+                                                            duration: DOWNLOAD_EXPIRY_SEC, // Animate over 30 mins
+                                                            ease: "linear"
+                                                        }}
+                                                    />
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <p className="text-green-700 text-sm font-medium">
+                                                    Download expires in{" "}
+                                                    {/* `tabular-nums` prevents text jiggling */}
+                                                    <span className="font-semibold tabular-nums">
+                                                        {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
+                                                    </span>{" "}
+                                                    minutes
+                                                </p>
+                                                <p className="text-xs text-green-600 mt-0.5">
+                                                    File will be deleted from our server.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    )}
 
                                     <motion.a
                                         href={downloadUrl.url}

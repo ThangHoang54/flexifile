@@ -10,6 +10,7 @@ import subprocess
 from typing import Optional, List
 import uuid
 from PIL import Image
+import ffmpeg
 
 # --- Basic Logging Configuration ---
 # Set up logging to print to your console
@@ -360,6 +361,143 @@ def cleanup_media_file(path: str):
             print(f"Error cleaning up file {path}: {e}")
             break
 
+async def run_ffmpeg_conversion(background_tasks: BackgroundTasks, input_file: UploadFile, input_suffix: str, output_suffix: str, output_media_type: str, ffmpeg_output_kwargs: dict):
+    """
+    Generic helper to run an ffmpeg conversion.
+    Handles temp file creation, cleanup, and error reporting.
+    """
+    
+    if not input_file.filename.lower().endswith(input_suffix):
+        raise HTTPException(
+            status_code=400, 
+            detail=f"Input file must be a {input_suffix} file."
+        )
+
+    temp_input = tempfile.NamedTemporaryFile(suffix=input_suffix, delete=False)
+    temp_output = tempfile.NamedTemporaryFile(suffix=output_suffix, delete=False)
+
+    try:
+        content = await input_file.read()
+        temp_input.write(content)
+        temp_input.close() 
+
+        (
+            ffmpeg
+            .input(temp_input.name)
+            .output(
+                temp_output.name, 
+                **ffmpeg_output_kwargs
+            ) 
+            .overwrite_output() 
+            .run(capture_stdout=True, capture_stderr=True)
+        )
+
+        background_tasks.add_task(cleanup_media_file, temp_input.name)
+        background_tasks.add_task(cleanup_media_file, temp_output.name)
+
+        return FileResponse(
+            temp_output.name,
+            media_type=output_media_type,
+            filename=input_file.filename.rsplit('.', 1)[0] + output_suffix
+        )
+
+    except ffmpeg.Error as e:
+        error_log_detail = e.stderr.decode('utf-8') if e.stderr else "No stderr output from ffmpeg."
+        print("\n" + "="*20 + " FFMPEG CONVERSION ERROR " + "="*20)
+        print(f"ROUTE: {input_suffix}-to-{output_suffix}")
+        print("FFMPEG STDERR:")
+        print(error_log_detail)
+        print("="*60 + "\n")
+        traceback.print_exc() 
+        
+        cleanup_media_file(temp_input.name)
+        cleanup_media_file(temp_output.name)
+        error_detail = e.stderr.decode('utf-8') if e.stderr else str(e)
+        raise HTTPException(status_code=500, detail=f"Conversion failed: {error_detail}")
+    
+    except Exception as e:
+        traceback.print_exc()
+        cleanup_media_file(temp_input.name)
+        cleanup_media_file(temp_output.name)
+        raise HTTPException(status_code=500, detail=f"An unexpected error occurred: {str(e)}")
+
+async def run_ffmpeg_extraction(background_tasks: BackgroundTasks, input_file: UploadFile, input_suffix: str, output_suffix: str, output_media_type: str, output_acodec: str):
+    """
+    Generic helper to extract audio from a video file.
+    Includes a probe to check for an audio stream first.
+    """
+    
+    if not input_file.filename.lower().endswith(input_suffix):
+        raise HTTPException(
+            status_code=400, 
+            detail=f"Input file must be a {input_suffix} file."
+        )
+
+    temp_input = tempfile.NamedTemporaryFile(suffix=input_suffix, delete=False)
+    temp_output = tempfile.NamedTemporaryFile(suffix=output_suffix, delete=False)
+
+    try:
+        content = await input_file.read()
+        temp_input.write(content)
+        temp_input.close()
+
+        try:
+            probe = ffmpeg.probe(temp_input.name)
+            has_audio = any(s.get("codec_type") == "audio" for s in probe.get("streams", []))
+        except ffmpeg.Error as e:
+            cleanup_media_file(temp_input.name)
+            cleanup_media_file(temp_output.name)
+            raise HTTPException(status_code=400, detail=f"File is invalid or corrupted: {e.stderr.decode('utf-8')}")
+
+        if not has_audio:
+            cleanup_media_file(temp_input.name)
+            cleanup_media_file(temp_output.name)
+            raise HTTPException(
+                status_code=400,
+                detail=f"This {input_suffix} file contains no audio track to extract."
+            )
+
+        (
+            ffmpeg
+            .input(temp_input.name)
+            .output(
+                temp_output.name, 
+                vn=None, 
+                acodec=output_acodec
+            )
+            .overwrite_output() 
+            .run(capture_stdout=True, capture_stderr=True) 
+        )
+        
+        background_tasks.add_task(cleanup_media_file, temp_input.name)
+        background_tasks.add_task(cleanup_media_file, temp_output.name)
+        
+        return FileResponse(
+            temp_output.name,
+            media_type=output_media_type,
+            filename=input_file.filename.rsplit('.', 1)[0] + output_suffix
+        )
+
+    except ffmpeg.Error as e:
+        error_log_detail = e.stderr.decode('utf-8') if e.stderr else "No stderr output from ffmpeg."
+        print("\n" + "="*20 + " FFMPEG EXTRACTION ERROR " + "="*20)
+        print(f"ROUTE: {input_suffix}-to-{output_suffix}")
+        print("FFMPEG STDERR:")
+        print(error_log_detail)
+        print("="*60 + "\n")
+        traceback.print_exc() 
+        
+        cleanup_media_file(temp_input.name)
+        cleanup_media_file(temp_output.name)
+        error_detail = e.stderr.decode('utf-8') if e.stderr else str(e)
+        raise HTTPException(status_code=500, detail=f"Conversion failed: {error_detail}")
+    
+    except Exception as e:
+        traceback.print_exc()
+        cleanup_media_file(temp_input.name)
+        cleanup_media_file(temp_output.name)
+        raise HTTPException(status_code=500, detail=f"An unexpected error occurred: {str(e)}")
+
 # === Archive ===
 def cleanup_dir(path: str):
     """Delete a directory recursively safely"""
@@ -367,7 +505,7 @@ def cleanup_dir(path: str):
         shutil.rmtee(path, ignore_errors=True)
     except Exception as e:
         print(f"Error cleaning up file {path}: {e}")
-
+    
 # === Data ===
 async def handle_conversion(background_tasks: BackgroundTasks, input_file: UploadFile,output_filename: str, output_media_type: str, conversion_function: callable):
     """

@@ -241,12 +241,12 @@ export const conversionOptions = {
         { value: "wmv-to-webm", label: "WMV → WEBM", icon: Film }
     ],
     m2ts: [
-        { value: "m2ts-to-mp4", label: "AVI → MP4", icon: Film },
-        { value: "m2ts-to-mkv", label: "AVI → MKV", icon: Film }
+        { value: "m2ts-to-mp4", label: "M2TS → MP4", icon: Film },
+        { value: "m2ts-to-mkv", label: "M2TS → MKV", icon: Film }
     ],
     ts: [
-        { value: "ts-to-mp4", label: "AVI → MP4", icon: Film },
-        { value: "ts-to-mkv", label: "AVI → MKV", icon: Film }
+        { value: "ts-to-mp4", label: "TS → MP4", icon: Film },
+        { value: "ts-to-mkv", label: "TS → MKV", icon: Film }
     ],
 
     // ===== ARCHIVES =====
