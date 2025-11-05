@@ -24,40 +24,52 @@ from bs4 import BeautifulSoup
 router = APIRouter()
 
 # ============ DOCX =============== #
-@router.post("/docx-to-pdf") # checked
+@router.post("/docx-to-pdf")
 async def convert_docx_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
-    Converts a DOCX file to PDF and returns it as a downloadable response.
+    Converts DOCX → PDF using Pandoc + Playwright (Linux-safe)
     """
-    if not input_file.filename.lower().endswith('.docx'):
+
+    if not input_file.filename.lower().endswith(".docx"):
         raise HTTPException(status_code=400, detail="Input file must be a .docx file.")
-    
-    docx_content = await input_file.read()
 
-    # Create temporary input/output files
-    with tempfile.NamedTemporaryFile(suffix=".docx", delete=False) as temp_docx:
-        temp_docx.write(docx_content)
-        temp_docx_path = temp_docx.name
-
+    temp_docx_path = tempfile.NamedTemporaryFile(suffix=".docx", delete=False).name
+    temp_html_path = tempfile.NamedTemporaryFile(suffix=".html", delete=False).name
     temp_pdf_path = tempfile.NamedTemporaryFile(suffix=".pdf", delete=False).name
 
     try:
-        # Convert DOCX → PDF
-        docx2pdf.convert(temp_docx_path, temp_pdf_path)
+        # Save uploaded DOCX
+        with open(temp_docx_path, "wb") as f:
+            f.write(await input_file.read())
 
-        # Schedule cleanup after response is sent
-        background_tasks.add_task(cleanup_file, temp_docx_path)
-        background_tasks.add_task(cleanup_file, temp_pdf_path)
+        # Step 1: DOCX → HTML (Pandoc)
+        pypandoc.convert_file(
+            temp_docx_path,
+            "html",
+            outputfile=temp_html_path,
+            extra_args=["--standalone"]
+        )
+
+        # Step 2: HTML → PDF (Playwright)
+        with open(temp_html_path, "r", encoding="utf-8") as f:
+            html_content = f.read()
+
+        await asyncio.to_thread(run_playwright_conversion, html_content, temp_pdf_path)
+
+        # Schedule cleanup
+        for path in [temp_docx_path, temp_html_path, temp_pdf_path]:
+            background_tasks.add_task(cleanup_file, path)
 
         return FileResponse(
             temp_pdf_path,
             media_type="application/pdf",
             filename=input_file.filename.replace(".docx", ".pdf")
         )
+
     except Exception as e:
-        cleanup_file(temp_docx_path)
-        cleanup_file(temp_pdf_path)
-        raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
+        for path in [temp_docx_path, temp_html_path, temp_pdf_path]:
+            cleanup_file(path)
+        raise HTTPException(status_code=500, detail=f"Conversion failed: {type(e).__name__}: {str(e)}")
 
 @router.post("/docx-to-txt") # checked
 async def convert_docx_to_txt(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
