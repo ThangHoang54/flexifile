@@ -317,6 +317,12 @@ await emailjs.send(import.meta.env.VITE_EMAILJS_SERVICE_ID, import.meta.env.VITE
 > - Be accessed using the **exact same names** inside `import.meta.env`
 > - Restart the dev server after modifying `.env` so changes take effect.
 
+### Local link
+```bash
+Frontend: http://localhost:5173
+Backend: http://localhost:8001
+```
+
 ## 🔄 Quick Start Guide (Usage)
 🎯 **Quick Start Guide**
 1. **Open** the FlexiFile web app in your browser.  
