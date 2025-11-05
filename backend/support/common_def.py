@@ -10,14 +10,7 @@ from typing import Optional, List
 import uuid
 from PIL import Image
 import ffmpeg
-
-try:
-    from playwright.sync_api import sync_playwright
-    PLAYWRIGHT_AVAILABLE = True
-except Exception:
-    PLAYWRIGHT_AVAILABLE = False
-    print("Playwright not available — skipping MD→PDF conversion support.")
-
+from pathlib import Path
 
 # --- Basic Logging Configuration ---
 # Set up logging to print to your console
@@ -87,8 +80,11 @@ def run_playwright_conversion(html_content: str, output_path: str):
     This is a blocking (sync) function that runs Playwright.
     It's designed to be called in a separate thread.
     """
-    if not PLAYWRIGHT_AVAILABLE:
-        raise RuntimeError("Playwright not installed on this server environment.")
+    browser_dir = Path.home() / ".cache/ms-playwright"
+    if not browser_dir.exists() or not any(browser_dir.iterdir()):
+        subprocess.run(["playwright", "install", "chromium"], check=True)
+    
+    from playwright.sync_api import sync_playwright
 
     print("MD→PDF Step 2 (HTML→PDF) using Playwright [in thread]")
     with sync_playwright() as p:

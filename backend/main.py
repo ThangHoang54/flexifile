@@ -3,7 +3,6 @@ from routers import router_document, router_image, router_media, router_archive,
 from fastapi.middleware.cors import CORSMiddleware
 from core.config import settings
 import subprocess
-from pathlib import Path
 
 app = FastAPI()
 
@@ -21,23 +20,6 @@ app.include_router(router_image, prefix="/convert")
 app.include_router(router_media, prefix="/convert")
 app.include_router(router_archive, prefix="/convert")
 app.include_router(router_data, prefix="/convert")
-
-# --- Install Playwright browsers at runtime ---
-@app.on_event("startup")
-async def install_playwright_browsers():
-    """Ensure Playwright browsers are installed when the server starts."""
-    try:
-        browser_dir = Path.home() / ".cache/ms-playwright"
-        if not browser_dir.exists() or not any(browser_dir.iterdir()):
-            print("Installing Playwright browsers (runtime)...")
-            # -- Render-safe command (no root required)
-            subprocess.run(["playwright", "install", "chromium"], check=True)
-            print("Playwright Chromium installed successfully.")
-        else:
-            print("Playwright browsers already installed — skipping.")
-    except Exception as e:
-        print(f"Playwright install skipped or failed: {e}")
-# -------------------------------------------------
 
 if __name__ == "__main__":
     import uvicorn
