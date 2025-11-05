@@ -1,5 +1,4 @@
 import os, time, shutil, logging
-from playwright.sync_api import sync_playwright
 import tempfile
 from fastapi import UploadFile, HTTPException, BackgroundTasks
 from fastapi.responses import FileResponse
@@ -11,6 +10,14 @@ from typing import Optional, List
 import uuid
 from PIL import Image
 import ffmpeg
+
+try:
+    from playwright.sync_api import sync_playwright
+    PLAYWRIGHT_AVAILABLE = True
+except Exception:
+    PLAYWRIGHT_AVAILABLE = False
+    print("Playwright not available — skipping MD→PDF conversion support.")
+
 
 # --- Basic Logging Configuration ---
 # Set up logging to print to your console
@@ -80,19 +87,22 @@ def run_playwright_conversion(html_content: str, output_path: str):
     This is a blocking (sync) function that runs Playwright.
     It's designed to be called in a separate thread.
     """
-    print(f"MD→PDF Step 2 (HTML→PDF) using Playwright [in thread]")
+    if not PLAYWRIGHT_AVAILABLE:
+        raise RuntimeError("Playwright not installed on this server environment.")
+
+    print("MD→PDF Step 2 (HTML→PDF) using Playwright [in thread]")
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page()
         page.set_content(html_content)
         page.pdf(
             path=output_path,
-            format='A4',
+            format="A4",
             print_background=True,
             margin={'top': '1in', 'right': '1in', 'bottom': '1in', 'left': '1in'}
         )
         browser.close()
-    print(f"Playwright thread complete")
+    print("Playwright thread complete")
 
 async def run_pandoc_conversion(background_tasks: BackgroundTasks, input_file: UploadFile, input_format: str, output_format: str, output_suffix: str, output_media_type: str, extra_args: Optional[List[str]] = None):
     """
