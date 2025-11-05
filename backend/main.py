@@ -30,8 +30,9 @@ async def install_playwright_browsers():
         browser_dir = Path.home() / ".cache/ms-playwright"
         if not browser_dir.exists() or not any(browser_dir.iterdir()):
             print("Installing Playwright browsers (runtime)...")
-            subprocess.run(["playwright", "install", "--with-deps"], check=True)
-            print("Playwright browsers installed successfully.")
+            # -- Render-safe command (no root required)
+            subprocess.run(["playwright", "install", "chromium"], check=True)
+            print("Playwright Chromium installed successfully.")
         else:
             print("Playwright browsers already installed — skipping.")
     except Exception as e:
