@@ -1,53 +1,52 @@
 # --- Core backend ---
-fastapi               # Main web framework
-uvicorn               # ASGI server for FastAPI
-gunicorn
-pydantic              # Data validation & settings management 
-pydantic_settings
+fastapi               # High-performance web framework
+uvicorn               # ASGI server for running FastAPI
+gunicorn              # Production WSGI/ASGI process manager
+pydantic              # Data validation and type management
+pydantic_settings      # Manage environment settings with Pydantic
 
 # --- File upload & response handling ---
-python-multipart       # Enables FastAPI to handle file uploads
-aiofiles               # Async file operations (optional but recommended)
+python-multipart       # Handle multipart file uploads in FastAPI
+aiofiles               # Asynchronous file I/O support
 
 # --- Document conversions ---
-pypandoc               # Convert between docx, pdf, md, txt, etc.
-python-docx            # For direct docx manipulations
-docx2pdf               # DOCX → PDF (via MS Word or LibreOffice)
-pdf2docx               # PDF → DOCX conversion
-pypdf
-PyMuPDF
-fpdf
-reportlab              # PDF generation (used in some conversion utilities)
-playwright             # please write `playwright install` under venv activate
-markdown-it-py
-linkify-it-py
-beautifulsoup4
+pypandoc               # Convert documents via Pandoc (docx, pdf, md, txt)
+python-docx            # Read/write DOCX files
+docx2pdf               # Convert DOCX → PDF
+pdf2docx               # Convert PDF → DOCX
+pypdf                  # Manipulate and extract data from PDFs
+PyMuPDF                # Lightweight PDF and image rendering
+fpdf                   # Simple PDF generation
+reportlab              # Advanced PDF creation and layout
+playwright             # Headless browser automation (used for HTML→PDF), please write `playwright install` under venv activate
+markdown-it-py         # Markdown parser
+linkify-it-py          # Detect and link URLs in text
+beautifulsoup4         # Parse and clean up HTML content
 
 # --- Image conversions ---
-pillow                 # Image processing (JPG, PNG, GIF, WEBP, etc.)
-wand                   # ImageMagick bindings for advanced image operations
-OpenEXR
-Imath
-numpy
-pillow-heif
-psd-tools    
-rawpy        
-pillow-heif        
+pillow                 # Core image processing library
+wand                   # ImageMagick bindings for complex image ops
+OpenEXR                # Read/write EXR image format
+Imath                  # Math library for OpenEXR
+numpy                  # Array and image data handling
+pillow-heif            # HEIF/HEIC image support
+psd-tools              # Read Photoshop (PSD) files
+rawpy                  # Decode RAW camera files
 
 # --- Media conversions ---
-ffmpeg-python          # Python wrapper for FFmpeg (MP4, AVI, MP3, WAV, etc.)
+ffmpeg-python          # FFmpeg wrapper for audio/video conversion
 
 # --- Archive conversions ---
-py7zr
-rarfile 
+py7zr                  # Handle 7z archives
+rarfile                # Handle RAR archives
 
 # --- Data conversions ---
-pandas
-pyarrow
-fastparquet
-openpyxl
-lxml
-pyyaml
+pandas                 # Data analysis and table manipulation
+pyarrow                # Columnar data and parquet format
+fastparquet            # Parquet file support
+openpyxl               # Excel (XLSX) read/write
+lxml                   # Fast XML and HTML parsing
+pyyaml                 # YAML file parsing
 
 # --- Utility / internal ---
-python-dotenv          # Load environment variables from .env
+python-dotenv          # Load environment variables from .env files

@@ -51,16 +51,16 @@ const Features = () => {
     const ActiveIcon = activeData.icon;
 
     return (
-        <section id="feature" className="relative py-16 md:py-24 bg-gradient-to-b from-white via-slate-50 to-white overflow-hidden">
+        <section id="feature" className="relative py-16 md:py-24 bg-gradient-to-b">
             {/* Background Gradient Orbs */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
                 <motion.div
-                    className="absolute -top-20 -right-20 w-96 h-96 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full opacity-20 blur-3xl"
+                    className="absolute -top-20 -right-20 w-96 h-96 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full opacity-20 blur-3xl"
                     animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
                     transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
                 />
                 <motion.div
-                    className="absolute -bottom-20 -left-20 w-80 h-80 bg-gradient-to-br from-orange-100 to-pink-100 rounded-full opacity-20 blur-3xl"
+                    className="absolute -bottom-20 -left-20 w-80 h-80 bg-gradient-to-br from-orange-300 to-pink-400 rounded-full opacity-20 blur-3xl"
                     animate={{ scale: [1.2, 1, 1.2], rotate: [0, -90, 0] }}
                     transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
                 />
@@ -112,7 +112,7 @@ const Features = () => {
 
                 {/* Feature Selector Grid */}
                 <motion.div
-                    className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 mb-10 md:mb-14"
+                    className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 mb-10 md:mb-14 bg-gray-200 rounded-4xl"
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.4 }}
@@ -133,7 +133,7 @@ const Features = () => {
                     p-3 sm:p-4 rounded-2xl border transition-all duration-300 ease-out
                     ${isActive
                                         ? `bg-gradient-to-br ${gradient} text-white border-transparent shadow-lg`
-                                        : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-md hover:-translate-y-[2px]'
+                                        : 'bg-gray-200 border-slate-200 hover:border-slate-300 hover:shadow-md hover:-translate-y-[2px]'
                                     }
                 `}
                                 whileHover={{ y: -2 }}
@@ -255,7 +255,7 @@ const Features = () => {
                     transition={{ duration: 0.5, delay: 0.3 }}
                 >
                     <p className="text-sm text-slate-600 mb-4">
-                        Need something specific? We support 67+ file formats.
+                        Need something specific? We support 73 file formats.
                     </p>
                     <motion.button
                         className="inline-flex items-center gap-2.5 px-6 py-3 bg-slate-900 text-white rounded-xl text-sm font-semibold shadow-lg hover:shadow-xl hover:bg-slate-800 transition-all duration-300"

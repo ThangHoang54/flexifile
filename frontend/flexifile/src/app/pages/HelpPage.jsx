@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import {HelpCircle, ShieldCheck, FileType, AlertTriangle, Mail, ChevronDown, Settings2, CloudUpload, Search, Book, Zap} from "lucide-react";
+import { HelpCircle, ShieldCheck, FileType, AlertTriangle, Mail, ChevronDown, Settings2, CloudUpload, Search, Book, Zap } from "lucide-react";
 
 const HelpPage = () => {
   const [openIndex, setOpenIndex] = useState(null);
@@ -14,36 +14,85 @@ const HelpPage = () => {
     {
       icon: <CloudUpload className="w-6 h-6 text-amber-500" />,
       question: "How do I convert my file?",
-      answer:
-        "Converting your file with FlexiFile is straightforward and efficient. First, navigate to the Convert page from the main menu. You'll see a designated drop zone where you can either drag and drop your file directly or click to browse and select it from your device. Once your file is uploaded, you'll be presented with a list of available output formats compatible with your input file type. Simply select your desired format from the dropdown menu and click the Convert button to initiate the process. Our advanced conversion engine will process your file in real-time, typically completing within seconds to a few minutes depending on file size and complexity. Once the conversion is complete, you'll receive an instant notification, and a download button will appear allowing you to save the converted file directly to your device. The entire process is designed to be user-friendly, requiring no technical expertise or software installation.",
+      answer: (
+        <div className="space-y-2">
+          <p>It's a simple 3-step process:</p>
+          <ol className="list-decimal list-inside space-y-1">
+            <li>
+              <strong>Upload:</strong> On the <strong>Convert</strong> page, drag and drop your file or click to select it.
+            </li>
+            <li>
+              <strong>Select:</strong> Choose the output format you want (e.g., PDF, JPG, MP3).
+            </li>
+            <li>
+              <strong>Convert:</strong> Click the 'Convert' button. Your new file will be ready to download in moments.
+            </li>
+          </ol>
+        </div>
+      ),
       category: "Conversion",
     },
     {
       icon: <FileType className="w-6 h-6 text-amber-500" />,
       question: "Which file types are supported?",
-      answer:
-        "FlexiFile currently supports a comprehensive range of document formats to meet your everyday conversion needs. Our platform handles PDF (Portable Document Format), DOCX (Microsoft Word documents), TXT (plain text files), and Markdown files with full fidelity preservation. Each format is processed using industry-standard libraries to ensure maximum compatibility and quality. We understand that file conversion needs are constantly evolving, which is why we're actively developing support for additional formats. In our upcoming releases, you can expect support for popular image formats including JPG, PNG, and SVG, as well as eBook formats such as EPUB and MOBI. We're also working on spreadsheet support for XLSX and CSV files. Our development roadmap is influenced by user feedback, so if there's a specific format you need, please don't hesitate to reach out to our team with your suggestions.",
+      answer: (
+        <div className="space-y-2">
+          <p>We support over 70 formats across 5 major categories:</p>
+          <ul className="list-disc list-inside space-y-1">
+            <li><strong>Documents:</strong> PDF, DOCX, MD, EPUB, PPTX, & more.</li>
+            <li><strong>Images:</strong> JPG, PNG, WebP, HEIC, SVG, PSD, RAW, & more.</li>
+            <li><strong>Media:</strong> MP4, MP3, MOV, MKV, FLAC, GIF, & more.</li>
+            <li><strong>Archives:</strong> ZIP, RAR, 7Z, TAR.GZ, & more.</li>
+            <li><strong>Data:</strong> CSV, JSON, XLSX, Parquet, & more.</li>
+          </ul>
+          <p>We're always adding new formats based on user feedback!</p>
+        </div>
+      ),
       category: "General",
     },
     {
       icon: <ShieldCheck className="w-6 h-6 text-amber-500" />,
       question: "Is my file data secure?",
-      answer:
-        "Security and privacy are fundamental priorities at FlexiFile, and we've implemented multiple layers of protection to safeguard your data. Every file you upload is processed in a completely isolated, secure environment using enterprise-grade encryption protocols. Our systems employ end-to-end encryption during transmission, ensuring that your files are protected from the moment they leave your device until processing is complete. All conversions are performed on secure servers with strict access controls, and no human eyes ever view your files. Most importantly, we have a strict zero-retention policy: your original files and converted outputs are automatically and permanently deleted from our servers immediately after you download them, or within 24 hours if not downloaded, whichever comes first. We do not store, analyze, share, or use your files for any purpose beyond the conversion you requested. FlexiFile is fully compliant with international data protection regulations including GDPR and CCPA, and we regularly undergo third-party security audits to maintain the highest standards of data protection.",
+      answer: (
+        <div className="space-y-2">
+          <p><strong>Yes, 100%.</strong> We take your privacy seriously.</p>
+          <ul className="list-disc list-inside space-y-1">
+            <li><strong>Secure Transfer:</strong> All files are encrypted during upload and download.</li>
+            <li><strong>Automatic Deletion:</strong> Your files are <strong>permanently deleted</strong> from our servers 30 minutes after conversion.</li>
+            <li><strong>Zero-Retention:</strong> We never store, share, or even look at your files. Your data is yours, period.</li>
+          </ul>
+        </div>
+      ),
       category: "Privacy",
     },
     {
       icon: <AlertTriangle className="w-6 h-6 text-amber-500" />,
       question: "Why did my conversion fail?",
-      answer:
-        "Conversion failures can occur for several technical reasons, and understanding them can help you successfully complete your conversion. The most common cause is a corrupted or damaged input file, which may have occurred during the original creation, download, or transfer process. If you suspect this is the issue, try opening the file in its native application to verify its integrity. Another frequent cause is attempting to convert between incompatible format combinations—while FlexiFile supports a wide range of conversions, some format pairs may have limitations due to fundamental structural differences. File size can also be a factor, as our system currently has a maximum file size limit of 100MB per conversion to ensure optimal performance for all users. Additionally, files with excessive complexity, such as PDFs with hundreds of high-resolution images or documents with intricate formatting, may occasionally encounter processing challenges. If your conversion fails, we recommend trying these troubleshooting steps: first, verify that your file opens correctly in its native application; second, try converting to a more basic format like TXT or PDF; third, if the file is large, consider compressing it or splitting it into smaller segments; and finally, ensure your internet connection is stable throughout the upload process. If problems persist after trying these solutions, please contact our support team with details about your file type and error message for personalized assistance.",
+      answer: (
+        <div className="space-y-2">
+          <p>This is rare, but it's usually for two key reasons:</p>
+          <ol className="list-decimal list-inside space-y-1">
+            <li>
+              <strong>The file is corrupted or protected.</strong> The file might be damaged, or it could be password-protected (e.g., a locked PDF). Try opening it on your device first.
+            </li>
+            <li>
+              <strong>The file format is invalid.</strong> The file might have the wrong extension (e.g., a text file saved as <code>.mp4</code>).
+            </li>
+          </ol>
+          <p><strong>Solution:</strong> Please double-check the file. If it still fails, try a different file to confirm, and feel free to report the issue to us!</p>
+        </div>
+      ),
       category: "Troubleshooting",
     },
     {
       icon: <Mail className="w-6 h-6 text-amber-500" />,
       question: "How can I contact support?",
-      answer:
-        "Our dedicated support team is committed to providing you with prompt, helpful assistance whenever you need it. You can reach us through multiple convenient channels. The fastest way to get help is by sending an email directly to support@flexifile.com with a detailed description of your issue, including any relevant error messages, file types you're working with, and screenshots if applicable. Our support specialists typically respond within 24 hours during business days (Monday through Friday), though many inquiries receive responses much sooner. We pride ourselves on providing personalized, technical support rather than automated responses, ensuring that each inquiry receives the attention it deserves. For urgent issues affecting business-critical operations, please mark your email as high priority and include 'URGENT' in the subject line. Additionally, we maintain a comprehensive knowledge base and regularly updated blog with tutorials, tips, and announcements about new features. We value your feedback and use it to continuously improve our service, so please don't hesitate to reach out with suggestions, bug reports, or questions about using FlexiFile more effectively.",
+      answer: (
+        <div>
+          <p>We're here to help! The best way to reach us is by emailing <strong>support@flexifile.com</strong>.</p>
+          <p className="mt-2">Please include any helpful details (like the file formats you were using or any error messages), and our team will get back to you as soon as possible.</p>
+        </div>
+      ),
       category: "Contact",
     },
   ];
@@ -52,7 +101,7 @@ const HelpPage = () => {
 
   const filteredFaqs = faqs.filter(faq => {
     const matchesSearch = faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         faq.answer.toLowerCase().includes(searchQuery.toLowerCase());
+      faq.answer.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = activeCategory === "All" || faq.category === activeCategory;
     return matchesSearch && matchesCategory;
   });
@@ -117,11 +166,10 @@ const HelpPage = () => {
             <button
               key={category}
               onClick={() => setActiveCategory(category)}
-              className={`px-5 py-2 rounded-full font-medium transition-all duration-300 ${
-                activeCategory === category
+              className={`px-5 py-2 rounded-full font-medium transition-all duration-300 ${activeCategory === category
                   ? "bg-amber-500 text-white shadow-md"
                   : "bg-white text-gray-600 border border-gray-200 hover:border-amber-300 hover:shadow-sm"
-              }`}
+                }`}
             >
               {category}
             </button>
@@ -134,9 +182,8 @@ const HelpPage = () => {
             filteredFaqs.map((faq, index) => (
               <div
                 key={index}
-                className={`bg-white border-2 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 ${
-                  openIndex === index ? "border-amber-300" : "border-gray-200"
-                }`}
+                className={`bg-white border-2 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 ${openIndex === index ? "border-amber-300" : "border-gray-200"
+                  }`}
               >
                 <button
                   onClick={() => toggleFAQ(index)}
@@ -159,9 +206,8 @@ const HelpPage = () => {
                 </button>
 
                 <div
-                  className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                    openIndex === index ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-                  }`}
+                  className={`overflow-hidden transition-all duration-500 ease-in-out ${openIndex === index ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                    }`}
                 >
                   <div className="px-6 pb-6 border-t border-gray-100 pt-4">
                     <p className="text-gray-700 leading-relaxed">

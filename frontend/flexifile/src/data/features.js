@@ -10,7 +10,7 @@ export const featuresData = {
             tagline: "From classroom to boardroom",
             description: "Convert between 12 formats. Perfect for reports, resumes, ebooks, presentations, and publishing online.",
             highlight: [
-                "12 formats: PDF, DOCX, EPUB, PPTX & more",
+                "11 formats: PDF, DOCX, EPUB, PPTX & more",
                 "Preserve formatting across conversions",
                 "Markdown for developers & technical writers"
             ]
@@ -21,7 +21,7 @@ export const featuresData = {
             tagline: "Pictures that fit anywhere",
             description: "Transform between 15 formats. Ideal for photographers, designers, bloggers, and social media.",
             highlight: [
-                "15 formats: SVG, HEIC, PSD, RAW & more",
+                "23 formats: SVG, HEIC, PSD, RAW & more",
                 "Convert Apple HEIC to universal formats",
                 "Professional PSD & RAW file support"
             ]
@@ -32,7 +32,7 @@ export const featuresData = {
             tagline: "Sound & motion, simplified",
             description: "Convert between 20 audio formats. Perfect for music lovers, podcasters, and audio professionals.",
             highlight: [
-                "20 formats: MP3, MP4, WAV, AVI & more",
+                "19 formats: MP3, MP4, WAV, AVI & more",
                 "Lossless FLAC for audiophiles",
                 "Extract audio from any video file"
             ]

@@ -53,7 +53,7 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 | `.pptx` | `.pdf` | PowerPoint presentations |
 | `.mdx` | `.html`, `.pdf` | Extended Markdown conversion |
 
-**Total:** 11 formats, 27 conversion paths
+**Total:** 11 formats, 28 conversion paths
 
 ### 🖼️ 2. Images
 
@@ -82,7 +82,7 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 | `.exr` | `.jpg`, `.png`, `.tiff` | High dynamic range images |
 | `.tga` | `.jpg`, `.png` | Targa image format |
 
-**Total:** 23 formats, 50+ conversion paths
+**Total:** 23 formats, 37 conversion paths
 
 ### 🎧 3. Media (Audio + Video)
 
@@ -124,7 +124,7 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 | `.m2ts` / `.ts` | `.mp4`, `.mkv` | Transport stream formats |
 | `.gif` (animated) | `.mp4` | Animation to video conversion |
 
-**Total:** 19 formats, 80+ conversion paths
+**Total:** 19 formats, 51 conversion paths
 
 ### 🗜️ 4. Archives
 
@@ -149,7 +149,7 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 | `.7z` | `.zip`, `.tar` | High-compression 7-Zip format |
 | `.rar` | `.zip`, `.tar` | WinRAR extraction via patool |
 
-**Total:** 10 formats, 15+ conversion paths 
+**Total:** 10 formats, 23 conversion paths 
 
 ### 📊 5. Data
 
@@ -173,20 +173,20 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 | `.tsv` | `.csv`, `.json` | Tab-separated values |
 | `.feather` | `.csv`, `.parquet` | Fast binary columnar format |
 
-**Total:** 10 formats, 20+ conversion paths 
+**Total:** 10 formats, 24 conversion paths 
 
 ### 🧩 Summary
 
 | Category | Formats |
 |----------|---------|
 | 📄 Documents | 11 |
-| 🖼️ Images | 15 | 
-| 🎧 Media | 20 | 
+| 🖼️ Images | 23 | 
+| 🎧 Media | 19 | 
 | 🗜️ Archives | 10 | 
 | 📊 Data | 10 | 
 
-**Total unique formats:** 67  
-**Total conversion paths:** 200+  
+**Total unique formats:** 73  
+**Total conversion paths:** 163 
 **Powered by:** 100% free Python libraries
 
 ## 🛠️ Teck Stack
@@ -217,33 +217,75 @@ cd backend
 python -m venv venv # Create and activate a virtual environment
 source venv/bin/activate  # (Window: .\venv\Scripts\Activate.ps1)
 pip install -r .\requirements.txt # Install Python dependencies
+playwright install
+
 python main.py # Run the backend server
+#or
+uvicorn.run("main:app", host="0.0.0.0", port=8001, reload=True)
+
 deactivate # deactivate venv
 ```
 ##### Dependencies (requirement.txt)
 ```txt
-fastapi
-uvicorn
-pydantic
-ffmpeg-python        # correct for Python wrapper of ffmpeg
-python-multipart     # correct
-pylibreoffice        # instead of "libreoffice"
-wand                 # instead of "imagemagic" (Python bindings for ImageMagick)
-pypandoc             # instead of "pandox" (Python bindings for Pandoc)
-pillow               
+# --- Core backend ---
+fastapi               # High-performance web framework
+uvicorn               # ASGI server for running FastAPI
+gunicorn              # Production WSGI/ASGI process manager
+pydantic              # Data validation and type management
+pydantic_settings      # Manage environment settings with Pydantic
+
+# --- File upload & response handling ---
+python-multipart       # Handle multipart file uploads in FastAPI
+aiofiles               # Asynchronous file I/O support
+
+# --- Document conversions ---
+pypandoc               # Convert documents via Pandoc (docx, pdf, md, txt)
+python-docx            # Read/write DOCX files
+docx2pdf               # Convert DOCX → PDF
+pdf2docx               # Convert PDF → DOCX
+pypdf                  # Manipulate and extract data from PDFs
+PyMuPDF                # Lightweight PDF and image rendering
+fpdf                   # Simple PDF generation
+reportlab              # Advanced PDF creation and layout
+playwright             # Headless browser automation (used for HTML→PDF)
+markdown-it-py         # Markdown parser
+linkify-it-py          # Detect and link URLs in text
+beautifulsoup4         # Parse and clean up HTML content
+
+# --- Image conversions ---
+pillow                 # Core image processing library
+wand                   # ImageMagick bindings for complex image ops
+OpenEXR                # Read/write EXR image format
+Imath                  # Math library for OpenEXR
+numpy                  # Array and image data handling
+pillow-heif            # HEIF/HEIC image support
+psd-tools              # Read Photoshop (PSD) files
+rawpy                  # Decode RAW camera files
+
+# --- Media conversions ---
+ffmpeg-python          # FFmpeg wrapper for audio/video conversion
+
+# --- Archive conversions ---
+py7zr                  # Handle 7z archives
+rarfile                # Handle RAR archives
+
+# --- Data conversions ---
+pandas                 # Data analysis and table manipulation
+pyarrow                # Columnar data and parquet format
+fastparquet            # Parquet file support
+openpyxl               # Excel (XLSX) read/write
+lxml                   # Fast XML and HTML parsing
+pyyaml                 # YAML file parsing
+
+# --- Utility / internal ---
+python-dotenv          # Load environment variables from .env files
+
 ```
 
 ### 3. Frontend Setup (React + Tailwind)
 ```bash
 cd frontend/flexifile
 npm install
-npm install react react-dom react-router-dom # React & Router
-npm install -D tailwindcss @tailwindcss/vite # Tailwind CSS (and its required tools)
-npm install --save-dev terser
-npm install @emailjs/browser # EmailJS (for sending welcome emails)
-npm install lucide-react # Icons (Lucide React)
-npm install framer-motion # For animations, hooks
-npm i @cloudinary/url-gen @cloudinary/react # Install Cloudinary
 npm run dev
 ```
 
@@ -314,6 +356,5 @@ Distributed under the MIT License. See LICENSE for more information.
 ## 🙌 Acknowledgements
 This project relies on the work of several exellent open-sourse tool
 - **FastAPI**, **React & TailwindCSS**
-- **FFmeg**, **LibreOffice**, **Pandoc**, **ImageMagick/Pillow**
 - The Python community for its amazing ecosystem
 ___

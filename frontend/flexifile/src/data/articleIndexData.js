@@ -3,7 +3,7 @@ import { Database, FileText, Image, Film, Package } from "lucide-react";
 export const articleIndexData = {
   title: "The Digital Toolkit: Formats that Run the Modern World",
   subtitle:
-    "Explore 67 supported formats across documents, images, media, archives, and data — all powered by open-source Python libraries.",
+    "Explore 73 supported formats across documents, images, media, archives, and data — all powered by open-source Python libraries.",
 };
 
 export const featuredArticles = [
@@ -25,7 +25,6 @@ export const featuredArticles = [
       "RTF",
       "EPUB",
       "MOBI",
-      "TEX",
       "PPTX",
       "MDX",
     ],
@@ -90,7 +89,6 @@ export const featuredArticles = [
       "MOV",
       "MKV",
       "WEBM",
-      "GIF",
       "FLV",
       "WMV",
       "M2TS",
