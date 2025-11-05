@@ -2,7 +2,6 @@ from fastapi import FastAPI
 from routers import router_document, router_image, router_media, router_archive, router_data
 from fastapi.middleware.cors import CORSMiddleware
 from core.config import settings
-import subprocess
 
 app = FastAPI()
 

@@ -552,6 +552,7 @@ async def convert_txt_to_docx(background_tasks: BackgroundTasks, input_file: Upl
         # Schedule cleanup
         if background_tasks:
             background_tasks.add_task(cleanup_file, temp_docx_path)
+            background_tasks.add_task(cleanup_file, temp_txt_path)
 
         # Return File Response
         return FileResponse(

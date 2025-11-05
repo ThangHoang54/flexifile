@@ -1,4 +1,4 @@
-import { FileText, Image, Video, Archive, FileAudioIcon } from 'lucide-react';
+import { FileText, Image, Video, Archive, FileAudioIcon, AlertCircle } from 'lucide-react';
 
 export const getFileIcon = (extension) => {
     if (['pdf', 'docx', 'txt', 'md', 'html', 'odt','rtf', 'epub', 'mobi', 'pptx', 'mdx'].includes(extension)) return FileText;
