@@ -13,9 +13,9 @@ aiofiles               # Asynchronous file I/O support
 pypandoc               # Convert documents via Pandoc (docx, pdf, md, txt)
 python-docx            # Read/write DOCX files
 docx2pdf               # Convert DOCX → PDF
-pdf2docx               # Convert PDF → DOCX
 pypdf                  # Manipulate and extract data from PDFs
 PyMuPDF                # Lightweight PDF and image rendering
+pdf2docx               # Convert PDF → DOCX
 fpdf                   # Simple PDF generation
 reportlab              # Advanced PDF creation and layout
 playwright             # Headless browser automation (used for HTML→PDF), please write `playwright install` under venv activate

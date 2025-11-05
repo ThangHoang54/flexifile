@@ -3,8 +3,8 @@ import tempfile
 from fastapi import APIRouter, UploadFile, File, HTTPException, BackgroundTasks
 from fastapi.responses import FileResponse
 from support import cleanup_file, run_playwright_conversion, run_pandoc_conversion, run_unoconv_conversion, run_ebook_convert_conversion
+import pdf2docx 
 import docx2pdf
-from pdf2docx import Converter
 import pypandoc
 import re
 import traceback
@@ -24,52 +24,40 @@ from bs4 import BeautifulSoup
 router = APIRouter()
 
 # ============ DOCX =============== #
-@router.post("/docx-to-pdf")
+@router.post("/docx-to-pdf") # checked
 async def convert_docx_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
-    Converts DOCX → PDF using Pandoc + Playwright (Linux-safe)
+    Converts a DOCX file to PDF and returns it as a downloadable response.
     """
-
-    if not input_file.filename.lower().endswith(".docx"):
+    if not input_file.filename.lower().endswith('.docx'):
         raise HTTPException(status_code=400, detail="Input file must be a .docx file.")
+    
+    docx_content = await input_file.read()
 
-    temp_docx_path = tempfile.NamedTemporaryFile(suffix=".docx", delete=False).name
-    temp_html_path = tempfile.NamedTemporaryFile(suffix=".html", delete=False).name
+    # Create temporary input/output files
+    with tempfile.NamedTemporaryFile(suffix=".docx", delete=False) as temp_docx:
+        temp_docx.write(docx_content)
+        temp_docx_path = temp_docx.name
+
     temp_pdf_path = tempfile.NamedTemporaryFile(suffix=".pdf", delete=False).name
 
     try:
-        # Save uploaded DOCX
-        with open(temp_docx_path, "wb") as f:
-            f.write(await input_file.read())
+        # Convert DOCX → PDF
+        docx2pdf.convert(temp_docx_path, temp_pdf_path)
 
-        # Step 1: DOCX → HTML (Pandoc)
-        pypandoc.convert_file(
-            temp_docx_path,
-            "html",
-            outputfile=temp_html_path,
-            extra_args=["--standalone"]
-        )
-
-        # Step 2: HTML → PDF (Playwright)
-        with open(temp_html_path, "r", encoding="utf-8") as f:
-            html_content = f.read()
-
-        await asyncio.to_thread(run_playwright_conversion, html_content, temp_pdf_path)
-
-        # Schedule cleanup
-        for path in [temp_docx_path, temp_html_path, temp_pdf_path]:
-            background_tasks.add_task(cleanup_file, path)
+        # Schedule cleanup after response is sent
+        background_tasks.add_task(cleanup_file, temp_docx_path)
+        background_tasks.add_task(cleanup_file, temp_pdf_path)
 
         return FileResponse(
             temp_pdf_path,
             media_type="application/pdf",
             filename=input_file.filename.replace(".docx", ".pdf")
         )
-
     except Exception as e:
-        for path in [temp_docx_path, temp_html_path, temp_pdf_path]:
-            cleanup_file(path)
-        raise HTTPException(status_code=500, detail=f"Conversion failed: {type(e).__name__}: {str(e)}")
+        cleanup_file(temp_docx_path)
+        cleanup_file(temp_pdf_path)
+        raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
 @router.post("/docx-to-txt") # checked
 async def convert_docx_to_txt(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
@@ -159,33 +147,53 @@ async def convert_pdf_to_docx(background_tasks: BackgroundTasks, input_file: Upl
 
     pdf_content = await input_file.read()
 
-    # Create temp PDF input file
-    with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp_pdf:
-        temp_pdf.write(pdf_content)
-        temp_pdf_path = temp_pdf.name
-
-    temp_docx_path = tempfile.NamedTemporaryFile(suffix=".docx", delete=False).name
+    temp_pdf_path = ""
+    temp_docx_path = ""
 
     try:
-        # Convert PDF → DOCX
-        cv = Converter(temp_pdf_path)
-        cv.convert(temp_docx_path, start=0, end=None)
-        cv.close()
+        # Create temp PDF input file
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp_pdf:
+            temp_pdf.write(pdf_content)
+            temp_pdf_path = temp_pdf.name
+
+        # Create a name for the temp DOCX output file
+        with tempfile.NamedTemporaryFile(suffix=".docx", delete=False) as temp_docx:
+            temp_docx_path = temp_docx.name
+
+        # --- Conversion ---
+        print(f"--- Starting conversion: {temp_pdf_path} -> {temp_docx_path} ---")
+        
+        cv = pdf2docx.Converter(temp_pdf_path)
+        try:
+            # The conversion process writes to temp_docx_path
+            cv.convert(temp_docx_path, start=0, end=None)
+        finally:
+            # Always close the converter
+            cv.close()
+            print(f"--- Conversion finished. Converter closed. ---")
 
         # Schedule cleanup after response is sent
-        background_tasks.add_task(cleanup_file, temp_pdf_path)
         background_tasks.add_task(cleanup_file, temp_docx_path)
+        background_tasks.add_task(cleanup_file, temp_pdf_path)
 
+        # --- Return Response ---
+        # We now use the 'background' parameter of FileResponse.
+        # This task will run ONLY AFTER the file has been fully sent.
         return FileResponse(
             temp_docx_path,
             media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            filename=input_file.filename.replace(".pdf", ".docx")
+            filename=input_file.filename.replace(".pdf", ".docx"),
         )
-    except Exception as e:
-        cleanup_file(temp_pdf_path)
-        cleanup_file(temp_docx_path)
-        raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
 
+    except Exception as e:
+        # --- Error Handling ---
+        print(f"--- ERROR during conversion: {e} ---") # Or use logging
+        cleanup_file(temp_docx_path)
+        cleanup_file(temp_pdf_path)
+        
+        # Re-raise the error as an HTTPException
+        raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
+    
 @router.post("/pdf-to-txt") # checked
 async def convert_pdf_to_txt(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
