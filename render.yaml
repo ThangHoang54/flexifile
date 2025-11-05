@@ -2,7 +2,7 @@ services:
   # === Backend (Python FastAPI) ===
   - type: web
     name: flexifile-backend
-    env: python3
+    env: python
     rootDir: backend
     region: singapore
     buildCommand: |
