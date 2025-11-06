@@ -12,7 +12,7 @@ services:
     plan: free 
   # cat .render-buildpacks || echo ".render-buildpacks not detected"
   # playwright install --with-deps
-  
+
   # === Frontend (React + Vite) ===
   - type: static
     name: flexifile
