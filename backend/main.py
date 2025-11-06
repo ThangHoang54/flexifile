@@ -20,6 +20,10 @@ app.include_router(router_media, prefix="/convert")
 app.include_router(router_archive, prefix="/convert")
 app.include_router(router_data, prefix="/convert")
 
+@app.get("/")
+async def root():
+    return {"status": "FlexiFile backend is running"}
+
 if __name__ == "__main__":
     import uvicorn
     import os
