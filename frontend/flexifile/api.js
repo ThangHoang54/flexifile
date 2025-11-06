@@ -2,8 +2,8 @@ import axios from 'axios';
 
 // Create an instance of axios with the base URL
 const api = axios.create({
-    baseURL: "https://flexifile-backend.onrender.com",
-    // baseURL: "http://localhost:8001",
+    baseURL: import.meta.env.VITE_BACKEND_DEPLOY_BASEURL,
+    // baseURL: import.meta.env.VITE_BACKEND_LOCAL_BASEURL,
 });
 
 // Export the Axios instance

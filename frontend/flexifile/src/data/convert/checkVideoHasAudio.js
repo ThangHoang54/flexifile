@@ -1,3 +1,5 @@
+import api from '../../../api';
+
 export const checkIfVideoHasAudio = async (file) => {
     const formData = new FormData();
     formData.append("input_file", file);
