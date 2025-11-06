@@ -6,6 +6,8 @@ services:
     rootDir: backend
     region: singapore
     buildCommand: |
+      cat .render-buildpacks || echo ".render-buildpacks not detected"
+      apt-get update && apt-get install -y ffmeg unrar pandoc libreoffice-headless unoconv calibre inkscape libheif-dev libde265-dev libcairo2-dev libpango1.0-dev libwebp-dev libtiff5-dev libopenexr-dev
       python -m pip install --upgrade pip
       pip install -r requirements.txt
     startCommand: gunicorn main:app -k uvicorn.workers.UvicornWorker --workers 4 --bind 0.0.0.0:$PORT
