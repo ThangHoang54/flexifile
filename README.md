@@ -221,7 +221,7 @@ playwright install
 
 python main.py # Run the backend server
 #or
-uvicorn.run("main:app", host="0.0.0.0", port=8001, reload=True)
+uvicorn main:app --host 0.0.0.0 --port 8001 --reload
 
 deactivate # deactivate venv
 ```
