@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
 import { heroData } from '../../data/hero';
+import api from '../../../api'
 
 const Hero = ({ hasAnimated }) => {
     const [currentTextIndex, setCurrentTextIndex] = useState(0);
@@ -8,61 +9,90 @@ const Hero = ({ hasAnimated }) => {
     const [isDeleting, setIsDeleting] = useState(false);
     const [typingSpeed, setTypingSpeed] = useState(150);
     const [fileProcessed, setFilesProcessed] = useState(0);
-    const target = 50500; // example total files processed
+    const [convertedCount, setConvertedCount] = useState(0);
+    const [displayedCount, setDisplayedCount] = useState(0);
+    const prevCountRef = useRef(0);
     const { roles = [] } = heroData || {};
 
     useEffect(() => {
-        const currentRole = roles[currentTextIndex];
-
         if (roles.length === 0) return;
-
-        if(!isDeleting) {
-            // Typing effect
-            if (currentText.length < currentRole.length) {
-                const timeout = setTimeout(() => {
+        const currentRole = roles[currentTextIndex];
+        const timeout = setTimeout(() => {
+            if(!isDeleting) {
+                // Typing effect
+                if (currentText.length < currentRole.length) {
                     setCurrentText(currentRole.slice(0, currentText.length + 1));
-                }, typingSpeed);
-                return () => clearTimeout(timeout);
-            } else {
-                // Wait before starting to delete
-                const timeout = setTimeout(() => {
+                } else {
                     setIsDeleting(true);
-                    setTypingSpeed(100);
-                }, 2000);
-                return () => clearTimeout(timeout);
-            }
-        } else {
-            // Deleting effect
-            if (currentText.length > 0) {
-                 const timeout = setTimeout(() => {
-                    setCurrentText(currentText.slice(0, currentText.length - 1));
-                }, typingSpeed);
-                return () => clearTimeout(timeout);
+                    setTypingSpeed(80);
+                }
             } else {
-                // Move to next word
-                setIsDeleting(false);
-                setCurrentTextIndex((prev) => (prev + 1) % roles.length);
-                setTypingSpeed(150);
+                // Deleting effect
+                if (currentText.length > 0) {
+                    setCurrentText(currentText.slice(0, -1));
+                } else {
+                    // Move to next word
+                    setIsDeleting(false);
+                    setTypingSpeed(150);
+                    setCurrentTextIndex((prev) => (prev + 1) % roles.length);
+                }
             }
-        }
+        }, typingSpeed);
+        return () => clearTimeout(timeout);
     }, [currentText, currentTextIndex, isDeleting, typingSpeed, roles]);
 
-     useEffect(() => {
-        let start = 0;
-        const duration = 3000; // total animation time in ms
-        const stepTime = Math.abs(Math.floor(duration / target));
+    // Fetch total conversions periodically
+    useEffect(() => {
+        const fetchStats = async () => {
+            try {
+                const res = await api.get("/stats");
+                const total = res?.data?.total_conversions ?? 0;
+                setConvertedCount(total);
+            } catch (err) {
+                console.error("Failed to fetch stats: ", err);
+            }
+        };
 
-        const timer = setInterval(() => {
-        start += 50; // increase in chunks for performance
-        if (start >= target) {
-            start = target;
-            clearInterval(timer);
-        }
-        setFilesProcessed(start);
-        }, stepTime);
+        fetchStats(); // first load
+        const interval = setInterval(fetchStats, 10000); // update every 10s
+        return () => clearInterval(interval);
+    }, []);
 
-        return () => clearInterval(timer);
-    }, [target]);
+    // Animate number transition (count-up)
+    useEffect(() => {
+        const start = prevCountRef.current;
+        const end = convertedCount;
+        const duration = 2000; // total animation time in ms
+        const frameRate = 30;
+        const totalFrames = Math.round(duration / (1000 / frameRate));
+        let frame = 0;
+
+        if (start === end) return;
+        const counter = setInterval(() => {
+            frame++;
+            const progress = Math.min(frame / totalFrames, 1);
+            const eased = start + (end - start) * (1 - Math.pow(1 - progress, 3)); // ease-out cubic
+            setDisplayedCount(Math.floor(eased));
+            if (frame >= totalFrames) {
+                clearInterval(counter);
+                prevCountRef.current = end;
+                setDisplayedCount(end);
+            }
+           
+        }, 1000 / frameRate);
+
+        return () => clearInterval(counter);
+    }, [convertedCount]);
+
+    // Format large numbers 
+    const formatLargeNumber = (num) => {
+        if (num >= 1_000_000_000_000) return (num / 1_000_000_000_000).toFixed(2).replace(/\.00$/, "") + "T";
+        if (num >= 1_000_000_000) return (num / 1_000_000_000).toFixed(2).replace(/\.00$/, "") + "B";
+        if (num >= 1_000_000) return (num / 1_000_000).toFixed(2).replace(/\.00$/, "") + "M";
+        if (num >= 1_000) return (num / 1_000).toFixed(1).replace(/\.0$/, "") + "K";
+        return num.toLocaleString();
+    
+    }
     
     const scrollToReview = () => {
         document.getElementById('feature').scrollIntoView( { behavior: 'smooth' });
@@ -140,16 +170,20 @@ const Hero = ({ hasAnimated }) => {
 
                     {/* States */}
                     <div className="grid grid-cols-4 gap-6 max-w-2xl mx-auto mb-8 automate-fade-in-up delay-500">
-                        {heroData.stats.map((stat, index) => (
-                            <div key={index} className="text-center">
-                                <div className="text-2xl font-bold text-black mb-1">
-                                    {stat.number === "50,000+" ? fileProcessed.toLocaleString() : stat.number}
+                        {heroData.stats.map((stat, i) => {
+                            const number = stat.label === "Converted Files" ? formatLargeNumber(displayedCount) : stat.number;
+                            
+                            return (
+                                <div key={i} className="text-center">
+                                    <div className="text-2xl font-bold text-black mb-1">
+                                        {number}
+                                    </div>
+                                    <div className="text-xs text-gray-600">
+                                        {stat.label}
+                                    </div>
                                 </div>
-                                <div className="text-xs text-gray-600">
-                                    {stat.label}
-                                </div>
-                            </div>
-                        ))}
+                            );
+                        })}
                     </div>
                     
                     {/* Scroll Indicator */}

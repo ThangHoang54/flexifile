@@ -12,7 +12,7 @@ export const heroData = {
     stats: [
         { number: "67", label: "Supported Formats" },
         { number: "160+", label: " Conversion paths" },
-        { number: "2s", label: "Average Conversion Time (Small Size)" },
+        { number: "100", label: "Converted Files" },
         { number: "30 mins", label: "Privacy Auto Delete" }
     ],
     socialLinks: [
