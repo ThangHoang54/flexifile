@@ -99,10 +99,18 @@ const HelpPage = () => {
 
   const categories = ["All", "Conversion", "General", "Privacy", "Troubleshooting", "Contact"];
 
-  const filteredFaqs = faqs.filter(faq => {
-    const matchesSearch = faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      faq.answer.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory = activeCategory === "All" || faq.category === activeCategory;
+  const filteredFaqs = faqs.filter((faq) => {
+    const questionText = faq.question.toLowerCase();
+    const answerText =
+      typeof faq.answer === "string" ? faq.answer.toLowerCase() : "";
+
+    const matchesSearch =
+      questionText.includes(searchQuery.toLowerCase()) ||
+      answerText.includes(searchQuery.toLowerCase());
+
+    const matchesCategory =
+      activeCategory === "All" || faq.category === activeCategory;
+
     return matchesSearch && matchesCategory;
   });
 
