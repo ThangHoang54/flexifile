@@ -18,7 +18,7 @@ export const heroData = {
     socialLinks: [
         {
             name: "GitHub",
-            url: "https://github.com/username",
+            url: "https://github.com/ThangHoang54/FlexiFile",
             icon: "Github"
         },
         {

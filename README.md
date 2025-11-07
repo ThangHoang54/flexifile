@@ -13,8 +13,8 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 - 📂 **Convert Documents Instantly** — Upload and convert between DOCX, PDF, TXT, Markdown, EPUB, and more formats.  
 - 🖼️ **Transform Images Easily** — Change image types like JPG, PNG, WebP, SVG, HEIC, PSD, and 10+ other formats with one click.  
 - 🎧 **Convert Audio Files** — Transform MP3 to WAV, FLAC to OGG, and switch between 10 audio formats seamlessly.  
-- 🎬 **Transform Video Files** — Convert MP4 to AVI, extract audio from videos, create GIFs, and work with 10 video formats.  
-- 🗜️ **Manage Archive Files** — Compress or extract ZIP, TAR, 7Z, RAR, and other compressed formats with fast, reliable performance.  
+- 🎬 **Transform Video Files** — Convert MP4 to AVI, extract audio from videos, create GIFs, and work with 19 audio/video formats.  
+- 🗜️ **Manage Archive Files** — Compress or extract ZIP, TAR, 7Z, RAR, and other compressed formats (10 formats) with fast, reliable performance.  
 - 📊 **Process Data Files** — Convert CSV to JSON, XLSX to Parquet, and transform between 10 structured data formats.  
 - 🧭 **Discover Useful Articles** — Explore long-form content that explains supported formats, best practices, and conversion tips.  
 - 📬 **Subscribe for Updates** — Receive a warm welcome email and stay informed with FlexiFile's latest features.  
