@@ -6,7 +6,7 @@
 
 **FlexiFile** was built to address the frustration many users face with online file converters — hidden limits, paywalls, watermarks, and unclear data practices that turn a simple conversion into a barrier. With **students, professionals, and small businesses** needing quick, reliable, and secure file conversion daily, there's a clear opportunity for a **transparent alternative**. 
 
-FlexiFile fills this gap by offering a **free, web app** (React + Tailwind frontend, FastAPI backend) that converts **documents, images, audio, video, archives, and data files** without paid APIs, hidden restrictions, or watermarks. This approach makes file conversion **accessible, trustworthy, and extensible**, while also creating space for **community-driven growth and innovation**.
+FlexiFile fills this gap by offering a **free, web app** that converts **documents, images, audio, video, archives, and data files** without paid APIs, hidden restrictions, or watermarks. This approach makes file conversion **accessible, trustworthy, and extensible**, while also creating space for **community-driven growth and innovation**.
 
 ## ✨ Features
 
@@ -24,10 +24,6 @@ FlexiFile fills this gap by offering a **free, web app** (React + Tailwind front
 
 
 ## ⚡ FlexiFile Conversion Power
-
-*(All conversions handled entirely by free Python libraries and local binaries — no LibreOffice, no paid APIs.)*
-
----
 
 ### 📄 1. Documents
 
