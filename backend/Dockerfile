@@ -48,4 +48,4 @@ COPY . /app
 EXPOSE 8001
 ENV PORT=8001
 
-CMD ["gunicorn", "main:app", "-k", "uvicorn.workers.UvicornWorker", "--workers", "4", "--bind", "0.0.0.0:8001"]
+CMD ["gunicorn", "-c", "gunicorn_conf.py", "main:app"]
