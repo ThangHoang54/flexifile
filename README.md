@@ -199,15 +199,28 @@ FlexiFile fills this gap by offering a **free, web app** that converts **documen
 ## 🚀 Setup and Installation
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- Python (3.10 or higher)
+- Option A: Docker + Docker Compose
+- Option B (manual): Node.js (v18 or higher) + Python (3.10+)
 
-### 1. Clone Repo
+### Docker
+```bash
+docker compose up --build
+```
+
+##### Ports
+```
+App (frontend): http://localhost:3000
+Backend: http://localhost:8001
+Backend docs (from frontend proxy): http://localhost:3000/docs
+```
+
+### Manual Setup
+#### 1. Clone Repo
 ```bash
 git clone https://github.com/ThangHoang54/FlexiFile.git
-cd flexifile
+cd FlexiFile
 ```
-### 2. Backend Setup (FastAPI)
+#### 2. Backend Setup (FastAPI)
 ```bash
 cd backend
 python -m venv venv # Create and activate a virtual environment
@@ -278,7 +291,7 @@ python-dotenv          # Load environment variables from .env files
 
 ```
 
-### 3. Frontend Setup (React + Tailwind)
+#### 3. Frontend Setup (React + Tailwind)
 ```bash
 cd frontend/flexifile
 npm install
