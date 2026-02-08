@@ -24,6 +24,9 @@ log = logging.getLogger(__name__)
 async def convert_jpg_to_png(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     def convert(input_path, output_path):
         with Image.open(input_path) as img:
+            if img.mode == 'CMYK':
+                img = img.convert('RGB')
+
             img.save(output_path, "PNG", optimize=True)
     
     return await handle_image_conversion(
@@ -64,7 +67,7 @@ async def convert_jpg_to_tiff(background_tasks: BackgroundTasks, input_file: Upl
 async def convert_jpg_to_gif(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     def convert(input_path, output_path):
         with Image.open(input_path) as img:
-            img.save(output_path, "GIF")
+            img = img.convert('RGB').save(output_path, "GIF")
     
     return await handle_image_conversion(
         background_tasks, input_file, ".gif", "image/gif", convert
