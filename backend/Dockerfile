@@ -21,7 +21,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libreoffice-calc \
     libreoffice-draw \
     python3-uno \
-    unoconv \
     calibre \
     inkscape \
     p7zip-full \

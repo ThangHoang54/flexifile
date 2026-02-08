@@ -157,15 +157,15 @@ async def run_pandoc_conversion(background_tasks: BackgroundTasks, input_file: U
             detail=f"Pandoc conversion failed: {str(e)}"
         )
 
-async def run_unoconv_conversion(background_tasks: BackgroundTasks, input_file: UploadFile, output_format: str, output_suffix: str, output_media_type: str):
+async def run_libreoffice_conversion(background_tasks: BackgroundTasks, input_file: UploadFile, output_format: str, output_suffix: str, output_media_type: str):
     """
-    Generic helper to run a conversion using 'unoconv' (LibreOffice).
+    Generic helper to run a LibreOffice conversion.
     """
     temp_input_path = None
     temp_dir = None
     
     try:
-        # 1. Create a temporary directory for unoconv to work in
+        # 1. Create a temporary directory for LibreOffice to work in
         temp_dir = tempfile.mkdtemp()
         
         # 2. Save input file inside the temp directory
@@ -174,31 +174,57 @@ async def run_unoconv_conversion(background_tasks: BackgroundTasks, input_file: 
         with open(temp_input_path, "wb") as f:
             f.write(await input_file.read())
 
-        # 3. Run unoconv command
-        # unoconv -f <format> -o <outputpath> <inputpath>
-        output_filename = input_filename.rsplit('.', 1)[0] + output_suffix
+        # 3. Run LibreOffice (soffice/libreoffice) conversion
+        output_filename = input_filename.rsplit(".", 1)[0] + output_suffix
         temp_output_path = os.path.join(temp_dir, output_filename)
-        
+
+        # `--convert-to` writes to `--outdir` with the same basename.
         cmd = [
-            "unoconv",
-            "-f", output_format,
-            "-o", temp_output_path,
-            temp_input_path
+            "soffice",
+            "--headless",
+            "--nologo",
+            "--nolockcheck",
+            "--nodefault",
+            "--norestore",
+            "--convert-to",
+            output_format,
+            "--outdir",
+            temp_dir,
+            temp_input_path,
         ]
-        
-        process = subprocess.run(
-            cmd,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            timeout=60 # 60 second timeout
-        )
+
+        try:
+            process = subprocess.run(
+                cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                timeout=60,  # conversions can be slow on cold start
+            )
+        except FileNotFoundError:
+            cmd[0] = "libreoffice"
+            process = subprocess.run(
+                cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                timeout=60,
+            )
 
         if process.returncode != 0:
-            error_message = process.stderr.decode('utf-8')
-            raise RuntimeError(f"unoconv failed: {error_message}")
+            stdout = process.stdout.decode("utf-8", errors="replace")
+            stderr = process.stderr.decode("utf-8", errors="replace")
+            raise RuntimeError(f"LibreOffice failed (exit {process.returncode}). stdout: {stdout}\nstderr: {stderr}")
 
         if not os.path.exists(temp_output_path):
-            raise RuntimeError("unoconv finished but no output file was created.")
+            # fall back to searching.
+            expected_ext = output_suffix.lower()
+            candidates = [
+                os.path.join(temp_dir, name)
+                for name in os.listdir(temp_dir)
+                if name.lower().endswith(expected_ext)
+            ]
+            if not candidates:
+                raise RuntimeError("LibreOffice finished but no output file was created.")
+            temp_output_path = max(candidates, key=lambda p: os.path.getmtime(p))
 
         # 4. Schedule cleanup (deletes the whole directory)
         background_tasks.add_task(cleanup_file, temp_dir, is_dir=True)
@@ -209,12 +235,19 @@ async def run_unoconv_conversion(background_tasks: BackgroundTasks, input_file: 
             media_type=output_media_type,
             filename=output_filename
         )
+    except FileNotFoundError:
+        if temp_dir:
+            cleanup_file(temp_dir, is_dir=True)
+        raise HTTPException(
+            status_code=501,
+            detail="libreoffice/soffice not found on server.",
+        )
     except Exception as e:
         if temp_dir:
             cleanup_file(temp_dir, is_dir=True) # Immediate cleanup on error
         
         print("\n" + "!" * 60)
-        print(f"unoconv Conversion Error (-> {output_format})")
+        print(f"LibreOffice Conversion Error (-> {output_format})")
         print(f"File: {input_file.filename}")
         print(f"Error: {type(e).__name__}: {str(e)}")
         traceback.print_exc()

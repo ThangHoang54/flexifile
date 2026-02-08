@@ -2,7 +2,6 @@ ffmpeg
 unrar
 pandoc
 libreoffice-headless
-unoconv
 calibre
 inkscape
 libheif-dev

@@ -2,9 +2,8 @@ import os
 import tempfile
 from fastapi import APIRouter, UploadFile, File, HTTPException, BackgroundTasks
 from fastapi.responses import FileResponse
-from support import cleanup_file, run_playwright_conversion, run_pandoc_conversion, run_unoconv_conversion, run_ebook_convert_conversion
+from support import cleanup_file, run_playwright_conversion, run_pandoc_conversion, run_libreoffice_conversion, run_ebook_convert_conversion
 import pdf2docx 
-import docx2pdf
 import pypandoc
 import re
 import traceback
@@ -31,33 +30,14 @@ async def convert_docx_to_pdf(background_tasks: BackgroundTasks, input_file: Upl
     """
     if not input_file.filename.lower().endswith('.docx'):
         raise HTTPException(status_code=400, detail="Input file must be a .docx file.")
-    
-    docx_content = await input_file.read()
 
-    # Create temporary input/output files
-    with tempfile.NamedTemporaryFile(suffix=".docx", delete=False) as temp_docx:
-        temp_docx.write(docx_content)
-        temp_docx_path = temp_docx.name
-
-    temp_pdf_path = tempfile.NamedTemporaryFile(suffix=".pdf", delete=False).name
-
-    try:
-        # Convert DOCX → PDF
-        docx2pdf.convert(temp_docx_path, temp_pdf_path)
-
-        # Schedule cleanup after response is sent
-        background_tasks.add_task(cleanup_file, temp_docx_path)
-        background_tasks.add_task(cleanup_file, temp_pdf_path)
-
-        return FileResponse(
-            temp_pdf_path,
-            media_type="application/pdf",
-            filename=input_file.filename.replace(".docx", ".pdf")
-        )
-    except Exception as e:
-        cleanup_file(temp_docx_path)
-        cleanup_file(temp_pdf_path)
-        raise HTTPException(status_code=500, detail=f"Conversion failed: {str(e)}")
+    return await run_libreoffice_conversion(
+        background_tasks=background_tasks,
+        input_file=input_file,
+        output_format="pdf",
+        output_suffix=".pdf",
+        output_media_type="application/pdf",
+    )
 
 @router.post("/docx-to-txt") # checked
 async def convert_docx_to_txt(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
@@ -1123,12 +1103,12 @@ async def convert_html_to_txt(background_tasks: BackgroundTasks, input_file: Upl
 async def convert_odt_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts an ODT file → PDF
-    Uses unoconv (LibreOffice).
+    Uses LibreOffice headless conversion.
     """
     if not input_file.filename.lower().endswith(".odt"):
         raise HTTPException(status_code=400, detail="Input file must be a .odt file.")
     
-    return await run_unoconv_conversion(
+    return await run_libreoffice_conversion(
         background_tasks=background_tasks,
         input_file=input_file,
         output_format="pdf",
@@ -1140,12 +1120,12 @@ async def convert_odt_to_pdf(background_tasks: BackgroundTasks, input_file: Uplo
 async def convert_odt_to_docx(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts an ODT file → DOCX
-    Uses unoconv (LibreOffice).
+    Uses LibreOffice headless conversion.
     """
     if not input_file.filename.lower().endswith(".odt"):
         raise HTTPException(status_code=400, detail="Input file must be a .odt file.")
     
-    return await run_unoconv_conversion(
+    return await run_libreoffice_conversion(
         background_tasks=background_tasks,
         input_file=input_file,
         output_format="docx",
@@ -1340,12 +1320,12 @@ async def convert_mobi_to_epub(background_tasks: BackgroundTasks, input_file: Up
 async def convert_pptx_to_pdf(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     """
     Converts a PPTX file → PDF
-    Uses unoconv (LibreOffice).
+    Uses LibreOffice headless conversion.
     """
     if not input_file.filename.lower().endswith(".pptx"):
         raise HTTPException(status_code=400, detail="Input file must be a .pptx file.")
     
-    return await run_unoconv_conversion(
+    return await run_libreoffice_conversion(
         background_tasks=background_tasks,
         input_file=input_file,
         output_format="pdf",
