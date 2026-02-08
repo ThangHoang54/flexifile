@@ -2,8 +2,7 @@ from fastapi import APIRouter, UploadFile, File, HTTPException, BackgroundTasks
 from fastapi.responses import FileResponse
 from support import cleanup_file, handle_image_conversion, convert_with_white_bg, save_upload_to_temp, generate_temp_output_path
 from PIL import Image
-import tempfile, logging, subprocess, os, io
-from starlette.background import BackgroundTask
+import logging, subprocess, os
 from psd_tools import PSDImage
 import rawpy
 import OpenEXR, Imath, numpy as np
@@ -203,11 +202,11 @@ async def convert_gif_to_mp4(background_tasks: BackgroundTasks, input_file: Uplo
         log.info(f"FFmpeg conversion successful: {result.stdout}")
 
         background_tasks.add_task(cleanup_file, input_path)
+        background_tasks.add_task(cleanup_file, output_path)
         return FileResponse(
             output_path,
             media_type="video/mp4",
-            filename=output_filename,
-            background=BackgroundTask(cleanup_file, path=output_path)
+            filename=output_filename
         )
     except subprocess.CalledProcessError as e:
         log.error(f"FFmpeg failed: {e.stderr}", exc_info=True)
@@ -384,10 +383,10 @@ async def convert_heic_to_jpg(background_tasks: BackgroundTasks, input_file: Upl
 async def convert_heic_to_webp(background_tasks: BackgroundTasks, input_file: UploadFile = File(...)):
     def convert(input_path, output_path):
         with Image.open(input_path) as img:
-            convert_with_white_bg(img, output_path, "JPEG")
+            img.save(output_path, "WEBP", quality=95, method=6)
     
     return await handle_image_conversion(
-        background_tasks, input_file, ".jpg", "image/jpeg", convert
+        background_tasks, input_file, ".webp", "image/webp", convert
     )
 
 # ============ AVIF =============== #
@@ -551,4 +550,3 @@ async def convert_tga_to_jpg(background_tasks: BackgroundTasks, input_file: Uplo
     return await handle_image_conversion(
         background_tasks, input_file, ".jpg", "image/jpeg", convert
     )
-

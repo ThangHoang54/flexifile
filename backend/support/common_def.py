@@ -2,7 +2,6 @@ import os, time, shutil, logging
 import tempfile
 from fastapi import UploadFile, HTTPException, BackgroundTasks
 from fastapi.responses import FileResponse
-from starlette.background import BackgroundTask
 import pypandoc
 import traceback
 import subprocess
@@ -334,15 +333,15 @@ async def handle_image_conversion(background_tasks: BackgroundTasks, input_file:
         conversion_function(input_path, output_path)
         log.info("Conversion complete.")
 
-        # 4. Schedule input file for cleanup
+        # 4. Schedule temp files for cleanup (after the response is sent)
         background_tasks.add_task(cleanup_file, input_path)
+        background_tasks.add_task(cleanup_file, output_path)
 
         # 5. Return FileResponse, streaming from disk (low memory)
         return FileResponse(
             path=output_path,
             media_type=output_media_type,
             filename=output_filename,
-            background=BackgroundTask(cleanup_file, path=output_path)
         )
     except Exception as e:
         log.error(f"Conversion failed for {input_file.filename}", exc_info=True)
@@ -536,13 +535,14 @@ async def handle_conversion(background_tasks: BackgroundTasks, input_file: Uploa
         
         log.info(f"Step 4: Scheduling input file for cleanup: {input_path}")
         background_tasks.add_task(cleanup_file, input_path)
+        log.info(f"Step 4b: Scheduling output file for cleanup: {output_path}")
+        background_tasks.add_task(cleanup_file, output_path)
         
         log.info(f"Step 5: Returning FileResponse for: {output_path}")
         return FileResponse(
             path=output_path,
             media_type=output_media_type,
             filename=output_filename,
-            background=BackgroundTask(cleanup_file, path=output_path)
         )
     except Exception as e:
         # Use log.error() here, NOT print()
