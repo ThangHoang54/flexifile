@@ -14,8 +14,8 @@ const HomePage = () => {
     <>
       <Hero hasAnimated={hasAnimated} />
       <Features />
-      <Testinominal hasAnimated={hasAnimated}/>
-      <Partners hasAnimated={hasAnimated} />
+      {/* <Testinominal hasAnimated={hasAnimated}/>
+      <Partners hasAnimated={hasAnimated} /> */}
     </>
   );
 };
