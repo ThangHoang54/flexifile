@@ -71,15 +71,15 @@ function Footer() {
                         <div className="flex items-center gap-1.5">
                             <span className="text-[10px] font-medium text-gray-500 mr-1">Follow us</span>
                             {[
-                                { icon: Twitter, label: "Twitter", link: "#" },
-                                { icon: Linkedin, label: "LinkedIn", link: "#" },
-                                { icon: Github, label: "GitHub", link: "#" },
-                                { icon: Youtube, label: "YouTube", link: "#" },
-                                { icon: Instagram, label: "Instagram", link: "#" }
-                            ].map(({ icon: Icon, label }) => (
+                                { icon: Twitter, label: "Twitter", url: "#" },
+                                { icon: Linkedin, label: "LinkedIn", url: "https://www.linkedin.com/in/thanghoangm54" },
+                                { icon: Github, label: "GitHub", url: "https://github.com/ThangHoang54" },
+                                { icon: Youtube, label: "YouTube", url: "#" },
+                                { icon: Instagram, label: "Instagram", url: "#" },
+                            ].map(({ icon: Icon, label, url }) => (
                                 <a
                                     key={label}
-                                    href={link}
+                                    href={url}
                                     aria-label={`Follow on ${label}`}
                                     className="w-7 h-7 rounded-lg bg-gray-200 border border-gray-300 hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-110 hover:shadow-md group"
                                 >

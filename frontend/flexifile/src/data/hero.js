@@ -1,10 +1,10 @@
 export const heroData = {
-    greeting: "Wellcome to",
+    greeting: "Welcome to",
     name: "FlexiFile",
     roles: [
-        "Covert Documents",
-        "Covert Image",
-        "Covert Audio/Video",
+        "Convert Documents",
+        "Convert Image",
+        "Convert Audio/Video",
         "Convert Archive",
         "Convert Data File"
     ],

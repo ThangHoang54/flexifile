@@ -494,7 +494,7 @@ const ConvertFile = () => {
                                                 }}
                                             />
 
-                                            {/* Optional: soft glowing overlay */}
+                                            {/* soft glowing overlay */}
                                             <motion.div
                                                 className="absolute inset-0 bg-white/10 backdrop-blur-[1px]"
                                                 initial={{ opacity: 0 }}
