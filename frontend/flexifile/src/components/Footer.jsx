@@ -80,6 +80,7 @@ function Footer() {
                                 <a
                                     key={label}
                                     href={url}
+                                    target="_blank"
                                     aria-label={`Follow on ${label}`}
                                     className="w-7 h-7 rounded-lg bg-gray-200 border border-gray-300 hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-110 hover:shadow-md group"
                                 >
@@ -187,7 +188,7 @@ function Footer() {
                 <div className="pt-4 border-t border-gray-100">
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
                         <p className="text-xs text-gray-500">
-                            ©2025 - {new Date().getFullYear()} FlexiFile. All rights reserved.
+                            ©2025 - {new Date().getFullYear()} FlexiFile. All rights reserved. | Developed by Hoang Minh Thang
                         </p>
 
                         <div className="flex items-center gap-4">
