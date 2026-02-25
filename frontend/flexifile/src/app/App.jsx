@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react'
 import { Route, Routes } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics';
 import PageLoader from '../components/PageLoader'
 
 import ScrollToTop from '../hooks/scrollToTop';
@@ -50,6 +51,7 @@ const App = () => {
           
         </Routes>
       </Suspense>
+      <Analytics />
 
       <Footer />
     </div>

@@ -9,9 +9,11 @@ import { getFileIcon } from '../../data/convert/getFileIcon';
 import { checkIfVideoHasAudio } from '../../data/convert/checkVideoHasAudio';
 import { estimateConversionTime } from '../../data/convert/estimateConversionTime';
 
-// Define expiry constants 
+// Define expiry constants and limit constants
 const DOWNLOAD_EXPIRY_MS = 30 * 60 * 1000; // 30 minutes in milliseconds
 const DOWNLOAD_EXPIRY_SEC = 30 * 60; // 30 minutes in seconds
+const MAX_FILE_SIZE_MB = 50; 
+const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
 
 const ConvertFile = () => {
     const [file, setFile] = useState(null);
@@ -61,6 +63,15 @@ const ConvertFile = () => {
     const handleFileSelection = (selectedFile) => {
         const ext = getFileExtension(selectedFile.name);
         const supported = Object.keys(conversionOptions);
+
+        if (selectedFile.size > MAX_FILE_SIZE_BYTES) {
+            setError(`File is too large. Maximum size allowed is ${MAX_FILE_SIZE_MB}MB.`);
+            setFile(null);
+            setAvailableOptions([]);
+            setMode(null);
+            if (fileInputRef.current) fileInputRef.current.value = '';
+            return;
+        }
 
         // If extension not supported, show error and reset
         if (!supported.includes(ext)) {
@@ -621,7 +632,7 @@ const ConvertFile = () => {
                 >
                     <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-green-600" />
-                        <span>No file size limits</span>
+                        <span>Max file size: {MAX_FILE_SIZE_MB}MB</span>
                     </div>
                     <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-green-600" />
