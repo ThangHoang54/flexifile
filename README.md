@@ -8,6 +8,8 @@
 
 FlexiFile fills this gap by offering a **free, web app** that converts **documents, images, audio, video, archives, and data files** without paid APIs, hidden restrictions, or watermarks. This approach makes file conversion **accessible, trustworthy, and extensible**, while also creating space for **community-driven growth and innovation**.
 
+`FlexiFile URL`: https://flexifile.vercel.app
+
 ## ✨ Features
 
 - 📂 **Convert Documents Instantly** — Upload and convert between DOCX, PDF, TXT, Markdown, EPUB, and more formats.  
@@ -352,9 +354,7 @@ The application is organized into a cohesive, easy-to-navigate site structure:
 | **`/help`** | **Help & Support Page**: Provides FAQs, troubleshooting tips, and guidance on how to use FlexiFile effectively. |
 | **`\*`** | **404 Not Found Page**: A custom, friendly error page with themed illustration and navigation back to the main site. |
 
-## 🌐 Deployed Web URL
 
-FlexiFile URL: [FlexiFile](https://flexifile-uh6s.onrender.com/)
 
 ## 📹 Video Demonstration
 
