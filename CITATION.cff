@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: FlexiFile
+message: >-
+  If you use FlexiFile in your research, project, or work,
+  please cite it using the metadata below.
+type: software
+authors:
+  - family-names: Hoang
+    given-names: Minh Thang
+    alias: ThangHoang54
+    orcid: ""
+    affiliation: ""
+    email: ""
+repository-code: "https://github.com/ThangHoang54/FlexiFile"
+url: "https://flexifile.vercel.app"
+abstract: >-
+  FlexiFile is a free, open-source web application that enables users to
+  convert files across 73 formats and 163 conversion paths — covering
+  documents, images, audio, video, archives, and structured data — with
+  no login, no watermarks, and no paid APIs. Built with React, Tailwind CSS,
+  and FastAPI, it prioritises privacy by automatically deleting uploaded
+  files after 30 minutes.
+keywords:
+  - file-conversion
+  - open-source
+  - web-application
+  - react
+  - fastapi
+  - python
+  - document-conversion
+  - image-conversion
+  - audio-conversion
+  - video-conversion
+license: MIT
+version: "1.0.0"
+date-released: "2025-10-01"

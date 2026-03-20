@@ -5,7 +5,7 @@
 <h1 align="center">FlexiFile</h1>
 
 <p align="center">
-  <em>Free, open-source file conversion,  no login, no watermarks.</em>
+  <em>Free, open-source file conversion — no login, no watermarks.</em>
 </p>
 
 <p align="center">
@@ -21,7 +21,8 @@
 <p align="center">
   <a href="https://flexifile.vercel.app">🌐 Live App</a> ·
   <a href="docs/FORMATS.md">📋 Supported Formats</a> ·
-  <a href="docs/SETUP.md">🛠️ Setup Guide</a>
+  <a href="docs/SETUP.md">🛠️ Setup Guide</a> ·
+  <a href="CITATION.md">📖 Cite This Project</a>
 </p>
 
 ---
@@ -127,12 +128,13 @@ FlexiFile/
 |-----|-------------|
 | [📋 `FORMATS.md`](docs/FORMATS.md) | All 73 formats, 163 conversion paths, and library references |
 | [🛠️ `SETUP.md`](docs/SETUP.md) | Docker setup, manual install, and EmailJS configuration |
+| [📖 `CITATION.md`](CITATION.md) | How to cite FlexiFile (APA, BibTeX, IEEE, Chicago) |
 
 ---
 
 ## 👨‍💻 Author
 
-<p align="center">
+<p>
   <a href="https://github.com/ThangHoang54">
     <img src="https://img.shields.io/badge/GitHub-ThangHoang54-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
   </a>
