@@ -77,8 +77,8 @@ FlexiFile is a transparent, open-source alternative to paywalled file converters
 ### 🐳 Docker (Recommended)
 
 ```bash
-git clone https://github.com/ThangHoang54/FlexiFile.git
-cd FlexiFile
+git clone https://github.com/ThangHoang54/flexifile.git
+cd flexifile
 docker compose up --build
 ```
 
@@ -134,7 +134,7 @@ FlexiFile/
 
 ## 👨‍💻 Author
 
-<p>
+<p align="center">
   <a href="https://github.com/ThangHoang54">
     <img src="https://img.shields.io/badge/GitHub-ThangHoang54-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
   </a>
