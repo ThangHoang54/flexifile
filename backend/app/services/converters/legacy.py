@@ -49,16 +49,17 @@ async def _run_legacy_conversion(
     output_path: Path,
 ) -> None:
     background_tasks = BackgroundTasks()
-    upload_file = UploadFile(filename=input_path.name, file=input_path.open("rb"))
+    with input_path.open("rb") as file_handle:
+        upload_file = UploadFile(filename=input_path.name, file=file_handle)
 
-    try:
-        response = await conversion(background_tasks, upload_file)
-    except HTTPException as exc:
-        raise ConversionError(str(exc.detail)) from exc
-    except Exception as exc:
-        raise ConversionError(str(exc)) from exc
-    finally:
-        await upload_file.close()
+        try:
+            response = await conversion(background_tasks, upload_file)
+        except HTTPException as exc:
+            raise ConversionError(str(exc.detail)) from exc
+        except Exception as exc:
+            raise ConversionError(str(exc)) from exc
+        finally:
+            await upload_file.close()
 
     response_path = Path(getattr(response, "path", ""))
     if not response_path.exists():

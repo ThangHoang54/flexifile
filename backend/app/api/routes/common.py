@@ -6,6 +6,7 @@ from uuid import uuid4
 from fastapi import HTTPException, UploadFile
 
 from app.core.config import settings
+from app.core.constants import API_PREFIX
 from app.core.exceptions import ConversionError, StorageError, UnsupportedFormatError
 from app.core.stats import record_conversion
 from app.schemas.conversion import ConversionCategory, ConversionResponse, ConversionStatus, FormatPath
@@ -25,7 +26,7 @@ def build_format_paths(
                 FormatPath(
                     source=source,
                     target=target,
-                    path=f"/api/v1/convert/{category.value}",
+                    path=f"{API_PREFIX}/convert/{category.value}",
                 )
             )
     return paths
@@ -96,5 +97,5 @@ async def handle_conversion_request(
     return ConversionResponse(
         job_id=job_id,
         status=ConversionStatus.completed,
-        download_url=f"/api/v1/download/{job_id}",
+        download_url=f"{API_PREFIX}/download/{job_id}",
     )

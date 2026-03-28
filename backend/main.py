@@ -2,11 +2,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes import archive, data, document, download, health, image, media
 from app.core.config import settings
+from app.core.constants import API_PREFIX
 from app.core.lifespan import lifespan
 from app.core.logging import configure_logging
 from app.core.stats import router as router_stats
-
-API_PREFIX = "/api/v1"
 
 configure_logging()
 app = FastAPI(title=settings.APP_NAME, version=settings.APP_VERSION, lifespan=lifespan)

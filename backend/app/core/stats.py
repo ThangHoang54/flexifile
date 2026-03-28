@@ -9,9 +9,7 @@ router = APIRouter()
 
 _lock = Lock()
 _total_conversions = 0
-_counts: dict[str, int] = {}
-with _lock:
-    _counts.update({category.value: 0 for category in ConversionCategory})
+_counts: dict[str, int] = {category.value: 0 for category in ConversionCategory}
 
 
 @router.get("/stats", response_model=StatsResponse)
