@@ -3,7 +3,7 @@ from __future__ import annotations
 import inspect
 import shutil
 from pathlib import Path
-from typing import Awaitable, Callable, Dict
+from typing import Awaitable, Callable
 
 from fastapi import BackgroundTasks, HTTPException, UploadFile
 
@@ -24,8 +24,8 @@ def _normalize_token(token: str) -> str:
     return COMPOUND_TOKENS.get(token, token)
 
 
-def _build_conversion_map(module: object) -> Dict[str, Dict[str, ConversionFunction]]:
-    conversions: Dict[str, Dict[str, ConversionFunction]] = {}
+def _build_conversion_map(module: object) -> dict[str, dict[str, ConversionFunction]]:
+    conversions: dict[str, dict[str, ConversionFunction]] = {}
     for name, func in inspect.getmembers(module, inspect.iscoroutinefunction):
         if not name.startswith("convert_") or "_to_" not in name:
             continue
@@ -76,7 +76,7 @@ class LegacyModuleConverter(BaseConverter):
         self._conversions = _build_conversion_map(module)
 
     @property
-    def supported_targets(self) -> Dict[str, list[str]]:
+    def supported_targets(self) -> dict[str, list[str]]:
         return {
             source: sorted(targets.keys())
             for source, targets in self._conversions.items()

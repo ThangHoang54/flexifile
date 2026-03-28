@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 from threading import Lock
-from typing import Dict
-
 from fastapi import APIRouter
 
 from app.schemas.conversion import ConversionCategory, StatsResponse
@@ -11,7 +9,7 @@ router = APIRouter()
 
 _lock = Lock()
 _total_conversions = 0
-_counts: Dict[str, int] = {}
+_counts: dict[str, int] = {}
 with _lock:
     _counts.update({category.value: 0 for category in ConversionCategory})
 

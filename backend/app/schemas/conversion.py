@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Dict, List
-
 from pydantic import BaseModel, Field
 
 
@@ -35,10 +33,10 @@ class FormatPath(BaseModel):
 
 class SupportedFormatsResponse(BaseModel):
     category: ConversionCategory
-    supported: Dict[str, List[str]]
-    paths: List[FormatPath]
+    supported: dict[str, list[str]]
+    paths: list[FormatPath]
 
 
 class StatsResponse(BaseModel):
     total_conversions: int
-    by_category: Dict[str, int]
+    by_category: dict[str, int]

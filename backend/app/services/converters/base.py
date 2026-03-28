@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Dict, List
 
 
 class BaseConverter(ABC):
@@ -12,5 +11,5 @@ class BaseConverter(ABC):
 
     @property
     @abstractmethod
-    def supported_targets(self) -> Dict[str, List[str]]:
+    def supported_targets(self) -> dict[str, list[str]]:
         """Return supported conversion targets per source."""

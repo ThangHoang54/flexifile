@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import asyncio
-from typing import Dict, List
 from uuid import uuid4
 
 from fastapi import HTTPException, UploadFile
@@ -17,9 +16,9 @@ from app.utils.file_utils import get_extension, normalize_extension
 
 def build_format_paths(
     category: ConversionCategory,
-    supported: Dict[str, List[str]],
-) -> List[FormatPath]:
-    paths: List[FormatPath] = []
+    supported: dict[str, list[str]],
+) -> list[FormatPath]:
+    paths: list[FormatPath] = []
     for source, targets in supported.items():
         for target in targets:
             paths.append(

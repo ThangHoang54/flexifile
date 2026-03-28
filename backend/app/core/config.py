@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import List
-
 from pydantic import field_validator
 from pydantic_settings import BaseSettings
 
@@ -13,7 +11,7 @@ class Settings(BaseSettings):
     HOST: str = "0.0.0.0"
     PORT: int = 8001
 
-    ALLOWED_ORIGINS: List[str] = [
+    ALLOWED_ORIGINS: list[str] = [
         "http://localhost:3000",
         "http://localhost:5173",
         "https://flexifile.vercel.app",
@@ -26,7 +24,7 @@ class Settings(BaseSettings):
     CONVERSION_TIMEOUT_SECONDS: int = 120
 
     @field_validator("ALLOWED_ORIGINS", mode="before")
-    def parse_allowed_origins(cls, value: str | List[str]) -> List[str]:
+    def parse_allowed_origins(cls, value: str | list[str]) -> list[str]:
         if isinstance(value, list):
             return value
         if not value:
