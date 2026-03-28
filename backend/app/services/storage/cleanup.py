@@ -43,5 +43,5 @@ def cleanup_storage() -> None:
 
 async def cleanup_expired_files() -> None:
     while True:
-        cleanup_storage()
+        await asyncio.to_thread(cleanup_storage)
         await asyncio.sleep(60)

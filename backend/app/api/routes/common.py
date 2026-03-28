@@ -12,6 +12,7 @@ from app.core.stats import record_conversion
 from app.schemas.conversion import ConversionCategory, ConversionResponse, ConversionStatus, FormatPath
 from app.services.converters.base import BaseConverter
 from app.services.storage.file_store import cleanup_job, get_output_path, save_upload
+from app.api.dependencies.common import max_upload_bytes
 from app.utils.file_utils import get_extension, normalize_extension
 
 
@@ -48,7 +49,7 @@ async def handle_conversion_request(
     except StorageError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
-    max_bytes = settings.MAX_FILE_SIZE_MB * 1024 * 1024
+    max_bytes = max_upload_bytes()
     if input_path.stat().st_size > max_bytes:
         cleanup_job(job_id)
         raise HTTPException(
