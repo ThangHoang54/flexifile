@@ -540,7 +540,7 @@ async def run_ffmpeg_extraction(background_tasks: BackgroundTasks, input_file: U
 def cleanup_dir(path: str):
     """Delete a directory recursively safely"""
     try:
-        shutil.rmtee(path, ignore_errors=True)
+        shutil.rmtree(path, ignore_errors=True)
     except Exception as e:
         print(f"Error cleaning up file {path}: {e}")
     
