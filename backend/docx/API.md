@@ -1,0 +1,58 @@
+# 🌐 API Guide
+
+<p>
+  <img src="https://img.shields.io/badge/Base-/api/v1-22c55e?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Format-multipart/form--data-0ea5e9?style=flat-square"/>
+</p>
+
+---
+
+## 📡 Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/health` | Liveness check |
+| `GET` | `/stats` | Conversion counters |
+| `GET` | `/formats/{category}` | Supported conversions |
+| `POST` | `/convert/{category}` | Convert a file |
+| `GET` | `/download/{job_id}` | Download output |
+
+Supported categories: `document`, `image`, `media`, `archive`, `data`.
+
+---
+
+## 🔁 Convert Request
+
+**Path:** `/convert/{category}`  
+**Body:** `multipart/form-data`
+
+| Field | Type | Required | Notes |
+|-------|------|----------|------|
+| `input_file` | file | ✅ | Uploaded file |
+| `target_format` | string | ✅ | Extension without dot (e.g. `pdf`) |
+
+**Response:** `ConversionResponse`
+
+| Field | Type | Description |
+|------|------|-------------|
+| `job_id` | string | Conversion job id |
+| `status` | enum | `completed` on success |
+| `download_url` | string | `/api/v1/download/{job_id}` |
+
+---
+
+## ❗ Error Codes (Common)
+
+| Status | Meaning |
+|--------|---------|
+| `400` | Invalid input (missing filename, bad headers) |
+| `413` | File too large |
+| `422` | Unsupported conversion pair |
+| `500` | Conversion failed |
+| `504` | Conversion timed out |
+
+---
+
+<p align="center">
+  <sub>← <a href="README.md">Docs Index</a></sub>
+</p>
