@@ -29,7 +29,7 @@ def _build_conversion_map(module: object) -> Dict[str, Dict[str, ConversionFunct
     for name, func in inspect.getmembers(module, inspect.iscoroutinefunction):
         if not name.startswith("convert_") or "_to_" not in name:
             continue
-        source_token, target_token = name[len("convert_") :].split("_to_", 1)
+        source_token, target_token = name[len("convert_"):].split("_to_", 1)
         source = _normalize_token(source_token)
         target = _normalize_token(target_token)
         conversions.setdefault(source, {})[target] = func

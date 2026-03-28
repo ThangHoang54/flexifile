@@ -64,7 +64,8 @@ async def handle_conversion_request(
         raise HTTPException(status_code=422, detail="Missing source or target format.")
 
     supported = converter.supported_targets
-    if source_format not in supported or target_format not in supported[source_format]:
+    targets = supported.get(source_format)
+    if not targets or target_format not in targets:
         cleanup_job(job_id)
         raise HTTPException(
             status_code=422,
