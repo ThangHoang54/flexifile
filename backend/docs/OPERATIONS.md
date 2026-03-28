@@ -41,5 +41,5 @@ All settings live in `app/core/config.py` and can be overridden via `.env`.
 ---
 
 <p align="center">
-  <sub>← <a href="README.md">Docs Index</a></sub>
+  <sub>← <a href="../README.md">Back to Backend README</a></sub>
 </p>
