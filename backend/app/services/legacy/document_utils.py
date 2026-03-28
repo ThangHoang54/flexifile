@@ -2,7 +2,7 @@ import os
 import tempfile
 from fastapi import APIRouter, UploadFile, File, HTTPException, BackgroundTasks
 from fastapi.responses import FileResponse
-from support import cleanup_file, run_playwright_conversion, run_pandoc_conversion, run_libreoffice_conversion, run_ebook_convert_conversion
+from app.services.legacy import cleanup_file, run_playwright_conversion, run_pandoc_conversion, run_libreoffice_conversion, run_ebook_convert_conversion
 import pdf2docx 
 import pypandoc
 import re

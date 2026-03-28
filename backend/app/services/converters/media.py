@@ -1,5 +1,5 @@
-# Legacy conversion functions live in backend/services until full migration.
-from services import media_utils as legacy
+# Legacy conversion functions live in app/services/legacy until full migration.
+from app.services.legacy import media_utils as legacy
 
 from app.services.converters.legacy import LegacyModuleConverter
 

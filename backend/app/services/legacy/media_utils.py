@@ -1,6 +1,6 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException, BackgroundTasks
 from fastapi.responses import FileResponse
-from support import cleanup_media_file, run_ffmpeg_conversion, run_ffmpeg_extraction
+from app.services.legacy import cleanup_media_file, run_ffmpeg_conversion, run_ffmpeg_extraction
 import tempfile, traceback, os
 import ffmpeg
 
@@ -65,7 +65,7 @@ async def convert_mp3_to_m4c(background_tasks: BackgroundTasks, input_file: Uplo
     """
     import tempfile, os
     import ffmpeg
-    from support.common_def import cleanup_media_file
+    from app.services.legacy.common_def import cleanup_media_file
     from fastapi.responses import FileResponse
 
     temp_input = tempfile.NamedTemporaryFile(suffix=".mp3", delete=False)

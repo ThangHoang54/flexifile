@@ -1,6 +1,6 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException, BackgroundTasks
 from fastapi.responses import FileResponse
-from support import cleanup_file, handle_image_conversion, convert_with_white_bg, save_upload_to_temp, generate_temp_output_path
+from app.services.legacy import cleanup_file, handle_image_conversion, convert_with_white_bg, save_upload_to_temp, generate_temp_output_path
 from PIL import Image
 import logging, subprocess, os
 from psd_tools import PSDImage
