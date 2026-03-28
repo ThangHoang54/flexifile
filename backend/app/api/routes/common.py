@@ -7,7 +7,7 @@ from fastapi import HTTPException, UploadFile
 
 from app.core.config import settings
 from app.core.constants import API_PREFIX
-from app.core.exceptions import ConversionError, StorageError, UnsupportedFormatError
+from app.core.exceptions import ConversionError, FileTooLargeError, StorageError, UnsupportedFormatError
 from app.core.stats import record_conversion
 from app.schemas.conversion import ConversionCategory, ConversionResponse, ConversionStatus, FormatPath
 from app.services.converters.base import BaseConverter
@@ -45,17 +45,16 @@ async def handle_conversion_request(
     job_id = uuid4().hex
 
     try:
-        input_path = await save_upload(input_file, job_id)
+        input_path = await save_upload(
+            input_file,
+            job_id,
+            max_bytes=max_upload_bytes(),
+        )
+    except FileTooLargeError as exc:
+        cleanup_job(job_id)
+        raise HTTPException(status_code=413, detail=str(exc)) from exc
     except StorageError as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
-
-    max_bytes = max_upload_bytes()
-    if input_path.stat().st_size > max_bytes:
-        cleanup_job(job_id)
-        raise HTTPException(
-            status_code=413,
-            detail=f"File exceeds {settings.MAX_FILE_SIZE_MB}MB limit.",
-        )
 
     source_format = normalize_extension(get_extension(input_path.name))
     target_format = normalize_extension(target_format)
