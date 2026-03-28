@@ -1,3 +1,4 @@
+# Legacy conversion functions live in backend/services until full migration.
 from services import document_utils as legacy
 
 from app.services.converters.legacy import LegacyModuleConverter
