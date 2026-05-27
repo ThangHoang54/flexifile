@@ -1,7 +1,8 @@
 from __future__ import annotations
+from typing import Any
 
 from pydantic import field_validator
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -11,9 +12,8 @@ class Settings(BaseSettings):
     HOST: str = "0.0.0.0"
     PORT: int = 8001
 
-    ALLOWED_ORIGINS: list[str] = [
+    ALLOWED_ORIGINS: Any = [
         "http://localhost:3000",
-        "http://localhost:5173",
         "https://flexifile.vercel.app",
     ]
 
@@ -29,12 +29,14 @@ class Settings(BaseSettings):
             return value
         if not value:
             return []
+        # Splits the comma-separated string 
         return [origin.strip() for origin in value.split(",") if origin.strip()]
 
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-        case_sensitive = True
-
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=True,
+        extra="ignore",
+    )
 
 settings = Settings()

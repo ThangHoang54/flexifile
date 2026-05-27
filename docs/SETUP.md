@@ -20,12 +20,6 @@ cd FlexiFile
 docker compose up --build
 ```
 
-| Service     | URL                        |
-|-------------|----------------------------|
-| Frontend  | http://localhost:3000      |
-| Backend  | http://localhost:8001      |
-| API Docs | http://localhost:3000/docs |
-
 ## 🔧 Option B — Manual Setup
 
 ### 1️⃣ Clone the Repository
@@ -53,11 +47,11 @@ cd frontend/flexifile
 npm install
 npm run dev
 ```
-
-| Service    | URL                   |
-|------------|-----------------------|
-| Frontend   | http://localhost:5173 |
-| Backend | http://localhost:8001 |
+| Service     | URL                        |
+|-------------|----------------------------|
+| Frontend  | http://localhost:3000      |
+| Backend  | http://localhost:8001      |
+| API Docs | http://localhost:8001/docs |
 
 ## 📧 EmailJS Configuration
 

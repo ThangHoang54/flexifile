@@ -8,16 +8,12 @@
 
 Core conversion API and storage services for FlexiFile.
 
----
-
 ## 📚 Documentation
 
 - [🏗️ Architecture](docs/ARCHITECTURE.md)
 - [🌐 API Guide](docs/API.md)
 - [🔁 Converters](docs/CONVERTERS.md)
 - [⚙️ Operations](docs/OPERATIONS.md)
-
----
 
 ## 🧪 Tests
 

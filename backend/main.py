@@ -1,26 +1,62 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
-from app.api.routes import archive, data, document, download, health, image, media
-from app.core.config import settings
-from app.core.constants import API_PREFIX
+
+# Import from Core Facade
+from app.core import settings, BaseAppException, API_PREFIX
 from app.core.lifespan import lifespan
 from app.core.logging import configure_logging
-from app.core.stats import router as router_stats
+
+# Import Presentation Routes
+from app.presentation.api.routes import (
+    document, image, media, archive, data, download, health, stats
+)
 
 configure_logging()
 app = FastAPI(title=settings.APP_NAME, version=settings.APP_VERSION, lifespan=lifespan)
 
-# Allow frontend to talk to backend
+# CORS Middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.ALLOWED_ORIGINS, # React dev server
+    allow_origins=settings.ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+# Global Exception Handler (Enforces API.md Failure Shape)
+@app.exception_handler(BaseAppException)
+async def app_exception_handler(request: Request, exc: BaseAppException):
+    """
+    Catches all business/infrastructure errors and formats them 
+    to strictly match the Global API Convention failure shape.
+    """
+    # Map your custom error codes to standard HTTP status codes
+    status_mapping = {
+        "UNSUPPORTED_FORMAT": 422,
+        "PAYLOAD_TOO_LARGE": 413,
+        "CONVERSION_FAILED": 500,
+        "STORAGE_ERROR": 500
+    }
+    status_code = status_mapping.get(exc.error_code, 400)
+
+    # Build the exact shape required by API.md
+    error_payload = {
+        "error": exc.error_code,
+        "message": exc.message,
+    }
+    
+    # Only include optional fields if they exist
+    if exc.cause:
+        error_payload["cause"] = exc.cause
+    if exc.valid_example:
+        error_payload["valid_example"] = exc.valid_example
+
+    return JSONResponse(status_code=status_code, content=error_payload)
+
+# Include API Routers
 app.include_router(health.router, prefix=API_PREFIX)
-app.include_router(router_stats, prefix=API_PREFIX)
+app.include_router(stats.router, prefix=API_PREFIX)
 app.include_router(document.router, prefix=API_PREFIX)
 app.include_router(image.router, prefix=API_PREFIX)
 app.include_router(media.router, prefix=API_PREFIX)

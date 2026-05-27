@@ -1,52 +1,51 @@
 # --- Core backend ---
-fastapi               # High-performance web framework
-uvicorn               # ASGI server for running FastAPI
-gunicorn              # Production WSGI/ASGI process manager
-pydantic              # Data validation and type management
-pydantic_settings      # Manage environment settings with Pydantic
+fastapi>=0.110.0               # High-performance web framework
+uvicorn>=0.29.0                # ASGI server for running FastAPI
+gunicorn>=21.2.0               # Production WSGI/ASGI process manager
+pydantic>=2.6.0                # Data validation and type management
+pydantic-settings>=2.1.0       # Manage environment settings with Pydantic
 
 # --- File upload & response handling ---
-python-multipart       # Handle multipart file uploads in FastAPI
-aiofiles               # Asynchronous file I/O support
+python-multipart>=0.0.9        # Handle multipart file uploads in FastAPI
+aiofiles>=23.2.1               # Asynchronous file I/O support
 
 # --- Document conversions ---
-pypandoc               # Convert documents via Pandoc (docx, pdf, md, txt)
-python-docx            # Read/write DOCX files
-docx2pdf               # Convert DOCX → PDF
-pypdf                  # Manipulate and extract data from PDFs
-PyMuPDF                # Lightweight PDF and image rendering
-pdf2docx               # Convert PDF → DOCX
-fpdf                   # Simple PDF generation
-reportlab              # Advanced PDF creation and layout
-playwright             # Headless browser automation (used for HTML→PDF), please write `playwright install` under venv activate
-markdown-it-py         # Markdown parser
-linkify-it-py          # Detect and link URLs in text
-beautifulsoup4         # Parse and clean up HTML content
+pypandoc>=1.13                 # Convert documents via Pandoc (docx, pdf, md, txt)
+python-docx>=1.1.0             # Read/write DOCX files
+docx2pdf>=0.1.8                # Convert DOCX → PDF
+pypdf>=4.0.0                   # Manipulate and extract data from PDFs
+PyMuPDF>=1.23.0                # Lightweight PDF and image rendering
+pdf2docx>=0.5.8                # Convert PDF → DOCX
+fpdf2>=2.7.0                   # Simple PDF generation (updated from fpdf)
+reportlab>=4.0.0               # Advanced PDF creation and layout
+playwright>=1.40.0             # Headless browser automation (used for HTML→PDF), please write `playwright install` under venv activate
+markdown-it-py>=3.0.0          # Markdown parser
+linkify-it-py>=2.0.0           # Detect and link URLs in text
+beautifulsoup4>=4.12.0         # Parse and clean up HTML content
 
 # --- Image conversions ---
-pillow                 # Core image processing library
-wand                   # ImageMagick bindings for complex image ops
-OpenEXR                # Read/write EXR image format
-Imath                  # Math library for OpenEXR
-numpy                  # Array and image data handling
-pillow-heif            # HEIF/HEIC image support
-psd-tools              # Read Photoshop (PSD) files
-rawpy                  # Decode RAW camera files
+pillow>=10.2.0                 # Core image processing library
+wand>=0.6.11                   # ImageMagick bindings for complex image ops
+OpenEXR>=1.3.2                 # Read/write EXR image format
+numpy>=1.26.0                  # Array and image data handling
+pillow-heif>=0.15.0            # HEIF/HEIC image support
+psd-tools>=1.9.3               # Read Photoshop (PSD) files
+rawpy>=0.19.0                  # Decode RAW camera files
 
 # --- Media conversions ---
-ffmpeg-python          # FFmpeg wrapper for audio/video conversion
+ffmpeg-python>=0.2.0           # FFmpeg wrapper for audio/video conversion
 
 # --- Archive conversions ---
-py7zr                  # Handle 7z archives
-rarfile                # Handle RAR archives
+py7zr>=0.20.0                  # Handle 7z archives
+rarfile>=4.0                   # Handle RAR archives
 
 # --- Data conversions ---
-pandas                 # Data analysis and table manipulation
-pyarrow                # Columnar data and parquet format
-fastparquet            # Parquet file support
-openpyxl               # Excel (XLSX) read/write
-lxml                   # Fast XML and HTML parsing
-pyyaml                 # YAML file parsing
+pandas>=2.2.0                  # Data analysis and table manipulation
+pyarrow>=15.0.0                # Columnar data and parquet format
+fastparquet>=2023.10.0         # Parquet file support
+openpyxl>=3.1.0                # Excel (XLSX) read/write
+lxml>=5.1.0                    # Fast XML and HTML parsing
+PyYAML>=6.0.1                  # YAML file parsing
 
 # --- Utility / internal ---
-python-dotenv          # Load environment variables from .env files
+python-dotenv>=1.0.0           # Load environment variables from .env files
