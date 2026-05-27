@@ -6,16 +6,11 @@
   <img src="https://img.shields.io/badge/Docker-supported-2496ed?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
 </p>
 
----
-
 ## 📋 Prerequisites
 
-| Option | Requirements |
-|--------|-------------|
-| 🐳 **Docker** | Docker + Docker Compose |
-| 🔧 **Manual** | Node.js ≥ 18 · Python ≥ 3.10 |
-
----
+- Python 3.10
+- Node.js 18+
+- Docket + Docker Compose
 
 ## 🐳 Option A — Docker (Recommended)
 
@@ -27,11 +22,9 @@ docker compose up --build
 
 | Service     | URL                        |
 |-------------|----------------------------|
-| 🌐 App      | http://localhost:3000      |
-| ⚙️ Backend  | http://localhost:8001      |
-| 📖 API Docs | http://localhost:3000/docs |
-
----
+| Frontend  | http://localhost:3000      |
+| Backend  | http://localhost:8001      |
+| API Docs | http://localhost:3000/docs |
 
 ## 🔧 Option B — Manual Setup
 
@@ -46,11 +39,11 @@ cd FlexiFile
 
 ```bash
 cd backend
-python -m venv venv
-source venv/bin/activate          # Windows: .\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m venv venv (`macOS`: python3 -m venv venv) # Create and activate a virtual environment
+.\venv\Scripts\Activate.ps1 (`macOS`: source venv/bin/activate)
+pip install -r .\requirements.txt (`macOS`: pip install -r requirements.txt)  # Install Python dependencies
 playwright install
-uvicorn main:app --host 0.0.0.0 --port 8001 --reload
+python .\main.py
 ```
 
 ### 3️⃣ Frontend (React + Tailwind)
@@ -63,10 +56,8 @@ npm run dev
 
 | Service    | URL                   |
 |------------|-----------------------|
-| 🌐 App     | http://localhost:5173 |
-| ⚙️ Backend | http://localhost:8001 |
-
----
+| Frontend   | http://localhost:5173 |
+| Backend | http://localhost:8001 |
 
 ## 📧 EmailJS Configuration
 
@@ -95,35 +86,6 @@ await emailjs.send(
 ```
 
 > ⚠️ **Vite env rules:** Variables must start with `VITE_` and be accessed via `import.meta.env`. Restart the dev server after editing `.env`.
-
----
-
-## 📦 Key Backend Dependencies
-
-<p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=python,fastapi" alt="Python, FastAPI"/>
-  </a>
-</p>
-
-| Package         | Purpose                                    |
-|-----------------|--------------------------------------------|
-| `fastapi`       | 🌐 Web framework                           |
-| `uvicorn`       | ⚡ ASGI server                             |
-| `pypandoc`      | 📄 Document conversion via Pandoc          |
-| `python-docx`   | 📝 DOCX read/write                         |
-| `pdf2docx`      | 🔁 PDF → DOCX                              |
-| `PyMuPDF`       | 🔍 PDF rendering & extraction              |
-| `pillow`        | 🖼️ Core image processing                  |
-| `pillow-heif`   | 📱 HEIC/HEIF image support                 |
-| `rawpy`         | 📷 RAW camera file decoding                |
-| `ffmpeg-python` | 🎬 Audio/video conversion                  |
-| `py7zr`         | 🗜️ 7z archive support                     |
-| `pandas`        | 📊 Data table manipulation                 |
-| `pyarrow`       | 🏹 Parquet & columnar formats              |
-| `playwright`    | 🌐 Headless browser (HTML → PDF)           |
-
----
 
 <p align="center">
   <sub>← <a href="../README.md">Back to README</a> · <a href="FORMATS.md">📋 View Supported Formats</a></sub>
