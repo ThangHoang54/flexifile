@@ -54,6 +54,7 @@ async def handle_conversion_request(
         cleanup_job(job_id)
         raise HTTPException(status_code=413, detail=str(exc)) from exc
     except StorageError as exc:
+        cleanup_job(job_id)
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
     source_format = normalize_extension(get_extension(input_path.name))
