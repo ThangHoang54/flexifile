@@ -16,26 +16,32 @@ async def save_upload(
 ) -> Path:
     if not upload_file.filename:
         raise StorageError("Uploaded file is missing a filename.")
-    try:
-        content = await upload_file.read()
-    except Exception as exc:
-        raise StorageError(f"Failed to read upload: {exc}") from exc
-    finally:
-        await upload_file.close()
-
-    if max_bytes is not None and len(content) > max_bytes:
-        raise FileTooLargeError(
-            f"File exceeds {settings.MAX_FILE_SIZE_MB}MB limit."
-        )
 
     upload_dir = Path(settings.UPLOAD_DIR) / job_id
     upload_dir.mkdir(parents=True, exist_ok=True)
     destination = upload_dir / upload_file.filename
 
     try:
-        destination.write_bytes(content)
+        bytes_written = 0
+        with destination.open("wb") as handle:
+            while True:
+                chunk = await upload_file.read(1024 * 1024)
+                if not chunk:
+                    break
+                bytes_written += len(chunk)
+                if max_bytes is not None and bytes_written > max_bytes:
+                    raise FileTooLargeError(
+                        f"File exceeds {settings.MAX_FILE_SIZE_MB}MB limit."
+                    )
+                handle.write(chunk)
+    except FileTooLargeError:
+        cleanup_job(job_id)
+        raise
     except Exception as exc:
+        cleanup_job(job_id)
         raise StorageError(f"Failed to store upload: {exc}") from exc
+    finally:
+        await upload_file.close()
 
     return destination
 
