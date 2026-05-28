@@ -58,7 +58,7 @@ class ConverterAdapter:
             )
 
         # Generate the destination path
-        output_path = get_output_path(job_id, target_format)
+        output_path = get_output_path(job_id, target_format, input_path.stem)
 
         # Execute the conversion with a strict timeout
         try:

@@ -13,11 +13,11 @@
 The frontend is structured as an **N-Tier Modular Monolith**. Instead of bundling code by technical type (e.g., placing all hooks together or all components together), code is divided into self-contained **Feature Modules**. Within each module, logic is strictly separated into three downward-flowing layers:
 
 ```text
-Tier 1: Presentation Layer (UI Components, Layouts, Tailwind Themes)
+Tier 1: Presentation Layer (UI Components, Pure CSS Layouts, Tailwind Themes)
    ↓
 Tier 2: Business / State Layer (React Context, Custom State Hooks, UI Handlers)
    ↓
-Tier 3: Infrastructure / Data Layer (Axios Clients, HTTP Interceptors, Native Web APIs)
+Tier 3: Infrastructure / Data Layer (httpHelper Interceptor, API Clients)
 ```
 
 **Strict Architectural Rules**
@@ -35,26 +35,25 @@ src/
 ├── App.jsx                  # Root router and suspense layout
 │
 ├── core/                    # Shared Cross-Cutting Concerns
-│   ├── config/              # Environment variables (VITE_API_URL)
-│   ├── routes/              # Centralized configuration mapping
-│   └── styles/              # Global Tailwind base styles
+│   ├── config/api.js           # Base Axios instance
+│   ├── context/AppContext.jsx  # Tier 2: Global State / API Throttling
+│   └── utils/httpHelper.js     # Tier 3: Centralized Network Wrapper
 │
 ├── shared/                  # Common code used by multiple modules
 │   ├── components/          # Reusable UI components (Buttons, Loaders, Footers)
-│   ├── hooks/               # Generic utilities (useScrollToTop)
-│   └── utils/               # Formatting files (bytes to human-readable string)
+│   └── hooks/               # Generic utilities (useScrollToTop)
 │
 └── features/                # Domain-Specific Feature Modules
-    ├── home/                # Landing page hero sections and marketing
-    ├── help/                # Contact forms, EmailJS integration, FAQ lists
-    ├── discover/            # SEO articles about formats (Document, Image)
-    │   └── index.js         # Public interface for discover pages
-    │
-    └── convert/             # The Conversion Engine (The complex core)
-        ├── components/      # Tier 1: UI (DropZone, FormatSelector, Progress)
-        ├── hooks/           # Tier 2: State (useConversionJob, useFileValidation)
-        ├── api/             # Tier 3: Infra (axiosInstance, conversionService)
-        └── index.js         # Public contract exposed to App.jsx
+|   ├── home/                # Landing page hero sections and marketing
+|   ├── help/                # Contact forms, EmailJS integration, FAQ lists
+|   ├── discover/            # SEO articles about formats (Document, Image)
+|   │   └── index.js         # Public interface for discover pages
+│   └── convert/                # Feature: File Conversion Engine
+│       ├── api/                # Tier 3: Network clients (conversionClient.js)
+│       ├── hooks/              # Tier 2: State machines (useConversionJob.js)
+│       ├── components/         # Tier 1: Views (ConvertFile.jsx)
+│       ├── utils/              # Pure functions
+│       └── index.js            # Public contract exposed to App.jsx
 ```
 
 ## 🔁 Data Flow Lifecycle

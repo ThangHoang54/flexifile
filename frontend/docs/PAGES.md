@@ -12,19 +12,6 @@ FlexiFile compiles four master application routes, optimized via lazy-loaded com
 ```text
 /                  -> HomePage (Marketing, Format quick-links)
 /convert           -> ConvertPage (DropZone processing environment)
-├── data/
-│   └── options.js              # Pure static mapping criteria
-├── utils/
-│   ├── getFileExtension.js     # Isolated naming extraction helpers
-│   ├── getOutputExtenstion.js  # Targeted format determination helpers
-│   └── estimateConversionTime.js# Predictive processing analytics logic
-├── api/
-│   └── conversionClient.js     # Tier 3: Isolated Network Engine
-├── hooks/
-│   └── useConversionJob.js     # Tier 2: Stateful State-machine Orchestrator
-└── components/
-    ├── ConvertFile.jsx         # Tier 1: Clean View Presentation Layer
-    └── ConvertPage.jsx         # Module Entry View Wrapper
 /discover          -> DiscoverPage (SEO Content, Documentation articles)
   ├── /            -> General Article Overview
   ├── /documents   -> Document Formats Deep Dive

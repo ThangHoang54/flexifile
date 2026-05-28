@@ -46,11 +46,11 @@ async def save_upload(
     return destination
 
 
-def get_output_path(job_id: str, target_format: str) -> Path:
+def get_output_path(job_id: str, target_format: str, original_filename: str = "output") -> Path:
     output_dir = Path(settings.OUTPUT_DIR) / job_id
     output_dir.mkdir(parents=True, exist_ok=True)
     suffix = target_format if target_format.startswith(".") else f".{target_format}"
-    return output_dir / f"output{suffix}"
+    return output_dir / f"{original_filename}_flexifile_converted_{suffix}"
 
 
 def cleanup_job(job_id: str) -> None:

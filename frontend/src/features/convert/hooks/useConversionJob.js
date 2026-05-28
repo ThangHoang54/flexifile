@@ -38,7 +38,7 @@ export const useConversionJob = () => {
                 const audioOnlyFormats = ["mp3", "wav", "ogg", "aac", "flac", "m4c"];
 
                 if (["mp4", "avi", "mkv", "mov", "webm", "flv"].includes(ext)) {
-                    setJobStatus('CONVERTING'); // Engaging processing block during verification
+                    setJobStatus('CONVERTING'); // Engaging processing block
                     const hasAudio = await checkAudioStream(file);
                     const filtered = hasAudio
                         ? options
@@ -62,10 +62,35 @@ export const useConversionJob = () => {
 
     useEffect(() => {
         return () => {
-            if (autoDeleteTimeRef.current) clearInterval(autoDeleteTimeRef.current);
-            if (downloadUrl) window.URL.revokeObjectURL(downloadUrl.url);
+            if (autoDeleteTimeRef.current) {
+                clearInterval(autoDeleteTimeRef.current);
+            }
         };
-    }, [downloadUrl]);
+    }, []);
+
+    // Auto-dismiss Error Context after 15 seconds
+    useEffect(() => {
+        let errorTimeout;
+        
+        // If the state machine hits an error, start the 15-second countdown
+        if (jobStatus === 'FAILED' && errorContext) {
+            errorTimeout = setTimeout(() => {
+                // Silently clear the error from the screen
+                setErrorContext(null);
+                
+                if (!file) {
+                    resetConversionState();
+                } else {
+                    setJobStatus('IDLE'); 
+                }
+            }, 15000); // 15 seconds
+        }
+        
+        // Cleanup function
+        return () => {
+            if (errorTimeout) clearTimeout(errorTimeout);
+        };
+    }, [jobStatus, errorContext, file]);
 
     const handleFileSelection = (selectedFile) => {
         if (!selectedFile) return;

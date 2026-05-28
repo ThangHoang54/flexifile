@@ -302,14 +302,16 @@ const ConvertFile = () => {
                                                     cx="18" cy="18" r="16" fill="none" className="stroke-current text-green-600"
                                                     strokeWidth="3.5" strokeLinecap="round" transform="rotate(-90 18 18)"
                                                     initial={{ pathLength: 1 }}
-                                                    animate={{ pathLength: 0 }}
-                                                    transition={{ duration: DOWNLOAD_EXPIRY_SEC, ease: "linear" }}
+                                                    animate={{ pathLength: Math.max(0, timeLeft / DOWNLOAD_EXPIRY_SEC) }}
+                                                    transition={{ duration: 1, ease: "linear" }}
                                                 />
                                             </svg>
                                         </div>
                                         <div>
                                             <p className="text-green-800 text-sm font-semibold">
-                                                Download token expires in <span className="font-bold tabular-nums text-green-700">{Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}</span> minutes
+                                                Download token expires in <span className="font-bold tabular-nums text-green-700">
+                                                    {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
+                                                    </span> minutes
                                             </p>
                                             <p className="text-xs text-green-600 mt-0.5">Your files will be automatically deleted from memory buffers.</p>
                                         </div>
