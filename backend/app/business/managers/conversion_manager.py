@@ -26,7 +26,7 @@ class ConversionManager:
         
         try:
             # Delegate saving
-            source_path = await file_store.save_upload(job_id=job_id, file=file)
+            source_path = await file_store.save_upload(job_id=job_id, upload_file=file)
             
             # 2. Delegate conversion
             output_path = await converter_adapter.convert(
@@ -43,7 +43,7 @@ class ConversionManager:
             return {
                 "job_id": job_id,
                 "status": "completed",
-                "download_url": f"/api/v1/download/{job_id}"
+                "download_url": f"/download/{job_id}"
             }
             
         except UnsupportedFormatError as e:

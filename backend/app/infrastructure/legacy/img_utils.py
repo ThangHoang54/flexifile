@@ -12,14 +12,25 @@ import pillow_heif
 pillow_heif.register_heif_opener()
 
 def _convert_with_white_bg(img: Image.Image, output_path: Path, fmt: str) -> None:
-    """Helper to convert transparent images to formats that don't support alpha."""
+    """Safely handles Alpha channels and format-specific Pillow quirks."""
+    # Pillow strictly requires "JPEG", not "JPG"
+    if fmt.upper() == "JPG":
+        fmt = "JPEG"
+        
+    # Strip Alpha/Transparency channel safely
     if img.mode in ("RGBA", "LA", "P"):
         bg = Image.new("RGB", img.size, (255, 255, 255))
         mask = img.split()[-1] if img.mode in ("RGBA", "LA") else None
         bg.paste(img, mask=mask)
-        bg.save(output_path, fmt, quality=90, optimize=True)
+        img = bg
+    elif img.mode != "RGB":
+        img = img.convert("RGB")
+        
+    # Save safely 
+    if fmt.upper() == "BMP":
+        img.save(output_path, fmt.upper())
     else:
-        img.convert("RGB").save(output_path, fmt, quality=90, optimize=True)
+        img.save(output_path, fmt.upper(), quality=90, optimize=True)
 
 # ================= JPG =============== #
 async def convert_jpg_to_png(input_path: Path, output_path: Path) -> None: # checked

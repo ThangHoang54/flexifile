@@ -1,0 +1,62 @@
+import React, { Suspense, lazy } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
+
+// Core & Shared
+import ScrollToTop from './shared/components/ScrollToTop';
+import PageLoader from './shared/components/PageLoader';
+
+import Navigation from './shared/components/Navigation';
+import Footer from './shared/components/Footer';
+
+import { HomePage } from './features/home';
+
+// Lazy load feature modules via their public index.js gateways
+const NotFoundPage = lazy(() => import('./shared/components/NotFoundPage'));
+const ConvertPage = lazy(() => import('./features/convert').then(m => ({ default: m.ConvertPage })));
+const HelpPage = lazy(() => import('./features/help').then(m => ({ default: m.HelpPage })));
+
+// Discover Pages
+const DiscoverPage = lazy(() => import('./features/discover').then(m => ({ default: m.DiscoverPage })));
+const GeneralPage = lazy(() => import('./features/discover').then(m => ({ default: m.GeneralPage })));
+const DocumentArticle = lazy(() => import('./features/discover').then(m => ({ default: m.DocumentArticle })));
+const ImageArticle = lazy(() => import('./features/discover').then(m => ({ default: m.ImageArticle })));
+const MediaArticle = lazy(() => import('./features/discover').then(m => ({ default: m.MediaArticle })));
+const ArchiveArticle = lazy(() => import('./features/discover').then(m => ({ default: m.ArchiveArticle })));
+const DataArticle = lazy(() => import('./features/discover').then(m => ({ default: m.DataArticle })));
+
+const App = () => {
+
+  return (
+    <div className="min-h-screen bg-white text-black">
+      <Navigation />
+      <ScrollToTop /> {/* resets scroll on every route change */}
+
+      <Suspense fallback={<PageLoader fullscreen text="Preparing FlexiFile..." />}>
+        <Routes>
+
+          <Route path="*" element={<NotFoundPage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/convert" element={<ConvertPage />} />
+
+          <Route path="/discover" element={<DiscoverPage />}> {/* Nested Routes*/}
+            <Route index element={<GeneralPage />} /> {/* Default */}
+            <Route path="documents" element={<DocumentArticle />} />
+            <Route path="images" element={<ImageArticle />} />
+            <Route path="media" element={<MediaArticle />} />
+            <Route path="archives" element={<ArchiveArticle />} />
+            <Route path="data" element={<DataArticle />} />
+          </Route>
+
+          <Route path="/help" element={<HelpPage />} />
+          
+        </Routes>
+      </Suspense>
+
+      <Analytics />
+      <Footer />
+    </div>
+  );
+};
+
+export default App;

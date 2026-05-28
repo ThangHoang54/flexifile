@@ -205,12 +205,14 @@ async def convert_epub_to_pdf(input_path: Path, output_path: Path) -> None: # ch
     import tempfile
     fd, temp_html = tempfile.mkstemp(suffix=".html")
     os.close(fd)
-    try:
-        await _run_pandoc(input_path, Path(temp_html), "epub", "html", extra_args=["--standalone"])
-        html_content = Path(temp_html).read_text(encoding='utf-8', errors='ignore')
-        await _run_playwright(html_content, output_path)
-    finally:
+    def _read_and_clean():
+        content = Path(temp_html).read_text(encoding='utf-8', errors='ignore')
         os.remove(temp_html)
+        return content
+
+    await _run_pandoc(...)
+    html_content = await asyncio.to_thread(_read_and_clean)
+    await _run_playwright(html_content, output_path)
 
 async def convert_epub_to_markdown(input_path: Path, output_path: Path) -> None: # checked
     await _run_pandoc(input_path, output_path, "epub", "md")
