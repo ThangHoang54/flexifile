@@ -1,5 +1,5 @@
 from __future__ import annotations
-from fastapi import Header, HTTPException
+from fastapi import Header
 
 from app.core.config import settings
 from app.core.exceptions import FileTooLargeError
@@ -16,8 +16,7 @@ async def verify_content_length(content_length: int = Header(..., alias="Content
     max_bytes = max_upload_bytes()
     if content_length > max_bytes:
         # Raise standard HTTPExceptions in the Presentation tier
-        raise HTTPException(
-            status_code=413,
-            detail=f"File too large. Maximum size is {settings.MAX_FILE_SIZE_MB} MB."
+        raise FileTooLargeError(
+            message=f"File too large. Maximum size is {settings.MAX_FILE_SIZE_MB} MB."
         )
     return content_length

@@ -20,11 +20,13 @@ function Footer() {
         setStatus("loading");
         
         try {
-            await new Promise((r) => setTimeout(r, 700));
+            // Awaits the actual backend HTTP network response
             await sendWelcomeEmail(email);
             setStatus("success");
             setEmail("");
         } catch (err) {
+            // Logs the strictly formatted error from httpHelper
+            console.error("Subscription failed:", err.message || err);
             setStatus("error");
         }
     }

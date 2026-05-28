@@ -42,6 +42,16 @@ Failure:
 | `POST` | `/convert/{category}` | Convert a file |
 | `GET` | `/download/{job_id}` | Download output |
 
+| Method | Path | Description | Response | Type |
+|--------|------|-------------|----------|------|
+| `GET` | `/` | API root liveness check | `GlobalSuccessResponse` |
+| `GET` | `/health` | Detailed service health metrics | `GlobalSuccessResponse` |
+| `GET` | `/stats` | Global conversion statistics | `GlobalSuccessResponse` |
+| `POST` | `/subscribe` | Newsletter / Welcome email dispatcher | `GlobalSuccessResponse` |
+| `GET` | `/formats/{category}` | Lists supported conversion pairs | `GlobalSuccessResponse` |
+| `POST` | `/convert/{category}` | Initiates a file conversion job | `GlobalSuccessResponse` |
+| `GET` | `/download/{job_id}` | Retrieves the processed output file | `FileResponse` |
+
 Supported categories: `document`, `image`, `media`, `archive`, `data`.
 
 ## 🔁 Convert Request
@@ -52,7 +62,7 @@ Supported categories: `document`, `image`, `media`, `archive`, `data`.
 | Field | Type | Notes |
 |-------|------|----------|
 | `input_file` | file | Uploaded file |
-| `target_format` | string | Extension without dot (e.g. `pdf`) |
+| `target_format` | string | Extension without dot |
 
 **Response:** `GlobalSuccessResponse[ConversionResponse]`
 
@@ -64,14 +74,14 @@ Supported categories: `document`, `image`, `media`, `archive`, `data`.
 
 ## ❗ Error Codes (Common)
 
-| Status | Meaning |
-|--------|---------|
-| `400` | Invalid input (missing filename, bad headers) |
-| `413` | File too large |
-| `422` | Unsupported conversion pair |
-| `500` | Conversion failed |
-| `504` | Conversion timed out |
-
+| Status | Code | Meaning |
+|--------|---------|-------|
+| `400` | `BAD_REQUEST` | Invalid input (missing filename, bad headers) |
+| `413` | `PAYLOAD_TOO_LARGE` | File too large |
+| `422` | `UNSUPPORTED_FORMAT` | Unsupported conversion pair |
+| `500` | `CONVERSION_FAILED` | Conversion failed |
+| `503` | `SERVICE_UNAVAILABLE` | External API network failure |
+| `504` | `TIMEOUT` | Conversion timed out |
 
 <p align="center">
   <sub>← <a href="../README.md">Back to Backend README</a></sub>

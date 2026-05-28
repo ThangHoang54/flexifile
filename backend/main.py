@@ -9,9 +9,9 @@ from app.core.logging import configure_logging
 
 # Import Presentation Routes
 from app.presentation.api.routes import (
-    document, image, media, archive, data, download, health, stats
+    document, image, media, archive, data, download, health, stats, subscribe
 )
-
+from app.presentation.schemas.conversion import GlobalSuccessResponse
 configure_logging()
 app = FastAPI(title=settings.APP_NAME, version=settings.APP_VERSION, lifespan=lifespan)
 
@@ -63,10 +63,14 @@ app.include_router(media.router, prefix=API_PREFIX)
 app.include_router(archive.router, prefix=API_PREFIX)
 app.include_router(data.router, prefix=API_PREFIX)
 app.include_router(download.router, prefix=API_PREFIX)
+app.include_router(subscribe.router, prefix=API_PREFIX)
 
 @app.get("/")
 async def root():
-    return {"status": "FlexiFile backend is running"}
+    return GlobalSuccessResponse(
+        data={"service": "FlexiFile Backend API", "status": "running"},
+        message="Backend server is fully operational."
+    )
 
 if __name__ == "__main__":
     import uvicorn

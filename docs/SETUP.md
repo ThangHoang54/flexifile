@@ -29,58 +29,57 @@ git clone https://github.com/ThangHoang54/FlexiFile.git
 cd FlexiFile
 ```
 
-### 2️⃣ Backend (FastAPI)
+### 2️⃣ Backend Setup (FastAPI)
 
+Navigate to the backend directory and install dependencies:
 ```bash
 cd backend
 python -m venv venv (`macOS`: python3 -m venv venv) # Create and activate a virtual environment
 .\venv\Scripts\Activate.ps1 (`macOS`: source venv/bin/activate)
 pip install -r .\requirements.txt (`macOS`: pip install -r requirements.txt)  # Install Python dependencies
 playwright install
-python .\main.py
 deactivate # Close virtual environment
 ```
 
-### 3️⃣ Frontend (React + Tailwind)
+Create a `.env` file inside `backend/` and populate with the following:
+```text
+ALLOWED_ORIGINS=http://localhost:3000
+GUNICORN_MAX_REQUESTS=200
 
+EMAILJS_SERVICE_ID=your_emailjs_service_id
+EMAILJS_TEMPLATE_ID=your_emailjs_template_id
+EMAIL_JS_PUBLIC_KEY=your_emailjs_public_key
+```
+
+Start the backend development server:
+```bash
+python .\main.py
+```
+
+> The server runs on `http://localhost:8001` by default.
+> API documentation is available at `http://localhost:8001/docs` once the server is running.
+
+### 3️⃣ Frontend Setup (React + Tailwind)
+Open a new terminal and navigate to the frontend directory:
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-| Service     | URL                        |
-|-------------|----------------------------|
-| Frontend  | http://localhost:3000      |
-| Backend  | http://localhost:8001      |
-| API Docs | http://localhost:8001/docs |
 
-## 📧 EmailJS Configuration
+Create a `.env` file inside `backend/` and populate with the following:
+```text
+VITE_API_KEY_CLOUDINARY=your_api_key_cloudinary
+VITE_API_SECRET_CLOUDINARY=your_api_secret_cloudinary
+VITE_CLOUDINARY_BASE=https://res.cloudinary.com/sample/image/upload/
 
-The newsletter subscription feature requires your own [EmailJS](https://www.emailjs.com/) credentials.
-
-### Step 1 — Create `frontend/flexifile/.env`
-
-```env
-VITE_EMAIL_JS_PUBLIC_KEY=your_public_key
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_BACKEND_BASEURL=your_deploy_backend_url/api
+VITE_BACKEND_DEPLOY_BASEURL=your_deploy_backend_url/api
+VITE_BACKEND_LOCAL_BASEURL=http://localhost:8001/api
 ```
 
-### Step 2 — Verify `src/hooks/emailJS.js`
-
-```js
-// Line 4 — init
-emailjs.init(import.meta.env.VITE_EMAIL_JS_PUBLIC_KEY);
-
-// Line 15 — send
-await emailjs.send(
-  import.meta.env.VITE_EMAILJS_SERVICE_ID,
-  import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-  emailParams
-);
-```
-
-> ⚠️ **Vite env rules:** Variables must start with `VITE_` and be accessed via `import.meta.env`. Restart the dev server after editing `.env`.
+> The frontend runs on `http://localhost:3000`.
+> Ensure this matches the CLIENT_URL value in the backend .env file to prevent CORS issues.
 
 <p align="center">
   <sub>← <a href="../README.md">Back to README</a> · <a href="FORMATS.md">📋 View Supported Formats</a></sub>

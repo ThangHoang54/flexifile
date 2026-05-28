@@ -162,12 +162,10 @@ export const useConversionJob = () => {
             // Transmit the payload
             const response = await processConversion(file, category, targetFormat);
             
-            // Process the new GlobalSuccessResponse shape
-            // Extract the download_url provided by the backend
+            // Extract the download_url 
             const backendDownloadPath = response.data?.download_url;
             
-            // Append it to your base URL if it is a relative path
-            const baseUrl = import.meta.env.VITE_BACKEND_LOCAL_BASEURL || 'http://localhost:8001';
+            const baseUrl = import.meta.env.VITE_BACKEND_DEPLOY_BASEURL || import.meta.env.VITE_BACKEND_LOCAL_BASEURL || 'http://localhost:8001';
             const fullDownloadUrl = backendDownloadPath.startsWith('http') 
                 ? backendDownloadPath 
                 : `${baseUrl}${backendDownloadPath}`;

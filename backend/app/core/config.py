@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     FILE_TTL_MINUTES: int = 30
     CONVERSION_TIMEOUT_SECONDS: int = 120
 
+    EMAILJS_SERVICE_ID: str
+    EMAILJS_TEMPLATE_ID: str
+    EMAIL_JS_PUBLIC_KEY: str
+
     @field_validator("ALLOWED_ORIGINS", mode="before")
     def parse_allowed_origins(cls, value: str | list[str]) -> list[str]:
         if isinstance(value, list):

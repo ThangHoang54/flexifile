@@ -4,6 +4,8 @@ uvicorn>=0.29.0                # ASGI server for running FastAPI
 gunicorn>=21.2.0               # Production WSGI/ASGI process manager
 pydantic>=2.6.0                # Data validation and type management
 pydantic-settings>=2.1.0       # Manage environment settings with Pydantic
+email-validator>=2.1.1         # Pydantic EmailStr validation
+httpx>=0.27.0                  # Async HTTP requests (EmailJS)
 
 # --- File upload & response handling ---
 python-multipart>=0.0.9        # Handle multipart file uploads in FastAPI

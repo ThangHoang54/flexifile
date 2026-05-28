@@ -1,6 +1,6 @@
 from __future__ import annotations
 from enum import Enum
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, EmailStr
 from typing import TypeVar, Generic
 
 # Create a generic type variable
@@ -64,3 +64,6 @@ class SupportedFormatsResponse(BaseModel):
 class StatsResponse(BaseModel):
     total_conversions: int
     by_category: dict[str, int]
+
+class SubscribeRequest(BaseModel):
+    email: EmailStr
