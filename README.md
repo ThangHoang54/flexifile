@@ -100,8 +100,7 @@ See the full guide → [docs/SETUP.md](docs/SETUP.md)
 ```
 FlexiFile/
 ├── backend/              # FastAPI app & conversion logic
-├── frontend/
-│   └── flexifile/        # React + Tailwind CSS frontend
+├── frontend/             # React + Tailwind CSS frontend
 ├── docs/
 │   ├── FORMATS.md        # All supported formats & paths
 │   └── SETUP.md          # Installation & configuration

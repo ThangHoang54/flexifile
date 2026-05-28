@@ -38,12 +38,13 @@ python -m venv venv (`macOS`: python3 -m venv venv) # Create and activate a virt
 pip install -r .\requirements.txt (`macOS`: pip install -r requirements.txt)  # Install Python dependencies
 playwright install
 python .\main.py
+deactivate # Close virtual environment
 ```
 
 ### 3️⃣ Frontend (React + Tailwind)
 
 ```bash
-cd frontend/flexifile
+cd frontend
 npm install
 npm run dev
 ```
