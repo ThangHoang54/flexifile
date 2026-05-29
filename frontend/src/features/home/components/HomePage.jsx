@@ -2,7 +2,7 @@ import React from 'react'
 
 import Hero from './Hero';
 import Partners from './Partners';
-import Testinonial from './Testimonial';
+import Testimonial from './Testimonial';
 import Features from './Features';
 
 // import { useIntersectionObserver } from '../../../shared/hooks/useIntersectionObserver';
@@ -15,7 +15,7 @@ const HomePage = () => {
         <Hero />
         <Features />
         {/* 
-        <Testinonial hasAnimated={hasAnimated}/>
+        <Testimonial hasAnimated={hasAnimated}/>
         <Partners hasAnimated={hasAnimated} /> 
         */}
         </>

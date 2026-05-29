@@ -9,7 +9,7 @@ export const useScrollToTop = () => {
         document.documentElement.style.scrollBehavior = 'smooth';
 
         const handleScroll = () => {
-            setShowScrollTop(window.screenY > 400)
+            setShowScrollTop(window.scrollY > 400)
         };
 
         window.addEventListener('scroll', handleScroll);

@@ -1,4 +1,4 @@
-# FlexiFile Backnd API Endpoints
+# FlexiFile Backend API Endpoints
 
 <p>
   <img src="https://img.shields.io/badge/Base-/api/v1-22c55e?style=flat-square"/>

@@ -1,7 +1,8 @@
 import httpx
 import logging
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 
+from app.core.exceptions import BaseAppException
 from app.core.config import settings
 from app.presentation.schemas.conversion import GlobalSuccessResponse, SubscribeRequest
 
@@ -35,16 +36,16 @@ async def subscribe_user(request: SubscribeRequest):
             
         if response.status_code != 200:
             log.error(f"EmailJS API Error: {response.text}")
-            raise HTTPException(
-                status_code=500, 
-                detail="Failed to dispatch welcome email via provider."
+            raise BaseAppException(
+                error_code="CONVERSION_FAILED",
+                message="Failed to dispatch welcome email via provider."
             )
 
     except httpx.RequestError as exc:
         log.error(f"Network error while connecting to EmailJS: {exc}")
-        raise HTTPException(
-            status_code=503, 
-            detail="Service unavailable. Could not connect to the email server. Please check your internet connection."
+        raise BaseAppException(
+            error_code="STORAGE_ERROR",
+            message="Service unavailable. Could not connect to the email server. Please check your internet connection."
         )
 
     return GlobalSuccessResponse(

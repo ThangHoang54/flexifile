@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 export const useIntersectionObserver = () => {
     const [hasAnimated, setHasAnimated] = useState({});
+    const observerRef = useRef(null);
 
     useEffect(() => {
-        const observer = new IntersectionObserver(
+        observerRef.current = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
                     // Only animate if its hasn't been animate before
@@ -12,17 +13,20 @@ export const useIntersectionObserver = () => {
                         setHasAnimated(prev => ({
                             ...prev,
                             [entry.target.id]: true
-                        }))
+                        }));
+                        observerRef.current.unobserve(entry.target);
                     }
                 });
             },
             { threshold: 0.1 }
         );
-        document.querySelectorAll('[id]').forEach((el) => observer.observe(el));
+        document.querySelectorAll('[id]').forEach((el) => observerRef.current.observe(el));
 
         return () => {
-            observer.disconnect();
+            if (observerRef.current) {
+                observerRef.current.disconnect();
+            }
         };
-    }, [hasAnimated]);
+    }, []);
     return hasAnimated;
 };

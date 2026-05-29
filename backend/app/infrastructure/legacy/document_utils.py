@@ -210,7 +210,7 @@ async def convert_epub_to_pdf(input_path: Path, output_path: Path) -> None: # ch
         os.remove(temp_html)
         return content
 
-    await _run_pandoc(...)
+    await _run_pandoc(input_path, Path(temp_html), "epub", "html", extra_args=["--standalone"])
     html_content = await asyncio.to_thread(_read_and_clean)
     await _run_playwright(html_content, output_path)
 
