@@ -45,8 +45,9 @@ src/
 │
 └── features/                # Domain-Specific Feature Modules
 |   ├── home/                # Landing page hero sections and marketing
-|   ├── help/                # Contact forms, EmailJS integration, FAQ lists
-|   ├── discover/            # SEO articles about formats (Document, Image)
+|   ├── help/                
+|   ├── legal/               # Privacy / Terms / Security page
+|   ├── discover/            # SEO articles about formats 
 |   │   └── index.js         # Public interface for discover pages
 │   └── convert/                # Feature: File Conversion Engine
 │       ├── api/                # Tier 3: Network clients (conversionClient.js)
