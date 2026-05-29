@@ -1,50 +1,50 @@
-# 🏗️ Backend Architecture
+# FlexiFile Backend Architecture
 
 <p>
   <img src="https://img.shields.io/badge/Framework-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/>
   <img src="https://img.shields.io/badge/Language-Python%203.10+-3776ab?style=flat-square&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Pattern-Layered-6366f1?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Pattern-N--Tier%20Monolith-6366f1?style=flat-square"/>
 </p>
 
 > **Scope:** This document covers the `backend/` folder only.
 
----
-
 ## 🧭 Overview
 
-The backend follows a **layered architecture** with one-way dependencies:
+The backend is built as an **N-Tier Monolith**, ensuring a strict separation of concerns across layers. Dependencies flow strictly downwards; a lower tier cannot import from a higher tier.
 
-```
-API (FastAPI routes)
+```text
+Tier 1: Presentation (API Routes, Request/Response Schemas, Middleware)
    ↓
-Services (conversion + storage)
+Tier 2: Business Logic (Conversion Manager, Application State/Stats)
    ↓
-Core (config, logging, stats, exceptions)
+Tier 3: Infrastructure & Data (File Storage, External CLI Tools, OS Libraries)
 ```
 
-Key rules:
-- Routes never call conversion libraries directly.
-- Converters never import from `app.api`.
-- Settings are read from `app.core.config.settings`.
-
----
-
-## 📁 Folder Layout (Actual)
+## 📁 Folder Layout (N-Tier)
 
 ```
 backend/
 ├── main.py
 ├── app/
-│   ├── api/
-│   │   ├── routes/          # document/image/media/archive/data + health + download
-│   │   └── dependencies/    # request guards (size, etc.)
-│   ├── core/                # config, constants, logging, lifespan, stats
-│   ├── schemas/             # Pydantic request/response models
-│   ├── services/
-│   │   ├── converters/      # converter wrappers (BaseConverter + LegacyModuleConverter)
-│   │   ├── legacy/          # legacy conversion functions (convert_*_to_*)
-│   │   └── storage/         # upload/output handling + cleanup
-│   └── utils/               # shared helpers (MIME, extensions)
+│   ├── presentation/        # Tier 1: Presentation
+│   │   ├── api/             # FastAPI routers (document, image, etc.)
+│   │   ├── dependencies/    # FastAPI request guards (auth, size limits)
+│   │   └── schemas/         # Pydantic request/response models
+│   │
+│   ├── business/            # Tier 2: Business Logic
+│   │   ├── managers/        # Job orchestration & business rules
+│   │   └── stats.py         # Application metrics & counters
+│   │
+│   ├── infrastructure/      # Tier 3: Infrastructure & Data
+│   │   ├── storage/         # File I/O, directory management, cleanup
+│   │   ├── converters/      # 3rd-party integration & legacy bridges
+│   │   └── legacy/          # Legacy conversion modules (convert_*_to_*)
+│   │
+│   └── core/                # Cross-Cutting Concerns
+│       ├── config.py        # Environment variables & settings
+│       ├── exceptions.py    # Global error definitions
+│       ├── logging.py       # Logger configuration
+│       └── lifespan.py      # App startup/shutdown events
 ├── docs/
 │   └── ARCHITECTURE.md
 └── tests/
@@ -52,81 +52,17 @@ backend/
     └── integration/
 ```
 
----
-
 ## 🔁 Request Flow (Convert)
 
-1. **Route** (`app/api/routes/*.py`) validates input and format pair.
-2. **Storage** (`app/services/storage/file_store.py`) saves upload to `storage/uploads/{job_id}`.
-3. **Converter** (`app/services/converters/*`) runs conversion with a timeout.
-4. **Stats** (`app/core/stats.py`) increments counters.
-5. **Download** (`app/api/routes/download.py`) serves `storage/outputs/{job_id}`.
+1. **Presentation Tier**: (`app/presentation/api/*.py`) Receives the multipart form data, validates the payload using Pydantic schemas, and hands the data off to the Business Tier.
 
----
+2. **Business Tier**: (`app/business/managers/conversion_manager.py`) Manages the conversion lifecycle. It requests the Infrastructure tier to save the file, triggers the conversion, enforces timeouts, and updates metrics.
 
-## 🧩 Conversion Design (Legacy Bridge)
+3. **Infrastructure Tier**: - `storage/file_store.py` saves the upload to `storage/uploads/{job_id}`.
+- - `converter_adapter.py` locates the correct legacy function, enforces strict timeouts, and executes the OS-level conversion tool.
 
-Conversion logic still lives in **legacy modules**:
-
-```
-app/services/legacy/document_utils.py
-app/services/legacy/img_utils.py
-app/services/legacy/media_utils.py
-app/services/legacy/archive_utils.py
-app/services/legacy/data_utils.py
-```
-
-`LegacyModuleConverter` introspects async functions named:
-
-```
-convert_<source>_to_<target>
-```
-
-It builds `supported_targets` automatically and routes requests to the right function.  
-Domain wrappers (`DocumentConverter`, `ImageConverter`, …) simply attach the legacy module.
-
----
-
-## 🗄️ Storage & Cleanup
-
-- **Uploads:** `storage/uploads/{job_id}/original.ext`
-- **Outputs:** `storage/outputs/{job_id}/output.<target>`
-- Cleanup runs in `app/core/lifespan.py` via `app/services/storage/cleanup.py`.
-- TTL is controlled by `FILE_TTL_MINUTES`.
-
----
-
-## ⚙️ Configuration (Core)
-
-All env settings are defined in `app/core/config.py` via `pydantic-settings`.  
-Common ones:
-`APP_NAME`, `APP_VERSION`, `DEBUG`, `HOST`, `PORT`, `ALLOWED_ORIGINS`,
-`UPLOAD_DIR`, `OUTPUT_DIR`, `MAX_FILE_SIZE_MB`, `FILE_TTL_MINUTES`,
-`CONVERSION_TIMEOUT_SECONDS`.
-
----
-
-## 📡 API Surface
-
-| Method | Path | Notes |
-|--------|------|-------|
-| `GET` | `/api/v1/health` | Liveness |
-| `GET` | `/api/v1/stats` | In-memory counters |
-| `GET` | `/api/v1/formats/{category}` | Supported formats |
-| `POST` | `/api/v1/convert/{category}` | Conversion entrypoint |
-| `GET` | `/api/v1/download/{job_id}` | Download output |
-
----
-
-## ➕ Add a New Conversion
-
-1. Add a function in the legacy module:
-   `convert_<source>_to_<target>(...)`
-2. No changes to `supported_targets` needed — it’s auto-built.
-3. If it’s a new **category**, add a new route and converter wrapper.
-
----
+4. **Response**: The Presentation Tier wraps the Business tier's result in a `GlobalSuccessResponse` and serves it to the client. If an error occurs anywhere, the Global Exception Handler in `main.py` intercepts it and formats a standard API error.
 
 <p align="center">
   <sub>← <a href="../README.md">Back to Backend README</a></sub>
-</p>
+</p>`

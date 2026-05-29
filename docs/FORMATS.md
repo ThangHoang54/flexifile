@@ -8,8 +8,6 @@
 
 FlexiFile supports **73 formats** across **163 conversion paths**, powered entirely by free, open-source Python libraries.
 
----
-
 ## 📄 Documents
 
 <p>
@@ -34,8 +32,6 @@ FlexiFile supports **73 formats** across **163 conversion paths**, powered entir
 | `.mobi`    | `.pdf` · `.epub`               |
 | `.pptx`    | `.pdf`                         |
 | `.mdx`     | `.html` · `.pdf`               |
-
----
 
 ## 🖼️ Images
 
@@ -63,8 +59,6 @@ FlexiFile supports **73 formats** across **163 conversion paths**, powered entir
 | `.raw` · `.cr2` · `.nef` · `.arw` · `.raf` · `.orf` · `.rw2` · `.pef` · `.dng` | `.tiff` · `.jpg` |
 | `.exr` | `.jpg` · `.png` · `.tiff` |
 | `.tga` | `.jpg` · `.png` |
-
----
 
 ## 🎬 Media (Audio + Video)
 
@@ -108,8 +102,6 @@ FlexiFile supports **73 formats** across **163 conversion paths**, powered entir
 | `.m2ts` / `.ts` | `.mp4` · `.mkv` |
 | `.gif` | `.mp4` |
 
----
-
 ## 🗜️ Archives
 
 <p>
@@ -134,8 +126,6 @@ FlexiFile supports **73 formats** across **163 conversion paths**, powered entir
 | `.7z`       | `.zip` · `.tar`                   |
 | `.rar`      | `.zip` · `.tar`                   |
 
----
-
 ## 📊 Data
 
 <p>
@@ -158,8 +148,6 @@ FlexiFile supports **73 formats** across **163 conversion paths**, powered entir
 | `.ndjson`         | `.json` · `.csv`                           |
 | `.tsv`            | `.csv` · `.json`                           |
 | `.feather`        | `.csv` · `.parquet`                        |
-
----
 
 <p align="center">
   <strong>73 formats · 163 conversion paths · 0 paid APIs</strong><br/>

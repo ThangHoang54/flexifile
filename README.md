@@ -25,7 +25,6 @@
   <a href="CITATION.md">📖 Cite This Project</a>
 </p>
 
----
 
 ## 🧭 Overview
 
@@ -40,8 +39,6 @@ FlexiFile is a transparent, open-source alternative to paywalled file converters
 | 📊 Data       | 10      | 24               |
 | **Total**     | **73**  | **163**          |
 
----
-
 ## ✨ Features
 
 | | |
@@ -53,13 +50,11 @@ FlexiFile is a transparent, open-source alternative to paywalled file converters
 | 🐳 **Self-hostable** | Docker or manual setup in minutes |
 | ⚡ **Fast conversions** | Powered by battle-tested open-source libraries |
 
----
-
 ## 🛠️ Tech Stack
 
 <p align="center">
   <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=react,tailwind,python,fastapi,docker" alt="React, Tailwind, Python, FastAPI, Docker"/>
+    <img src="https://skillicons.dev/icons?i=react,tailwind,js,python,fastapi,docker"/>
   </a>
 </p>
 
@@ -69,8 +64,6 @@ FlexiFile is a transparent, open-source alternative to paywalled file converters
 | ⚙️ Backend    | Python + FastAPI                     |
 | 🔄 Conversion | 100% free, open-source libraries     |
 | 🚀 Deploy     | Vercel (frontend) · Render (backend) |
-
----
 
 ## 🚀 Quick Start
 
@@ -92,8 +85,6 @@ docker compose up --build
 
 See the full guide → [docs/SETUP.md](docs/SETUP.md)
 
----
-
 ## 🎯 How to Use
 
 ```
@@ -104,23 +95,18 @@ See the full guide → [docs/SETUP.md](docs/SETUP.md)
 5. 📥  Done   →  download the converted file instantly
 ```
 
----
-
 ## 📁 Project Structure
 
 ```
 FlexiFile/
 ├── backend/              # FastAPI app & conversion logic
-├── frontend/
-│   └── flexifile/        # React + Tailwind CSS frontend
+├── frontend/             # React + Tailwind CSS frontend
 ├── docs/
 │   ├── FORMATS.md        # All supported formats & paths
 │   └── SETUP.md          # Installation & configuration
 ├── docker-compose.yml    # Container orchestration
 └── render.yaml           # Render deployment config
 ```
-
----
 
 ## 📚 Documentation
 
@@ -129,8 +115,6 @@ FlexiFile/
 | [📋 `FORMATS.md`](docs/FORMATS.md) | All 73 formats, 163 conversion paths, and library references |
 | [🛠️ `SETUP.md`](docs/SETUP.md) | Docker setup, manual install, and EmailJS configuration |
 | [📖 `CITATION.md`](CITATION.md) | How to cite FlexiFile (APA, BibTeX, IEEE, Chicago) |
-
----
 
 ## 👨‍💻 Author
 
@@ -143,8 +127,6 @@ FlexiFile/
     <img src="https://img.shields.io/badge/LinkedIn-Hoang%20Minh%20Thang-0077b5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
   </a>
 </p>
-
----
 
 ## 📄 License
 
