@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/flexifile/public/FlexiFile-Logo.png" alt="FlexiFile Logo" width="200"/>
+  <img src="frontend/public/FlexiFile-Logo.png" alt="FlexiFile Logo" width="200"/>
 </p>
 
 <h1 align="center">FlexiFile</h1>
