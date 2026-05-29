@@ -25,7 +25,8 @@ class Settings(BaseSettings):
 
     EMAILJS_SERVICE_ID: str
     EMAILJS_TEMPLATE_ID: str
-    EMAIL_JS_PUBLIC_KEY: str
+    EMAILJS_PUBLIC_KEY: str
+    EMAILJS_PRIVATE_KEY: str
 
     @field_validator("ALLOWED_ORIGINS", mode="before")
     def parse_allowed_origins(cls, value: str | list[str]) -> list[str]:

@@ -10,7 +10,7 @@ export const faqs = [
     {
         icon: "CloudUpload",
         question: "How do I convert my file?",
-        answer: "It's a simple 3-step process: 1. Upload on the Convert page. 2. Select your output format. 3. Click Convert.",
+        answer: "It's a simple 3-step process: Upload on the Convert page -> Select your output format -> Click Convert.",
         category: "Conversion",
     },
     {

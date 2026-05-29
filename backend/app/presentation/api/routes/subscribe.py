@@ -21,7 +21,8 @@ async def subscribe_user(request: SubscribeRequest):
     payload = {
         "service_id": settings.EMAILJS_SERVICE_ID,
         "template_id": settings.EMAILJS_TEMPLATE_ID,
-        "user_id": settings.EMAIL_JS_PUBLIC_KEY,
+        "user_id": settings.EMAILJS_PUBLIC_KEY,
+        "accessToken": settings.EMAILJS_PRIVATE_KEY,
         "template_params": {
             "to_name": "Valued User",
             "to_email": request.email,

@@ -48,7 +48,8 @@ GUNICORN_MAX_REQUESTS=200
 
 EMAILJS_SERVICE_ID=your_emailjs_service_id
 EMAILJS_TEMPLATE_ID=your_emailjs_template_id
-EMAIL_JS_PUBLIC_KEY=your_emailjs_public_key
+EMAILJS_PUBLIC_KEY=your_emailjs_public_key
+EMAILJS_PRIVATE_KEY=your_private_key_here
 ```
 
 Start the backend development server:

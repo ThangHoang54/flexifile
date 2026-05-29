@@ -138,12 +138,11 @@ const HelpPage = () => {
             <div className="max-w-2xl mx-auto relative z-10">
                 <h2 className="text-3xl font-bold mb-3 text-slate-900">Still need help?</h2>
                 <p className="text-slate-600 mb-8 text-lg">
-                We're here to assist you — reach out to our team on social media or send us a direct message.
+                We're here to assist you, please reach out to our team on social media or send us a direct message.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                {/* Corrected Buttons per requirements */}
                 <a
-                    href="https://facebook.com/your-page"
+                    href="#"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 bg-[#1877F2] hover:bg-[#166FE5] text-white font-semibold px-8 py-4 rounded-xl transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
@@ -152,7 +151,7 @@ const HelpPage = () => {
                     Message on Facebook
                 </a>
                 <Link 
-                    to="/contact" 
+                    to="#" 
                     className="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-8 py-4 rounded-xl transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
                 >
                     <Mail className="w-5 h-5" />
