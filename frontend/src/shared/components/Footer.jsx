@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Mail, Linkedin, Twitter, Instagram, Youtube, Github } from "lucide-react";
 import { motion } from "framer-motion";
 import { sendWelcomeEmail } from "../../core/api/emailClient"
+import { Link } from 'react-router-dom';
 
 function Footer() {
     const [email, setEmail] = useState("");
@@ -99,13 +100,13 @@ function Footer() {
                             <ul className="space-y-2">
                                 {["Home", "Convert", "Discover", "Help"].map((item) => (
                                     <li key={item}>
-                                        <a 
-                                            href={(item === "Home") ? "/" : `${item.toLowerCase()}`}
+                                        <Link 
+                                            to={(item === "Home") ? "/" : `/${item.toLowerCase()}`}
                                             className="text-xs text-gray-600 hover:text-black transition-colors font-medium flex items-center gap-2 group"
                                         >
                                             <span className="w-0 h-0.5 bg-black group-hover:w-3 transition-all duration-300"></span>
                                             {item}
-                                        </a>
+                                        </Link>
                                     </li>
                                 ))}
                             </ul>
@@ -114,15 +115,15 @@ function Footer() {
                         <div>
                             <h4 className="text-xs font-semibold text-black mb-3 uppercase tracking-wider">Support</h4>
                             <ul className="space-y-2">
-                                {["Documentation", "FAQ", "Contact", "Status"].map((item) => (
+                                {["Documentation", "Status"].map((item) => (
                                     <li key={item}>
-                                        <a 
-                                            href="#" 
+                                        <Link
+                                            to={`/${item.toLowerCase()}`}
                                             className="text-xs text-gray-600 hover:text-black transition-colors font-medium flex items-center gap-2 group"
                                         >
                                             <span className="w-0 h-0.5 bg-black group-hover:w-3 transition-all duration-300"></span>
                                             {item}
-                                        </a>
+                                        </Link>
                                     </li>
                                 ))}
                             </ul>
@@ -197,12 +198,12 @@ function Footer() {
                             {["Privacy", "Terms", "Security"].map((item, idx) => (
                                 <React.Fragment key={item}>
                                     {idx > 0 && <span className="text-gray-300">•</span>}
-                                    <a 
-                                        href="#" 
+                                    <Link 
+                                        to={`/${item.toLowerCase()}`}
                                         className="text-xs text-gray-600 hover:text-black transition-colors font-medium"
                                     >
                                         {item}
-                                    </a>
+                                    </Link>
                                 </React.Fragment>
                             ))}
                         </div>
