@@ -28,7 +28,7 @@
 
 ## 🧭 Overview
 
-FlexiFile is a transparent, open-source alternative to paywalled file converters. It runs entirely on free Python libraries and handles **73 formats** across **163 conversion paths** — covering documents, images, audio, video, archives, and structured data.
+FlexiFile is a transparent, open-source alternative to paywalled file converters. It runs entirely on free Python libraries and handles **73 formats** across **163 conversion paths**, covering documents, images, audio, video, archives, and structured data.
 
 | Category      | Formats | Conversion Paths |
 |---------------|:-------:|:----------------:|
@@ -98,7 +98,7 @@ See the full guide → [docs/SETUP.md](docs/SETUP.md)
 ## 📁 Project Structure
 
 ```
-FlexiFile/
+flexifile/
 ├── backend/              # FastAPI app & conversion logic
 ├── frontend/             # React + Tailwind CSS frontend
 ├── docs/
