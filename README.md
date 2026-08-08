@@ -5,7 +5,7 @@
 <h1 align="center">FlexiFile</h1>
 
 <p align="center">
-  <em>Free, open-source file conversion — no login, no watermarks.</em>
+  <em>Free, open-source file conversion - no login, no watermarks.</em>
 </p>
 
 <p align="center">
