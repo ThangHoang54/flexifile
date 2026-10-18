@@ -8,6 +8,11 @@ from .conversion import (
     FormatPath
 )
 
+from .chat import (
+    Message,
+    ChatRequest,
+)
+
 __all__ = [
     "ConversionStatus",
     "ConversionCategory",
@@ -15,5 +20,7 @@ __all__ = [
     "SupportedFormatsResponse",
     "StatsResponse",
     "GlobalSuccessResponse",
-    "FormatPath"
+    "FormatPath",
+    "Message",
+    "ChatRequest",
 ]

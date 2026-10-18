@@ -51,6 +51,7 @@ Failure:
 | `GET` | `/formats/{category}` | Lists supported conversion pairs | `GlobalSuccessResponse` |
 | `POST` | `/convert/{category}` | Initiates a file conversion job | `GlobalSuccessResponse` |
 | `GET` | `/download/{job_id}` | Retrieves the processed output file | `FileResponse` |
+| `POST` | `/chat` | Streams chatbot assistant responses | `text/event-stream` |
 
 Supported categories: `document`, `image`, `media`, `archive`, `data`.
 
@@ -71,6 +72,18 @@ Supported categories: `document`, `image`, `media`, `archive`, `data`.
 | `job_id` | string | Conversion job id |
 | `status` | enum | `completed` on success |
 | `download_url` | string | URL to retrieve the processed file |
+
+## 💬 Chat Request
+
+**Path:** `/chat`  
+**Body:** `application/json`
+
+| Field | Type | Notes |
+|-------|------|----------|
+| `messages` | list[object] | Array containing objects with `role` (string) and `content` (string) |
+
+**Response:** `text/event-stream`
+Returns an asynchronous stream of string tokens directly from the Groq API for real-time frontend rendering.
 
 ## ❗ Error Codes (Common)
 

@@ -49,5 +49,8 @@ openpyxl>=3.1.0                # Excel (XLSX) read/write
 lxml>=5.1.0                    # Fast XML and HTML parsing
 PyYAML>=6.0.1                  # YAML file parsing
 
+# --- AI ---
+groq>=0.40
+
 # --- Utility / internal ---
 python-dotenv>=1.0.0           # Load environment variables from .env files

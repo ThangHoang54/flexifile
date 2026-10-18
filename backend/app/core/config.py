@@ -8,7 +8,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     APP_NAME: str = "FlexiFile API"
     APP_VERSION: str = "1.0.0"
-    DEBUG: bool = False
+    DEBUG: bool = False # Set to True for development, False for production
     HOST: str = "0.0.0.0"
     PORT: int = 8001
 
@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     EMAILJS_TEMPLATE_ID: str
     EMAILJS_PUBLIC_KEY: str
     EMAILJS_PRIVATE_KEY: str
+
+    GROQ_API_KEY: str 
 
     @field_validator("ALLOWED_ORIGINS", mode="before")
     def parse_allowed_origins(cls, value: str | list[str]) -> list[str]:

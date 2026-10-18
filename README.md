@@ -47,6 +47,7 @@ FlexiFile is a transparent, open-source alternative to paywalled file converters
 | 🔒 **Privacy-first** | Files auto-deleted after 30 minutes |
 | 🚫 **Ad-free & no paywalls** | Fully free with no hidden restrictions |
 | 🌍 **73 formats supported** | Docs, images, audio, video, archives, data |
+| 🤖 **AI Assistant** | Built-in chatbot powered by Groq to help you navigate conversions |
 | 🐳 **Self-hostable** | Docker or manual setup in minutes |
 | ⚡ **Fast conversions** | Powered by battle-tested open-source libraries |
 
@@ -62,6 +63,7 @@ FlexiFile is a transparent, open-source alternative to paywalled file converters
 |---------------|--------------------------------------|
 | 🎨 Frontend   | React + Tailwind CSS                 |
 | ⚙️ Backend    | Python + FastAPI                     |
+| 🤖 AI Engine  | Groq API (llama3)                    |
 | 🔄 Conversion | 100% free, open-source libraries     |
 | 🚀 Deploy     | Vercel (frontend) · Render (backend) |
 

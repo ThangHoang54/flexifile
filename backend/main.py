@@ -9,7 +9,7 @@ from app.core.logging import configure_logging
 
 # Import Presentation Routes
 from app.presentation.api.routes import (
-    document, image, media, archive, data, download, health, stats, subscribe
+    document, image, media, archive, data, download, health, stats, subscribe, chat
 )
 from app.presentation.schemas.conversion import GlobalSuccessResponse
 configure_logging()
@@ -64,6 +64,7 @@ app.include_router(archive.router, prefix=API_PREFIX)
 app.include_router(data.router, prefix=API_PREFIX)
 app.include_router(download.router, prefix=API_PREFIX)
 app.include_router(subscribe.router, prefix=API_PREFIX)
+app.include_router(chat.router, prefix=API_PREFIX + "/chat")
 
 @app.get("/")
 async def root():
