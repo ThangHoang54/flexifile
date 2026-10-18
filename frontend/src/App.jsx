@@ -9,6 +9,8 @@ import PageLoader from './shared/components/PageLoader';
 import Navigation from './shared/components/Navigation';
 import Footer from './shared/components/Footer';
 
+import { ChatWidget } from './features/chat';
+
 import { HomePage } from './features/home';
 
 // Lazy load feature modules via their public index.js gateways
@@ -33,36 +35,38 @@ const App = () => {
 
   return (
     <div className="min-h-screen bg-white text-black">
-      <Navigation />
-      <ScrollToTop /> {/* resets scroll on every route change */}
+        <Navigation />
+        <ScrollToTop /> {/* resets scroll on every route change */}
 
-      <Suspense fallback={<PageLoader fullscreen text="Preparing FlexiFile..." />}>
-            <Routes>
+        <Suspense fallback={<PageLoader fullscreen text="Preparing FlexiFile..." />}>
+                <Routes>
 
-                <Route path="*" element={<NotFoundPage />} />
-                <Route path="/" element={<HomePage />} />
-                <Route path="/convert" element={<ConvertPage />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/convert" element={<ConvertPage />} />
 
-                <Route path="/discover" element={<DiscoverPage />}> {/* Nested Routes*/}
-                    <Route index element={<GeneralPage />} /> {/* Default */}
-                    <Route path="documents" element={<DocumentArticle />} />
-                    <Route path="images" element={<ImageArticle />} />
-                    <Route path="media" element={<MediaArticle />} />
-                    <Route path="archives" element={<ArchiveArticle />} />
-                    <Route path="data" element={<DataArticle />} />
-                </Route>
+                    <Route path="/discover" element={<DiscoverPage />}> {/* Nested Routes*/}
+                        <Route index element={<GeneralPage />} /> {/* Default */}
+                        <Route path="documents" element={<DocumentArticle />} />
+                        <Route path="images" element={<ImageArticle />} />
+                        <Route path="media" element={<MediaArticle />} />
+                        <Route path="archives" element={<ArchiveArticle />} />
+                        <Route path="data" element={<DataArticle />} />
+                    </Route>
 
-                <Route path="/help" element={<HelpPage />} />
+                    <Route path="/help" element={<HelpPage />} />
 
-                <Route path="/privacy" element={<PrivacyPage />} />
-                <Route path="/terms" element={<TermsPage />} />
-                <Route path="/security" element={<SecurityPage />} />
-            
-            </Routes>
-      </Suspense>
+                    <Route path="/privacy" element={<PrivacyPage />} />
+                    <Route path="/terms" element={<TermsPage />} />
+                    <Route path="/security" element={<SecurityPage />} />
+                
+                </Routes>
+        </Suspense>
 
-      <Analytics />
-      <Footer />
+        <ChatWidget />
+
+        <Analytics />
+        <Footer />
     </div>
   );
 };
