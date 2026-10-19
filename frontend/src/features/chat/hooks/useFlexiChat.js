@@ -1,16 +1,26 @@
 import { useState, useRef, useEffect } from 'react';
 import { chatClient } from '../api/chatClient';
 
+const getCurrentTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+const getInitialMessages = () => [
+    { 
+        role: 'assistant', 
+        content: 'Hi! I am Flexi. How can I help you today?',
+        timestamp: getCurrentTime()
+    }
+];
+
 export function useFlexiChat() {
     const [isOpen, setIsOpen] = useState(false);
-    const [messages, setMessages] = useState([
-        { role: 'assistant', content: 'Hi! I am Flexi. How can I help you today?' }
-    ]);
+    const [messages, setMessages] = useState(
+        getInitialMessages()
+    );
     const [isLoading, setIsLoading] = useState(false);
     
     const messagesEndRef = useRef(null);
 
-    // Auto-scroll to bottom of chat
+    // Auto-scroll to bottom when new messages are added or chat is opened
     useEffect(() => {
         if (isOpen) {
             messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -19,11 +29,17 @@ export function useFlexiChat() {
 
     const toggleChat = () => setIsOpen(!isOpen);
 
+    const resetChat = () => {
+        setMessages(getInitialMessages());
+    }
+
     const sendMessage = async (userText) => {
         if (!userText.trim()) return;
 
-        const currentMessages = [...messages, { role: 'user', content: userText }];
-        setMessages([...currentMessages, { role: 'assistant', content: '' }]);
+        const time = getCurrentTime();
+        const currentMessages = [...messages, { role: 'user', content: userText, timestamp: time }];
+
+        setMessages([...currentMessages, { role: 'assistant', content: '', timestamp: time }]);
         setIsLoading(true);
 
         try {
@@ -57,7 +73,8 @@ export function useFlexiChat() {
                 const updated = [...prev];
                 updated[updated.length - 1] = { 
                     role: 'assistant', 
-                    content: error.message || "Sorry, I lost connection to the server." 
+                    content: error.message || "Sorry, I lost connection to the server.",
+                    timestamp: getCurrentTime()
                 };
                 return updated;
             });
@@ -66,5 +83,5 @@ export function useFlexiChat() {
         }
     };
 
-    return { isOpen, toggleChat, messages, sendMessage, isLoading, messagesEndRef };
+    return { isOpen, toggleChat, resetChat, messages, sendMessage, isLoading, messagesEndRef };
 }
