@@ -38,12 +38,113 @@ const QUICK_PROMPTS = [
     },
     {
         label: 'File privacy & security',
-        prompt: 'Are my uploaded files private and automatically deleted after conversion?',
+        prompt: 'How does FlexiFile protect my file privacy and when are uploaded files deleted?',
         Icon: ShieldCheck,
         chipClass: 'bg-emerald-50/90 text-emerald-700 border-emerald-200/80 hover:bg-emerald-100/80',
         iconClass: 'text-emerald-600',
     },
 ];
+
+const parseInlineMarkdown = (text, isUser = false) => {
+    if (!text) return null;
+    // Match **bold**, `code`, or *italic*
+    const tokenRegex = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*)/g;
+    const parts = text.split(tokenRegex);
+
+    return parts.map((part, index) => {
+        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+            return (
+                <strong
+                    key={index}
+                    className={isUser ? 'font-bold text-white' : 'font-bold text-slate-900'}
+                >
+                    {part.slice(2, -2)}
+                </strong>
+            );
+        }
+        if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+            return (
+                <code
+                    key={index}
+                    className={
+                        isUser
+                            ? 'px-1.5 py-0.5 rounded bg-white/15 font-mono text-[11px] font-semibold text-white'
+                            : 'px-1.5 py-0.5 rounded-md bg-slate-100 border border-slate-200/80 font-mono text-[11px] font-semibold text-slate-800'
+                    }
+                >
+                    {part.slice(1, -1)}
+                </code>
+            );
+        }
+        if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+            return (
+                <em key={index} className="italic">
+                    {part.slice(1, -1)}
+                </em>
+            );
+        }
+        return part;
+    });
+};
+
+const renderFormattedMessage = (rawText, isUser = false) => {
+    if (!rawText) return null;
+    const cleanText = rawText.replace(/[–—;]/g, ' ');
+    const lines = cleanText.split('\n');
+
+    return (
+        <div className="space-y-1.5">
+            {lines.map((line, idx) => {
+                const trimmed = line.trim();
+                if (!trimmed) {
+                    return <div key={idx} className="h-1" />;
+                }
+
+                // Bullet list items (- item or * item)
+                const bulletMatch = trimmed.match(/^[-*•]\s+(.*)/);
+                if (bulletMatch) {
+                    return (
+                        <div key={idx} className="flex items-start gap-2 pl-1">
+                            <span
+                                className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${
+                                    isUser ? 'bg-white/70' : 'bg-emerald-500'
+                                }`}
+                            />
+                            <span className="flex-1 min-w-0">
+                                {parseInlineMarkdown(bulletMatch[1], isUser)}
+                            </span>
+                        </div>
+                    );
+                }
+
+                // Numbered list items (1. item)
+                const numMatch = trimmed.match(/^(\d+)\.\s+(.*)/);
+                if (numMatch) {
+                    return (
+                        <div key={idx} className="flex items-start gap-1.5 pl-0.5">
+                            <span
+                                className={`font-bold tabular-nums shrink-0 ${
+                                    isUser ? 'text-white/80' : 'text-emerald-600'
+                                }`}
+                            >
+                                {numMatch[1]}.
+                            </span>
+                            <span className="flex-1 min-w-0">
+                                {parseInlineMarkdown(numMatch[2], isUser)}
+                            </span>
+                        </div>
+                    );
+                }
+
+                return (
+                    <p key={idx} className="leading-relaxed">
+                        {parseInlineMarkdown(line, isUser)}
+                    </p>
+                );
+            })}
+        </div>
+    );
+};
 
 const BrandAvatar = ({ size = 'w-9 h-9 sm:w-10 sm:h-10', ring = true }) => (
     <div
@@ -77,7 +178,7 @@ const UserAvatar = ({ size = 'w-9 h-9 sm:w-10 sm:h-10' }) => {
 };
 
 const ChatWidget = () => {
-    const { isOpen, toggleChat, resetChat, messages, sendMessage, isLoading, messagesEndRef } = useFlexiChat();
+    const { isOpen, toggleChat, resetChat, messages, sendMessage, isLoading, isOffline, messagesEndRef } = useFlexiChat();
     const [input, setInput] = useState('');
     const inputRef = useRef(null);
     const containerRef = useRef(null);
@@ -147,19 +248,33 @@ const ChatWidget = () => {
                         <div className="flex items-center gap-3 min-w-0">
                             <div className="relative shrink-0">
                                 <BrandAvatar size="w-11 h-11" />
-                                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white" />
+                                <span
+                                    className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full ring-2 ring-white transition-colors ${
+                                        isOffline ? 'bg-red-500' : 'bg-emerald-500'
+                                    }`}
+                                />
                             </div>
                             <div className="min-w-0">
                                 <div className="flex items-center gap-1.5">
                                     <h3 className="font-extrabold text-slate-900 text-sm tracking-tight leading-tight truncate">
                                         Flexi Assistant
                                     </h3>
-                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200/80 text-[10px] font-bold text-emerald-700 leading-none">
+                                    <span
+                                        className={`inline-flex items-center px-1.5 py-0.5 rounded-md border text-[10px] font-bold leading-none transition-colors ${
+                                            isOffline
+                                                ? 'bg-red-50 border-red-200/90 text-red-600'
+                                                : 'bg-emerald-50 border-emerald-200/80 text-emerald-700'
+                                        }`}
+                                    >
                                         AI
                                     </span>
                                 </div>
-                                <p className="text-[11px] text-slate-500 font-medium truncate mt-0.5">
-                                    Instant format &amp; conversion help
+                                <p
+                                    className={`text-[11px] font-medium truncate mt-0.5 transition-colors ${
+                                        isOffline ? 'text-red-500' : 'text-slate-500'
+                                    }`}
+                                >
+                                    {isOffline ? 'Under maintenance · Reconnecting' : 'Instant format & conversion help'}
                                 </p>
                             </div>
                         </div>
@@ -191,7 +306,7 @@ const ChatWidget = () => {
                     <div className="flex-1 px-3.5 py-3.5 overflow-y-auto flex flex-col gap-3.5 overflow-x-hidden scrollbar-hide bg-slate-50/90">
                         {messages.map((msg, idx) => {
                             const isUser = msg.role === 'user';
-                            const cleanContent = msg.content ? msg.content.replace(/[–—;]/g, ' ') : '';
+                            const hasContent = Boolean(msg.content && msg.content.trim());
                             return (
                                 <div key={idx} className={`flex gap-2 animate-fade-in ${isUser ? 'flex-row-reverse' : 'flex-row'}`}>
                                     {/* Avatar */}
@@ -206,19 +321,23 @@ const ChatWidget = () => {
                                             <span className="text-[10px] text-slate-400 font-medium">{msg.timestamp}</span>
                                         </div>
                                         <div
-                                            className={`px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere] max-w-full ${
+                                            className={`px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed break-words [overflow-wrap:anywhere] max-w-full ${
                                                 isUser
                                                     ? 'bg-slate-900 text-white rounded-2xl rounded-br-xs shadow-2xs'
-                                                    : 'bg-white border border-slate-200/90 border-l-[3px] border-l-emerald-500 text-slate-800 rounded-2xl rounded-bl-xs shadow-2xs'
+                                                    : `bg-white border border-slate-200/90 border-l-[3px] ${
+                                                          msg.isError ? 'border-l-red-500' : 'border-l-emerald-500'
+                                                      } text-slate-800 rounded-2xl rounded-bl-xs shadow-2xs`
                                             }`}
                                         >
-                                            {cleanContent || (msg.role === 'assistant' && isLoading ? (
+                                            {hasContent ? (
+                                                renderFormattedMessage(msg.content, isUser)
+                                            ) : msg.role === 'assistant' && isLoading ? (
                                                 <div className="flex space-x-1.5 items-center h-4 px-1">
                                                     <div className="w-1.5 h-1.5 bg-blue-600 rounded-full animate-bounce" />
                                                     <div className="w-1.5 h-1.5 bg-purple-600 rounded-full animate-bounce" style={{ animationDelay: '0.15s' }} />
                                                     <div className="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce" style={{ animationDelay: '0.3s' }} />
                                                 </div>
-                                            ) : '')}
+                                            ) : null}
                                         </div>
                                     </div>
                                 </div>
@@ -304,7 +423,11 @@ const ChatWidget = () => {
                     <>
                         <div className="relative flex items-center justify-center">
                             <img src={AVATAR_SRC} alt="" className="w-9 h-9 object-contain" draggable={false} />
-                            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+                            <span
+                                className={`absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ring-2 ring-white transition-colors ${
+                                    isOffline ? 'bg-red-500' : 'bg-emerald-500'
+                                }`}
+                            />
                         </div>
                         <span className="hidden sm:inline text-xs font-bold tracking-tight text-slate-800 pr-0.5">
                             Ask Flexi
