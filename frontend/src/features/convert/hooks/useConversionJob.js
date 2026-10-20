@@ -10,10 +10,10 @@ const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
 
 // Helper to match the backend routing categories
 const getCategoryByExtension = (ext) => {
-    if (['pdf', 'docx', 'txt', 'md', 'html', 'odt','rtf', 'epub', 'mobi', 'pptx', 'mdx'].includes(ext)) return 'document';
-    if (['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'tiff', 'ico', 'svg', 'avif', 'psd', 'raw', 'cr2', 'nef', 'arw', 'raf'].includes(ext)) return 'image';
+    if (['pdf', 'docx', 'txt', 'md', 'html', 'odt', 'rtf', 'epub', 'mobi', 'pptx', 'mdx'].includes(ext)) return 'document';
+    if (['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'tiff', 'ico', 'svg', 'heic', 'avif', 'psd', 'exr', 'tga', 'raw', 'cr2', 'nef', 'arw', 'raf', 'orf', 'rw2', 'pef', 'dng'].includes(ext)) return 'image';
     if (['mp3', 'wav', 'ogg', 'flac', 'aac', 'm4a', 'wma', 'aiff', 'opus', 'wv', 'mp4', 'avi', 'mov', 'mkv', 'webm', 'wmv', 'flv', 'm2ts', 'ts'].includes(ext)) return 'media';
-    if (['zip', 'tar', 'tar.gz', 'tar.bz2', 'tar.xz', 'gz', 'bz2', '7z', 'rar'].includes(ext)) return 'archive';
+    if (['zip', 'tar', 'tar.gz', 'tar.bz2', 'tar.xz', 'gz', 'bz2', 'xz', '7z', 'rar'].includes(ext)) return 'archive';
     return 'data'; // Fallback for csv, json, yaml, etc.
 };
 export const useConversionJob = () => {
@@ -99,9 +99,9 @@ export const useConversionJob = () => {
 
         if (selectedFile.size > MAX_FILE_SIZE_BYTES) {
             setErrorContext({
-                error: "Payload Violation",
-                message: `File size overrides system boundaries. Maximum restriction cap is ${MAX_FILE_SIZE_MB}MB.`,
-                cause: "File Size Restriction exceeded."
+                error: "File Too Large",
+                message: `Your file exceeds the ${MAX_FILE_SIZE_MB} MB size limit. Please select a smaller file.`,
+                cause: `Maximum supported file size is ${MAX_FILE_SIZE_MB} MB.`
             });
             setJobStatus('FAILED');
             resetConversionState();
@@ -110,9 +110,9 @@ export const useConversionJob = () => {
 
         if (!supported.includes(ext)) {
             setErrorContext({
-                error: "Format Error",
-                message: `Unsupported extension classification: .${ext || "unknown"}`,
-                cause: "No compatible conversion path defined."
+                error: "Unsupported File Format",
+                message: `We don't support .${ext || "unknown"} files yet.`,
+                cause: "Please upload one of our 73 supported document, image, media, archive, or data formats."
             });
             setJobStatus('FAILED');
             resetConversionState();

@@ -1,40 +1,40 @@
 export const categories = ["All", "Conversion", "General", "Privacy", "Troubleshooting", "Contact"];
 
 export const quickLinks = [
-    { icon: "Book", title: "Documentation", desc: "Complete guides & tutorials" },
-    { icon: "Zap", title: "Quick Start", desc: "Get started in 2 minutes" },
-    { icon: "Settings2", title: "Advanced Features", desc: "Pro tips & tricks" },
+    { icon: "Book", title: "Format Encyclopedia", desc: "Explore all 73 supported file formats", to: "/discover" },
+    { icon: "Zap", title: "Quick Converter", desc: "Convert any file in 3 simple steps", to: "/convert" },
+    { icon: "ShieldCheck", title: "Security & Privacy", desc: "Learn about 30 minute automatic file purge", to: "/security" },
 ];
 
 export const faqs = [
     {
         icon: "CloudUpload",
         question: "How do I convert my file?",
-        answer: "It's a simple 3-step process: Upload on the Convert page -> Select your output format -> Click Convert.",
+        answer: "It is a simple 3 step process: Upload your file on the Convert page, select your desired output format, and click Convert File Now.",
         category: "Conversion",
     },
     {
         icon: "FileType",
         question: "Which file types are supported?",
-        answer: "We support over 70 formats across 5 major categories: Documents, Images, Media, Archives, and Data. We're always adding new formats based on user feedback!",
+        answer: "We support 73 file formats across 5 major categories (Documents, Images, Audio & Video, Archives, and Data) with 163 total conversion paths.",
         category: "General",
     },
     {
         icon: "ShieldCheck",
         question: "Is my file data secure?",
-        answer: "Yes, 100%. All files are encrypted during transfer and are permanently deleted from our servers 30 minutes after conversion. We never store or share your data.",
+        answer: "Yes, 100%. All files are encrypted during transfer and are permanently deleted from our servers 30 minutes after conversion. We never inspect or share your data.",
         category: "Privacy",
     },
     {
         icon: "AlertTriangle",
         question: "Why did my conversion fail?",
-        answer: "This is rare, but usually happens if the file is corrupted, password-protected, or has an invalid extension.",
+        answer: "This is rare, but usually happens if the file is corrupted, password protected, exceeds the 100 MB limit, or has an unsupported extension.",
         category: "Troubleshooting",
     },
     {
         icon: "Mail",
-        question: "How can I contact support?",
-        answer: "We're here to help! The best way to reach us is by emailing support@flexifile.com with any helpful details or error messages.",
+        question: "How can I get instant support?",
+        answer: "You can ask our built in Flexi Teammate assistant at the bottom right of any page for instant help, or reach out via our support channels.",
         category: "Contact",
     },
 ];

@@ -50,6 +50,8 @@ EMAILJS_SERVICE_ID=your_emailjs_service_id
 EMAILJS_TEMPLATE_ID=your_emailjs_template_id
 EMAILJS_PUBLIC_KEY=your_emailjs_public_key
 EMAILJS_PRIVATE_KEY=your_private_key_here
+
+GROQ_API_KEY=your_groq_key
 ```
 
 Start the backend development server:

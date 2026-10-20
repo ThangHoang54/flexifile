@@ -5,7 +5,7 @@
 <h1 align="center">FlexiFile</h1>
 
 <p align="center">
-  <em>Free, open-source file conversion — no login, no watermarks.</em>
+  <em>Free, open-source file conversion - no login, no watermarks.</em>
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 
 ## 🧭 Overview
 
-FlexiFile is a transparent, open-source alternative to paywalled file converters. It runs entirely on free Python libraries and handles **73 formats** across **163 conversion paths** — covering documents, images, audio, video, archives, and structured data.
+FlexiFile is a transparent, open-source alternative to paywalled file converters. It runs entirely on free Python libraries and handles **73 formats** across **163 conversion paths**, covering documents, images, audio, video, archives, and structured data.
 
 | Category      | Formats | Conversion Paths |
 |---------------|:-------:|:----------------:|
@@ -47,6 +47,7 @@ FlexiFile is a transparent, open-source alternative to paywalled file converters
 | 🔒 **Privacy-first** | Files auto-deleted after 30 minutes |
 | 🚫 **Ad-free & no paywalls** | Fully free with no hidden restrictions |
 | 🌍 **73 formats supported** | Docs, images, audio, video, archives, data |
+| 🤖 **AI Assistant** | Built-in chatbot powered by Groq to help you navigate conversions |
 | 🐳 **Self-hostable** | Docker or manual setup in minutes |
 | ⚡ **Fast conversions** | Powered by battle-tested open-source libraries |
 
@@ -62,6 +63,7 @@ FlexiFile is a transparent, open-source alternative to paywalled file converters
 |---------------|--------------------------------------|
 | 🎨 Frontend   | React + Tailwind CSS                 |
 | ⚙️ Backend    | Python + FastAPI                     |
+| 🤖 AI Engine  | Groq API (llama3)                    |
 | 🔄 Conversion | 100% free, open-source libraries     |
 | 🚀 Deploy     | Vercel (frontend) · Render (backend) |
 
@@ -98,7 +100,7 @@ See the full guide → [docs/SETUP.md](docs/SETUP.md)
 ## 📁 Project Structure
 
 ```
-FlexiFile/
+flexifile/
 ├── backend/              # FastAPI app & conversion logic
 ├── frontend/             # React + Tailwind CSS frontend
 ├── docs/
