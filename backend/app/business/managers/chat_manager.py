@@ -8,23 +8,23 @@ def _build_system_prompt() -> dict:
     
     docs = converter_adapter.get_supported_targets("document")
     images = converter_adapter.get_supported_targets("image")
-    audio = converter_adapter.get_supported_targets("audio")
-    video = converter_adapter.get_supported_targets("video")
+    media = converter_adapter.get_supported_targets("media")
     archive = converter_adapter.get_supported_targets("archive")
+    data = converter_adapter.get_supported_targets("data")
 
     prompt_content = f"""You are Flexi, the helpful, lovely AI assistant for FlexiFile.
     
     System Context:
-    - File Retention: {settings.FILE_TTL_MINUTES} minutes
+    - File Retention: Automatically deleted after {settings.FILE_TTL_MINUTES} minutes
     - Max Upload Size: {settings.MAX_FILE_SIZE_MB}MB
     - Supported Document Conversions: {docs}
     - Supported Image Conversions: {images}
-    - Supported Audio Conversions: {audio}
-    - Supported Video Conversions: {video}
+    - Supported Audio & Video (Media) Conversions: {media}
     - Supported Archive Conversions: {archive}
+    - Supported Data Conversions: {data}
     
     Rules:
-    1. Answer in the most concise, fiendishly clever way possible.
+    1. Answer in the most concise, friendly, and helpful way possible.
     2. If you do not know the answer, explicitly state: "I do not know." Do not guess.
     3. Base format recommendations only on the System Context.
     """
