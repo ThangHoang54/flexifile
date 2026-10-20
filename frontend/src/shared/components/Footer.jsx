@@ -1,8 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { Mail, Linkedin, Twitter, Instagram, Youtube, Github } from "lucide-react";
-import { motion } from "framer-motion";
-import { sendWelcomeEmail } from "../../core/api/emailClient"
+import { sendWelcomeEmail } from "../../core/api/emailClient";
 import { Link } from 'react-router-dom';
+
+const socialLinks = [
+    { IconComp: Twitter, label: "Twitter", url: "#" },
+    { IconComp: Linkedin, label: "LinkedIn", url: "https://www.linkedin.com/in/thanghoangm54" },
+    { IconComp: Github, label: "GitHub", url: "https://github.com/ThangHoang54" },
+    { IconComp: Youtube, label: "YouTube", url: "#" },
+    { IconComp: Instagram, label: "Instagram", url: "#" },
+];
 
 function Footer() {
     const [email, setEmail] = useState("");
@@ -19,14 +26,12 @@ function Footer() {
             return;
         }
         setStatus("loading");
-        
+
         try {
-            // Awaits the actual backend HTTP network response
             await sendWelcomeEmail(email);
             setStatus("success");
             setEmail("");
         } catch (err) {
-            // Logs the strictly formatted error from httpHelper
             console.error("Subscription failed:", err.message || err);
             setStatus("error");
         }
@@ -40,71 +45,65 @@ function Footer() {
     }, [status]);
 
     return (
-        <footer className="bg-gray-300 border-t border-gray-100 w-full">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-6"
-                >
-                    {/* Brand Section - Compact */}
+        <footer className="bg-slate-100/80 border-t border-slate-200/90 w-full">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-6">
+                    {/* Brand Section */}
                     <div className="md:col-span-4">
-                        <div className="flex items-center gap-2 mb-3">
-                            <div className="w-7 h-7 rounded-lg flex items-center justify-center shadow-md">
-                                <img 
-                                    src="/FlexiFile-Logo.png" 
-                                    alt="FlexiFile" 
+                        <div className="flex items-center gap-2.5 mb-2.5">
+                            <div className="w-8 h-8 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center shadow-2xs">
+                                <img
+                                    src="/FlexiFile-Logo.png"
+                                    alt="FlexiFile"
                                     className="w-6 h-6 object-contain rounded select-none pointer-events-none"
                                     aria-hidden="true"
                                 />
                             </div>
                             <div>
-                                <h3 className="text-lg font-bold text-black tracking-tight">FlexiFile</h3>
-                                <p className="text-[10px] text-gray-500 font-medium">Fast. Private. Free.</p>
+                                <h3 className="text-base font-extrabold text-slate-900 tracking-tight leading-none">FlexiFile</h3>
+                                <p className="text-[11px] text-slate-500 font-medium mt-0.5">Fast. Private. Free.</p>
                             </div>
                         </div>
 
-                        <p className="text-xs text-gray-600 leading-relaxed mb-4 max-w-sm">
-                            Convert documents, images, audio, video and archive instantly with complete privacy. 
+                        <p className="text-xs text-slate-600 leading-relaxed mb-3.5 max-w-sm">
+                            Convert documents, images, audio, video, archives, and structured data instantly with complete privacy.
                             No watermarks, no paywalls, no compromises.
                         </p>
 
-                        {/* Social Links - Compact with animations */}
-                        <div className="flex items-center gap-1.5">
-                            <span className="text-[10px] font-medium text-gray-500 mr-1">Follow us</span>
-                            {[
-                                { icon: Twitter, label: "Twitter", url: "#" },
-                                { icon: Linkedin, label: "LinkedIn", url: "https://www.linkedin.com/in/thanghoangm54" },
-                                { icon: Github, label: "GitHub", url: "https://github.com/ThangHoang54" },
-                                { icon: Youtube, label: "YouTube", url: "#" },
-                                { icon: Instagram, label: "Instagram", url: "#" },
-                            ].map(({ icon: Icon, label, url }) => (
-                                <a
-                                    key={label}
-                                    href={url}
-                                    target="_blank"
-                                    aria-label={`Follow on ${label}`}
-                                    className="w-7 h-7 rounded-lg bg-gray-200 border border-gray-300 hover:border-black hover:bg-black hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-110 hover:shadow-md group"
-                                >
-                                    <Icon className="w-3.5 h-3.5 text-gray-600 group-hover:text-white transition-colors" />
-                                </a>
-                            ))}
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="text-[11px] font-medium text-slate-500 mr-1">Follow us</span>
+                            {socialLinks.map((item) => {
+                                const SocialIcon = item.IconComp;
+                                return (
+                                    <a
+                                        key={item.label}
+                                        href={item.url}
+                                        target={item.url === "#" ? undefined : "_blank"}
+                                        rel={item.url === "#" ? undefined : "noopener noreferrer"}
+                                        onClick={(e) => {
+                                            if (item.url === "#") e.preventDefault();
+                                        }}
+                                        aria-label={`Follow on ${item.label}`}
+                                        className="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-slate-900 hover:bg-slate-900 flex items-center justify-center transition-colors duration-150 shadow-2xs group"
+                                    >
+                                        <SocialIcon className="w-3.5 h-3.5 text-slate-600 group-hover:text-white transition-colors" />
+                                    </a>
+                                );
+                            })}
                         </div>
                     </div>
 
-                    {/* Navigation - Compact with hover animations */}
+                    {/* Navigation Columns */}
                     <nav className="md:col-span-5 grid grid-cols-2 gap-6">
                         <div>
-                            <h4 className="text-xs font-semibold text-black mb-3 uppercase tracking-wider">Navigate</h4>
+                            <h4 className="text-xs font-bold text-slate-900 mb-2.5">Navigate</h4>
                             <ul className="space-y-2">
                                 {["Home", "Convert", "Discover", "Help"].map((item) => (
                                     <li key={item}>
-                                        <Link 
-                                            to={(item === "Home") ? "/" : `/${item.toLowerCase()}`}
-                                            className="text-xs text-gray-600 hover:text-black transition-colors font-medium flex items-center gap-2 group"
+                                        <Link
+                                            to={item === "Home" ? "/" : `/${item.toLowerCase()}`}
+                                            className="text-xs text-slate-600 hover:text-blue-600 transition-colors font-medium no-underline"
                                         >
-                                            <span className="w-0 h-0.5 bg-black group-hover:w-3 transition-all duration-300"></span>
                                             {item}
                                         </Link>
                                     </li>
@@ -113,16 +112,20 @@ function Footer() {
                         </div>
 
                         <div>
-                            <h4 className="text-xs font-semibold text-black mb-3 uppercase tracking-wider">Support</h4>
+                            <h4 className="text-xs font-bold text-slate-900 mb-2.5">Resources</h4>
                             <ul className="space-y-2">
-                                {["Documentation", "Status"].map((item) => (
-                                    <li key={item}>
+                                {[
+                                    { label: "Format Guides", to: "/discover" },
+                                    { label: "FAQ & Support", to: "/help" },
+                                    { label: "Privacy Policy", to: "/privacy" },
+                                    { label: "Security", to: "/security" }
+                                ].map((item) => (
+                                    <li key={item.label}>
                                         <Link
-                                            to={`/${item.toLowerCase()}`}
-                                            className="text-xs text-gray-600 hover:text-black transition-colors font-medium flex items-center gap-2 group"
+                                            to={item.to}
+                                            className="text-xs text-slate-600 hover:text-blue-600 transition-colors font-medium no-underline"
                                         >
-                                            <span className="w-0 h-0.5 bg-black group-hover:w-3 transition-all duration-300"></span>
-                                            {item}
+                                            {item.label}
                                         </Link>
                                     </li>
                                 ))}
@@ -130,83 +133,68 @@ function Footer() {
                         </div>
                     </nav>
 
-                    {/* Newsletter - Compact with enhanced styling */}
+                    {/* Newsletter Card */}
                     <div className="md:col-span-3">
-                        <div className="bg-gray-200 rounded-xl border border-gray-200 p-4 shadow-sm hover:shadow-md transition-shadow">
-                            <h4 className="text-sm font-semibold text-black mb-1.5">Stay Updated</h4>
-                            <p className="text-xs text-gray-600 mb-3">
-                                Get tips, updates, and exclusive features.
+                        <div className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs">
+                            <h4 className="text-sm font-bold text-slate-900 mb-1">Stay Updated</h4>
+                            <p className="text-xs text-slate-600 mb-2.5">
+                                Get tips, format updates, and new features.
                             </p>
 
-                            <div className="space-y-2">
-                                <div className="relative">
-                                    <input
-                                        id="footer-email"
-                                        type="email"
-                                        value={email}
-                                        onChange={(e) => { setEmail(e.target.value); setStatus(null); }}
-                                        placeholder="your@email.com"
-                                        className="w-full rounded-lg border border-gray-200 px-3 py-2 text-xs placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all"
-                                        aria-invalid={status === "error"}
-                                    />
-                                </div>
+                            <form onSubmit={handleSubscribe} className="space-y-2">
+                                <input
+                                    id="footer-email"
+                                    type="email"
+                                    value={email}
+                                    onChange={(e) => { setEmail(e.target.value); setStatus(null); }}
+                                    placeholder="your@email.com"
+                                    className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-blue-600 transition-colors"
+                                    aria-invalid={status === "error"}
+                                />
 
                                 <button
-                                    type="button"
-                                    onClick={handleSubscribe}
+                                    type="submit"
                                     disabled={status === "loading"}
-                                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-black px-3 py-2 text-xs font-semibold text-white hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md"
+                                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-600 transition-colors disabled:opacity-50 cursor-pointer"
                                     aria-label="Subscribe to newsletter"
                                 >
                                     <Mail className="w-3.5 h-3.5" />
                                     <span>{status === "loading" ? "Subscribing..." : "Subscribe"}</span>
                                 </button>
 
-                                <div className="min-h-[1rem]">
-                                    {status === "success" && (
-                                        <motion.p 
-                                            initial={{ opacity: 0, y: -10 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            className="text-[10px] text-green-600 font-medium"
-                                        >
-                                            ✓ Check your inbox for confirmation
-                                        </motion.p>
-                                    )}
-                                    {status === "error" && (
-                                        <motion.p 
-                                            initial={{ opacity: 0, y: -10 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            className="text-[10px] text-red-600 font-medium"
-                                        >
-                                            Please enter a valid email
-                                        </motion.p>
-                                    )}
-                                </div>
-                            </div>
+                                {status === "success" && (
+                                    <p className="text-[11px] text-emerald-600 font-medium">
+                                        ✓ Check your inbox for confirmation
+                                    </p>
+                                )}
+                                {status === "error" && (
+                                    <p className="text-[11px] text-red-600 font-medium">
+                                        Please enter a valid email address
+                                    </p>
+                                )}
+                            </form>
                         </div>
                     </div>
-                </motion.div>
+                </div>
 
-                {/* Bottom Bar - Compact */}
-                <div className="pt-4 border-t border-gray-100">
-                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <p className="text-xs text-gray-500">
-                            ©2025 - {new Date().getFullYear()} FlexiFile. All rights reserved. | Developed by Hoang Minh Thang
-                        </p>
+                {/* Bottom Bar */}
+                <div className="pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+                    <p className="text-xs text-slate-500 text-center sm:text-left">
+                        ©2025 to {new Date().getFullYear()} FlexiFile. All rights reserved. | Developed by Hoang Minh Thang
+                    </p>
 
-                        <div className="flex items-center gap-4">
-                            {["Privacy", "Terms", "Security"].map((item, idx) => (
-                                <React.Fragment key={item}>
-                                    {idx > 0 && <span className="text-gray-300">•</span>}
-                                    <Link 
-                                        to={`/${item.toLowerCase()}`}
-                                        className="text-xs text-gray-600 hover:text-black transition-colors font-medium"
-                                    >
-                                        {item}
-                                    </Link>
-                                </React.Fragment>
-                            ))}
-                        </div>
+                    <div className="flex items-center gap-4">
+                        {["Privacy", "Terms", "Security"].map((item, idx) => (
+                            <React.Fragment key={item}>
+                                {idx > 0 && <span className="text-slate-300">•</span>}
+                                <Link
+                                    to={`/${item.toLowerCase()}`}
+                                    className="text-xs text-slate-600 hover:text-slate-900 transition-colors font-medium no-underline"
+                                >
+                                    {item}
+                                </Link>
+                            </React.Fragment>
+                        ))}
                     </div>
                 </div>
             </div>

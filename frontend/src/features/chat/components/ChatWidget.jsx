@@ -87,6 +87,7 @@ const ChatWidget = () => {
 
     return (
         <div
+            ref={containerRef}
             style={THEME}
             className="fixed z-50 bottom-4 right-4 sm:bottom-8 sm:right-8 font-sans flex flex-col items-end gap-4"
         >
@@ -127,6 +128,7 @@ const ChatWidget = () => {
                     <div className="flex-1 px-4 py-4 overflow-y-auto flex flex-col gap-5 overflow-x-hidden scrollbar-hide bg-[radial-gradient(circle_at_top_right,rgba(11,143,209,0.07),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(124,192,0,0.07),transparent_55%)] bg-slate-50">
                         {messages.map((msg, idx) => {
                             const isUser = msg.role === 'user';
+                            const cleanContent = msg.content ? msg.content.replace(/[-–—;]/g, ' ') : '';
                             return (
                                 <div key={idx} className={`flex gap-2.5 animate-fade-in ${isUser ? 'flex-row-reverse' : 'flex-row'}`}>
                                     {/* Avatar */}
@@ -145,7 +147,7 @@ const ChatWidget = () => {
                                                 ? 'bg-gradient-to-br from-[var(--ff-blue)] to-[var(--ff-blue-dark)] text-white rounded-2xl rounded-br-sm shadow-[0_4px_12px_rgba(11,143,209,0.3)]'
                                                 : 'bg-white border border-gray-100 border-l-[3px] border-l-[var(--ff-green)] text-[var(--ff-charcoal)] rounded-2xl rounded-bl-sm shadow-sm'
                                         }`}>
-                                            {msg.content || (msg.role === 'assistant' && isLoading ? (
+                                            {cleanContent || (msg.role === 'assistant' && isLoading ? (
                                                 <div className="flex space-x-1.5 items-center h-5">
                                                     <div className="w-2 h-2 bg-[var(--ff-blue)] rounded-full animate-bounce"></div>
                                                     <div className="w-2 h-2 bg-[var(--ff-green)] rounded-full animate-bounce" style={{ animationDelay: '0.15s' }}></div>

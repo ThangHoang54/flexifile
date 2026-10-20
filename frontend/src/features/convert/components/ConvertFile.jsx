@@ -1,73 +1,166 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Upload, X, Download, ArrowRight, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+    Upload,
+    X,
+    Download,
+    ArrowRight,
+    CheckCircle2,
+    AlertCircle,
+    Loader2,
+    RotateCcw,
+    ShieldCheck,
+    Clock,
+    HardDrive
+} from 'lucide-react';
 import { useConversionJob } from '../hooks/useConversionJob';
 import { getFileExtension } from '../utils/getFileExtension';
 import { getFileIcon } from '../utils/getFileIcon';
 import { estimateConversionTime } from '../utils/estimateConversionTime';
 
 const DOWNLOAD_EXPIRY_SEC = 30 * 60; // 30 minutes
+const RING_LENGTH = 2 * Math.PI * 16;
+
+const formatFileSize = (bytes) => {
+    if (!bytes && bytes !== 0) return '';
+    if (bytes >= 1024 * 1024) {
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+    if (bytes >= 1024) {
+        return `${(bytes / 1024).toFixed(1)} KB`;
+    }
+    return `${bytes} B`;
+};
 
 const ConvertFile = () => {
     const {
-        file, mode, setMode, jobStatus, downloadUrl, errorDetails, dragActive, availableOptions, timeLeft,
-        fileInputRef, handleDrag, handleDrop, handleFileSelection, removeFile, handleSubmit, handleDownloadClick, MAX_FILE_SIZE_MB
+        file,
+        mode,
+        setMode,
+        jobStatus,
+        downloadUrl,
+        errorDetails,
+        dragActive,
+        availableOptions,
+        timeLeft,
+        fileInputRef,
+        handleDrag,
+        handleDrop,
+        handleFileSelection,
+        removeFile,
+        handleSubmit,
+        handleDownloadClick,
+        MAX_FILE_SIZE_MB
     } = useConversionJob();
 
-    const CurrentFileIcon = file ? getFileIcon(getFileExtension(file.name)) : Upload;
+    const fileExt = file ? getFileExtension(file.name) : '';
+    const CurrentFileIcon = file ? getFileIcon(fileExt) : Upload;
+
+    const isBusy = jobStatus === 'UPLOADING' || jobStatus === 'CONVERTING';
+    const isDone = jobStatus === 'COMPLETED' && downloadUrl && timeLeft > 0;
+
+    const currentStep = !file ? 1 : isDone ? 3 : mode ? 3 : 2;
+
+    const steps = [
+        { num: 1, label: 'Upload Your File', desc: 'Drag and drop or browse from your device' },
+        { num: 2, label: 'Choose Output Format', desc: 'Select from compatible target formats' },
+        { num: 3, label: 'Convert & Download', desc: 'Instant download link active for 30 mins' }
+    ];
 
     return (
-         <div className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white py-16 px-4">
-            <div className="max-w-4xl mx-auto">
-                <motion.div
-                    className="text-center mb-12"
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                >
-                    <div className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-full text-sm font-semibold mb-4">
-                        <Upload className="w-4 h-4" />
-                        <span>File Converter</span>
-                    </div>
-                    <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-                        Convert Your Files Instantly
+        <main className="screen-section bg-slate-50 py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center animate-fade-in">
+                {/* Left Column: Heading, 3-Step Guide & Privacy Guarantees */}
+                <div className="lg:col-span-5">
+                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
+                        Convert Your Files in Seconds
                     </h1>
-                    <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                        Drag and drop your file, choose your format, and convert in seconds.
-                        Fast, secure, and completely free.
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                        Drop your file, pick a target format, and download instantly: free, private, and watermark free.
                     </p>
-                </motion.div>
 
-                <motion.div
-                    className="bg-white rounded-3xl shadow-2xl border-2 border-slate-100 overflow-hidden"
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                >
-                    <div className="p-8 md:p-12">
-                        {/* Step 1: Upload File */}
-                        <div className="mb-8">
-                            <div className="flex items-center gap-3 mb-4">
-                                <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-sm">
-                                    1
+                    {/* 3-Step Progress Guide */}
+                    <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs mb-5 space-y-3.5">
+                        {steps.map((step) => {
+                            const isDoneStep = currentStep > step.num || isDone;
+                            const isCurrentStep = currentStep === step.num && !isDone;
+                            return (
+                                <div key={step.num} className="flex items-start gap-3.5">
+                                    <div
+                                        className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 transition-colors ${
+                                            isDoneStep
+                                                ? 'bg-emerald-600 text-white'
+                                                : isCurrentStep
+                                                ? 'bg-blue-600 text-white ring-4 ring-blue-600/15'
+                                                : 'bg-slate-100 text-slate-500 border border-slate-200'
+                                        }`}
+                                    >
+                                        {isDoneStep ? <CheckCircle2 className="w-4 h-4" /> : step.num}
+                                    </div>
+                                    <div>
+                                        <p className={`text-sm font-bold ${isCurrentStep || isDoneStep ? 'text-slate-900' : 'text-slate-500'}`}>
+                                            {step.label}
+                                        </p>
+                                        <p className="text-xs text-slate-500 mt-0.5">
+                                            {step.desc}
+                                        </p>
+                                    </div>
                                 </div>
-                                <h2 className="text-xl font-bold text-slate-900">Upload Your File</h2>
+                            );
+                        })}
+                    </div>
+
+                    {/* Privacy & File Size Guarantees */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 text-xs text-slate-600 font-medium">
+                        <div className="flex items-center gap-2.5 bg-white/80 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
+                            <HardDrive className="w-4 h-4 text-blue-600 shrink-0" />
+                            <span>Up to {MAX_FILE_SIZE_MB} MB per file</span>
+                        </div>
+                        <div className="flex items-center gap-2.5 bg-white/80 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
+                            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                            <span>Encrypted transfer & zero watermarks</span>
+                        </div>
+                        <div className="flex items-center gap-2.5 bg-white/80 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
+                            <Clock className="w-4 h-4 text-purple-600 shrink-0" />
+                            <span>Automatically deleted after 30 minutes</span>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Right Column: Interactive Converter Card */}
+                <div className="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+                    <div className="h-1.5 w-full bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-500" />
+
+                    <div className="p-5 sm:p-7">
+                        {/* Step 1: Dropzone or Selected File */}
+                        <div>
+                            <div className="flex items-center justify-between mb-3">
+                                <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                                    {file ? 'Selected File' : 'Upload a File'}
+                                </h2>
+                                {file && (
+                                    <button
+                                        type="button"
+                                        onClick={removeFile}
+                                        className="text-xs font-semibold text-slate-500 hover:text-red-600 transition-colors cursor-pointer"
+                                    >
+                                        Change file
+                                    </button>
+                                )}
                             </div>
 
                             {!file ? (
-                                <motion.div
-                                    className={`relative border-3 border-dashed rounded-2xl p-12 transition-all duration-300 cursor-pointer
-                                        ${dragActive
-                                            ? 'border-slate-900 bg-slate-50 scale-[1.02]'
-                                            : 'border-slate-300 hover:border-slate-400 hover:bg-slate-50'
-                                        }`}
+                                <div
+                                    className={`relative border-2 border-dashed rounded-2xl p-8 sm:p-10 transition-colors duration-150 cursor-pointer ${
+                                        dragActive
+                                            ? 'border-blue-600 bg-blue-50/50'
+                                            : 'border-slate-300 hover:border-blue-500 bg-slate-50/60 hover:bg-slate-50'
+                                    }`}
                                     onDragEnter={handleDrag}
                                     onDragLeave={handleDrag}
                                     onDragOver={handleDrag}
                                     onDrop={handleDrop}
                                     onClick={() => fileInputRef.current?.click()}
-                                    whileHover={{ scale: 1.01 }}
-                                    whileTap={{ scale: 0.99 }}
                                 >
                                     <input
                                         ref={fileInputRef}
@@ -81,268 +174,269 @@ const ConvertFile = () => {
                                     />
 
                                     <div className="text-center">
-                                        <motion.div
-                                            className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-slate-100 mb-4"
-                                            animate={dragActive ? { scale: [1, 1.1, 1] } : {}}
-                                            transition={{ duration: 0.3 }}
-                                        >
-                                            <Upload className="w-10 h-10 text-slate-600" />
-                                        </motion.div>
-
-                                        <p className="text-lg font-semibold text-slate-900 mb-2">
-                                            {dragActive ? "Drop your file here" : "Drag & drop your file"}
-                                        </p>
-                                        <p className="text-sm text-slate-500 mb-4">
-                                            or click to browse
-                                        </p>
-                                        <p className="text-xs text-slate-400">
-                                            Supports PDF, DOCX, TXT, MD, JPG, PNG and more
-                                        </p>
-                                    </div>
-                                </motion.div>
-                            ) : (
-                                <motion.div
-                                    className="bg-slate-50 rounded-2xl p-6 border-2 border-slate-200"
-                                    initial={{ opacity: 0, scale: 0.95 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    transition={{ duration: 0.3 }}
-                                >
-                                    <div className="flex items-start gap-4">
-                                        <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-white border-2 border-slate-200 flex items-center justify-center">
-                                            <CurrentFileIcon className="w-6 h-6 text-slate-600" />
+                                        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white border border-slate-200 shadow-2xs mb-3.5">
+                                            <Upload className="w-7 h-7 text-blue-600" />
                                         </div>
 
-                                        <div className="flex-grow min-w-0">
-                                            <p className="font-semibold text-slate-900 truncate">
+                                        <p className="text-base sm:text-lg font-bold text-slate-900 mb-1">
+                                            {dragActive ? "Drop your file here" : "Drag & drop your file here"}
+                                        </p>
+                                        <p className="text-xs sm:text-sm text-slate-500 mb-4">
+                                            or <span className="text-blue-600 font-semibold underline underline-offset-2">click to browse</span> from your device
+                                        </p>
+
+                                        <div className="inline-flex flex-wrap items-center justify-center gap-1.5 max-w-md mx-auto">
+                                            {['PDF', 'DOCX', 'PNG', 'HEIC', 'SVG', 'MP4', 'MP3', 'ZIP', 'RAR', 'CSV', 'JSON', 'XLSX'].map((ext) => (
+                                                <span
+                                                    key={ext}
+                                                    className="px-2 py-0.5 text-[11px] font-mono font-medium bg-white border border-slate-200/80 text-slate-600 rounded-md"
+                                                >
+                                                    .{ext.toLowerCase()}
+                                                </span>
+                                            ))}
+                                            <span className="px-2 py-0.5 text-[11px] font-semibold bg-slate-200/70 text-slate-700 rounded-md">
+                                                +61 more
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="bg-slate-50 rounded-xl p-4 border border-slate-200/90 flex items-center gap-3.5">
+                                    <div className="shrink-0 w-11 h-11 rounded-xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center">
+                                        <CurrentFileIcon className="w-5 h-5 text-blue-600" />
+                                    </div>
+
+                                    <div className="flex-1 min-w-0">
+                                        <div className="flex items-center gap-2">
+                                            <p className="font-bold text-slate-900 truncate text-sm sm:text-base">
                                                 {file.name}
                                             </p>
-                                            <p className="text-sm text-slate-500">
-                                                {(file.size / 1024).toFixed(2)} KB
-                                            </p>
+                                            {fileExt && (
+                                                <span className="px-2 py-0.5 text-[11px] font-mono font-bold uppercase bg-blue-100 text-blue-700 rounded-md shrink-0">
+                                                    .{fileExt}
+                                                </span>
+                                            )}
                                         </div>
-
-                                        <motion.button
-                                            onClick={removeFile}
-                                            className="flex-shrink-0 w-10 h-10 rounded-lg bg-white hover:bg-red-50 border-2 border-slate-200 hover:border-red-300 flex items-center justify-center transition-colors group"
-                                            whileHover={{ scale: 1.05 }}
-                                            whileTap={{ scale: 0.95 }}
-                                        >
-                                            <X className="w-5 h-5 text-slate-600 group-hover:text-red-600" />
-                                        </motion.button>
+                                        <p className="text-xs text-slate-500 mt-0.5">
+                                            {formatFileSize(file.size)} · Ready to convert
+                                        </p>
                                     </div>
-                                </motion.div>
+
+                                    <button
+                                        type="button"
+                                        onClick={removeFile}
+                                        title="Remove file"
+                                        className="shrink-0 w-8 h-8 rounded-lg bg-white hover:bg-red-50 border border-slate-200 hover:border-red-200 flex items-center justify-center transition-colors group cursor-pointer"
+                                    >
+                                        <X className="w-4 h-4 text-slate-500 group-hover:text-red-600" />
+                                    </button>
+                                </div>
                             )}
                         </div>
 
-                        {/* Step 2: Formats Selector Layout */}
-                        <AnimatePresence>
-                            {file && availableOptions.length > 0 && (
-                                <motion.div
-                                    className="mb-8"
-                                    initial={{ opacity: 0, height: 0 }}
-                                    animate={{ opacity: 1, height: 'auto' }}
-                                    exit={{ opacity: 0, height: 0 }}
-                                    transition={{ duration: 0.3 }}
-                                >
-                                    <div className="flex items-center gap-3 mb-4">
-                                        <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-sm">
-                                            2
-                                        </div>
-                                        <h2 className="text-xl font-bold text-slate-900">Choose Output Format</h2>
-                                    </div>
+                        {/* Step 2: Output Format Grid */}
+                        {file && !isDone && availableOptions.length > 0 && (
+                            <div className="mt-5 pt-5 border-t border-slate-100">
+                                <div className="flex items-center justify-between mb-3">
+                                    <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                                        Choose Output Format
+                                    </h3>
+                                    <span className="text-xs font-medium text-slate-500">
+                                        {availableOptions.length} compatible format{availableOptions.length > 1 ? 's' : ''}
+                                    </span>
+                                </div>
 
-                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                        {availableOptions.map((option) => {
-                                            const OptionIcon = option.icon;
-                                            const isSelected = mode === option.value;
-                                            const estimated = estimateConversionTime(file, option.value);
+                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-56 overflow-y-auto pr-1">
+                                    {availableOptions.map((option) => {
+                                        const OptionIcon = option.icon;
+                                        const isSelected = mode === option.value;
+                                        const estimated = estimateConversionTime(file, option.value);
 
-                                            return (
-                                                <motion.button
-                                                    key={option.value}
-                                                    onClick={() => setMode(option.value)}
-                                                    className={`relative p-4 rounded-xl border-2 transition-all duration-200 text-left
-                                                    ${isSelected
-                                                            ? 'border-slate-900 bg-slate-900 text-white shadow-lg'
-                                                            : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
-                                                        }`}
-                                                    whileHover={{ scale: 1.02 }}
-                                                    whileTap={{ scale: 0.98 }}
-                                                >
-                                                    <div className="flex items-center gap-3">
-                                                        <OptionIcon className={`w-5 h-5 ${isSelected ? 'text-white' : 'text-slate-600'}`} />
-                                                        <span className="font-semibold">{option.label}</span>
-                                                    </div>
-                                                    <p className={`text-xs mt-1 ${isSelected ? 'text-slate-200' : 'text-slate-500'}`}>
-                                                        ~{estimated}s estimated
-                                                    </p>
-                                                    {isSelected && (
-                                                        <motion.div
-                                                            className="absolute top-2 right-2"
-                                                            initial={{ scale: 0 }}
-                                                            animate={{ scale: 1 }}
-                                                            transition={{ type: "spring", stiffness: 500 }}
-                                                        >
-                                                            <CheckCircle2 className="w-5 h-5 text-white" />
-                                                        </motion.div>
-                                                    )}
-                                                </motion.button>
-                                            );
-                                        })}
-                                    </div>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                        
-                        {/* Step 3: Trigger Activity Buttons */}
-                        <AnimatePresence>
-                            {file && mode && (
-                                <motion.div
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: 20 }}
-                                    transition={{ duration: 0.3 }}
-                                >
-                                    {(jobStatus === 'IDLE' || jobStatus === 'UPLOADING' || jobStatus === 'CONVERTING') && (
-                                        <>
-                                            <div className="flex items-center gap-3 mb-4">
-                                                <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-sm">3</div>
-                                                <h2 className="text-xl font-bold text-slate-900 tracking-tight">Convert</h2>
-                                            </div>
-
+                                        return (
                                             <button
-                                                onClick={handleSubmit}
-                                                disabled={jobStatus === 'UPLOADING' || jobStatus === 'CONVERTING'}
-                                                className={`w-full py-4 rounded-xl font-bold text-base transition-all duration-300 flex items-center justify-center gap-2.5 shadow-md hover:shadow-lg text-white
-                                                    ${(jobStatus === 'UPLOADING' || jobStatus === 'CONVERTING') 
-                                                        ? 'bg-slate-400 cursor-not-allowed' 
-                                                        : 'bg-gradient-to-r from-slate-900 to-slate-700 hover:from-slate-800 hover:to-slate-600'}`}
+                                                key={option.value}
+                                                type="button"
+                                                disabled={isBusy}
+                                                onClick={() => setMode(option.value)}
+                                                className={`relative p-3 rounded-xl border text-left transition-all cursor-pointer disabled:cursor-not-allowed ${
+                                                    isSelected
+                                                        ? 'border-slate-900 bg-slate-900 text-white shadow-xs'
+                                                        : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+                                                }`}
                                             >
-                                                {jobStatus === 'UPLOADING' && (
-                                                    <>
-                                                        <Loader2 className="w-5 h-5 animate-spin" />
-                                                        <span>Uploading File Stream...</span>
-                                                    </>
-                                                )}
-                                                {jobStatus === 'CONVERTING' && (
-                                                    <>
-                                                        <Loader2 className="w-5 h-5 animate-spin text-indigo-500" />
-                                                        <span>Processing Server Conversion...</span>
-                                                    </>
-                                                )}
-                                                {jobStatus === 'IDLE' && (
-                                                    <>
-                                                        <span>Convert File</span>
-                                                        <ArrowRight className="w-5 h-5" />
-                                                    </>
+                                                <div className="flex items-center gap-2 pr-5">
+                                                    <OptionIcon
+                                                        className={`w-4 h-4 shrink-0 ${
+                                                            isSelected ? 'text-white' : 'text-blue-600'
+                                                        }`}
+                                                    />
+                                                    <span className="font-semibold text-xs sm:text-sm truncate">{option.label}</span>
+                                                </div>
+                                                <p
+                                                    className={`text-[11px] mt-1 ${
+                                                        isSelected ? 'text-slate-300' : 'text-slate-500'
+                                                    }`}
+                                                >
+                                                    Est. ~{estimated}s
+                                                </p>
+                                                {isSelected && (
+                                                    <div className="absolute top-3 right-3">
+                                                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                                                    </div>
                                                 )}
                                             </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Step 3: Convert Button & Progress */}
+                        {file && mode && !isDone && jobStatus !== 'FAILED' && (
+                            <div className="mt-5 pt-5 border-t border-slate-100">
+                                <button
+                                    type="button"
+                                    onClick={handleSubmit}
+                                    disabled={isBusy}
+                                    className={`w-full py-3.5 rounded-xl font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 shadow-xs text-white cursor-pointer ${
+                                        isBusy
+                                            ? 'bg-slate-500 cursor-not-allowed'
+                                            : 'bg-blue-600 hover:bg-blue-700'
+                                    }`}
+                                >
+                                    {jobStatus === 'UPLOADING' && (
+                                        <>
+                                            <Loader2 className="w-5 h-5 animate-spin" />
+                                            <span>Uploading your file securely...</span>
                                         </>
                                     )}
-
-                                    {(jobStatus === 'UPLOADING' || jobStatus === 'CONVERTING') && (
-                                        <div className="relative mt-5 w-full h-2 rounded-full bg-slate-100 overflow-hidden border border-slate-200 shadow-inner">
-                                            <motion.div
-                                                className="absolute top-0 left-0 h-full bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-600"
-                                                style={{ backgroundSize: "200% 100%" }}
-                                                initial={{ width: "10%" }}
-                                                animate={{ 
-                                                    width: jobStatus === 'UPLOADING' ? "40%" : "95%",
-                                                    backgroundPosition: ["0% 50%", "100% 50%"]
-                                                }}
-                                                transition={{
-                                                    width: { duration: 1.5, ease: "easeOut" },
-                                                    backgroundPosition: { repeat: Infinity, duration: 2, ease: "linear" }
-                                                }}
-                                            />
-                                        </div>
+                                    {jobStatus === 'CONVERTING' && (
+                                        <>
+                                            <Loader2 className="w-5 h-5 animate-spin" />
+                                            <span>Converting your file...</span>
+                                        </>
                                     )}
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
+                                    {jobStatus === 'IDLE' && (
+                                        <>
+                                            <span>Convert File Now</span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </>
+                                    )}
+                                </button>
 
-                        {/* Error Context Block Reporting */}
-                        <AnimatePresence>
-                            {jobStatus === 'FAILED' && errorDetails && (
-                                <motion.div
-                                    className="mt-6 bg-red-50 border-2 border-red-200 rounded-xl p-4 flex items-start gap-3 shadow-sm"
-                                    initial={{ opacity: 0, scale: 0.98 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.98 }}
-                                >
-                                    <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                                {isBusy && (
+                                    <div className="mt-3 w-full h-2 rounded-full bg-slate-100 overflow-hidden border border-slate-200">
+                                        <div
+                                            className="h-full bg-blue-600 transition-all duration-700 ease-out"
+                                            style={{ width: jobStatus === 'UPLOADING' ? '45%' : '92%' }}
+                                        />
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        {/* Error Block */}
+                        {jobStatus === 'FAILED' && errorDetails && (
+                            <div className="mt-5 bg-red-50 border border-red-200 rounded-xl p-4 flex items-start justify-between gap-4">
+                                <div className="flex items-start gap-3">
+                                    <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
                                     <div>
-                                        <h4 className="font-bold text-red-900 text-sm">{errorDetails.error || "Execution Fault"}</h4>
-                                        <p className="text-red-700 text-xs mt-0.5">{errorDetails.message}</p>
-                                        <p className="text-red-500/80 text-[11px] mt-1 font-mono">Cause: {errorDetails.cause}</p>
-                                    </div>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-
-                        {/* Success / Secure Link Purge Controllers */}
-                        <AnimatePresence>
-                            {jobStatus === 'COMPLETED' && downloadUrl && timeLeft > 0 && (
-                                <motion.div
-                                    className="mt-6 bg-green-50 border-2 border-green-200 rounded-2xl p-6 shadow-sm"
-                                    initial={{ opacity: 0, scale: 0.97 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.97 }}
-                                >
-                                    <div className="flex items-center gap-2.5 mb-4">
-                                        <CheckCircle2 className="w-6 h-6 text-green-600" />
-                                        <p className="text-green-900 font-bold text-lg tracking-tight">Conversion Successful!</p>
-                                    </div>
-
-                                    <div className="flex items-center gap-4 mb-5 p-4 bg-green-100/60 border border-green-200 rounded-xl">
-                                        <div className="w-10 h-10 flex-shrink-0">
-                                            <svg className="w-full h-full" viewBox="0 0 36 36">
-                                                <circle cx="18" cy="18" r="16" fill="none" className="stroke-current text-green-200" strokeWidth="3.5" />
-                                                <motion.circle
-                                                    cx="18" cy="18" r="16" fill="none" className="stroke-current text-green-600"
-                                                    strokeWidth="3.5" strokeLinecap="round" transform="rotate(-90 18 18)"
-                                                    initial={{ pathLength: 1 }}
-                                                    animate={{ pathLength: Math.max(0, timeLeft / DOWNLOAD_EXPIRY_SEC) }}
-                                                    transition={{ duration: 1, ease: "linear" }}
-                                                />
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <p className="text-green-800 text-sm font-semibold">
-                                                Download token expires in <span className="font-bold tabular-nums text-green-700">
-                                                    {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
-                                                    </span> minutes
+                                        <h4 className="font-bold text-red-900 text-sm">
+                                            {(errorDetails.error || "Conversion Failed").replace(/[-–—;]/g, " ")}
+                                        </h4>
+                                        <p className="text-red-700 text-xs sm:text-sm mt-0.5">
+                                            {(errorDetails.message || "").replace(/[-–—;]/g, " ")}
+                                        </p>
+                                        {errorDetails.cause && (
+                                            <p className="text-red-600/80 text-xs mt-1">
+                                                {errorDetails.cause.replace(/[-–—;]/g, " ")}
                                             </p>
-                                            <p className="text-xs text-green-600 mt-0.5">Your files will be automatically deleted from memory buffers.</p>
-                                        </div>
+                                        )}
+                                        <Link
+                                            to="/discover"
+                                            className="inline-block mt-2 text-xs font-semibold text-red-800 underline hover:text-red-950"
+                                        >
+                                            View all 73 supported formats →
+                                        </Link>
                                     </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={removeFile}
+                                    className="text-xs font-semibold text-red-700 hover:text-red-900 px-2.5 py-1 rounded-lg bg-white border border-red-200 shrink-0 cursor-pointer"
+                                >
+                                    Try Again
+                                </button>
+                            </div>
+                        )}
 
-                                    <motion.a
+                        {/* Success / Download Card */}
+                        {isDone && (
+                            <div className="mt-5 bg-emerald-50/70 border border-emerald-200 rounded-xl p-5">
+                                <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                                    <div className="flex items-center gap-2">
+                                        <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                                        <p className="text-emerald-950 font-bold text-base sm:text-lg">
+                                            Your file is ready!
+                                        </p>
+                                    </div>
+                                    <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-white border border-emerald-200 text-emerald-800">
+                                        {(downloadUrl.filename || "").replace(/[-–—;]/g, "_")}
+                                    </span>
+                                </div>
+
+                                <div className="flex items-center gap-3.5 mb-4 p-3.5 bg-white border border-emerald-200/80 rounded-xl">
+                                    <svg className="w-9 h-9 shrink-0 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                                        <circle cx="18" cy="18" r="16" fill="none" className="stroke-current text-emerald-100" strokeWidth="3.5" />
+                                        <circle
+                                            cx="18" cy="18" r="16" fill="none"
+                                            className="stroke-current text-emerald-600"
+                                            strokeWidth="3.5" strokeLinecap="round"
+                                            strokeDasharray={RING_LENGTH}
+                                            strokeDashoffset={RING_LENGTH * (1 - Math.max(0, timeLeft / DOWNLOAD_EXPIRY_SEC))}
+                                            style={{ transition: 'stroke-dashoffset 1s linear' }}
+                                        />
+                                    </svg>
+                                    <div>
+                                        <p className="text-slate-800 text-xs sm:text-sm font-semibold">
+                                            Download link active for{' '}
+                                            <span className="font-bold tabular-nums text-emerald-700">
+                                                {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
+                                            </span>{' '}
+                                            mins
+                                        </p>
+                                        <p className="text-xs text-slate-500 mt-0.5">
+                                            Automatically deleted from our servers after 30 minutes.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-col sm:flex-row gap-2.5">
+                                    <a
                                         href={downloadUrl.url}
                                         download={downloadUrl.filename}
                                         onClick={handleDownloadClick}
-                                        className="block w-full py-4 rounded-xl bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-white font-bold text-center text-base shadow-md hover:shadow-lg transition-all"
-                                        whileHover={{ scale: 1.01 }}
-                                        whileTap={{ scale: 0.99 }}
+                                        className="flex-1 py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-center text-sm shadow-xs transition-colors no-underline flex items-center justify-center gap-2"
                                     >
-                                        <div className="flex items-center justify-center gap-2">
-                                            <Download className="w-5 h-5" />
-                                            <span>Secure Download File</span>
-                                        </div>
-                                    </motion.a>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </div>
-                </motion.div>
+                                        <Download className="w-4 h-4" />
+                                        <span>Download Converted File</span>
+                                    </a>
 
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500 font-medium">
-                    <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-green-600" /><span>Max limitation cap: {MAX_FILE_SIZE_MB}MB</span></div>
-                    <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-green-600" /><span>End-to-End Encryption</span></div>
-                    <div className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-green-600" /><span>Purged immediately upon exit</span></div>
+                                    <button
+                                        type="button"
+                                        onClick={removeFile}
+                                        className="py-3 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                                    >
+                                        <RotateCcw className="w-4 h-4" />
+                                        <span>Convert Another</span>
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
-        </div>
+        </main>
     );
 };
 

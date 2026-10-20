@@ -1,9 +1,9 @@
 import { Database, FileText, Image, Film, Package } from "lucide-react";
 
 export const articleIndexData = {
-  title: "The Digital Toolkit: Formats that Run the Modern World",
+  title: "The Digital Toolkit: Formats That Run the Modern World",
   subtitle:
-    "Explore 73 supported formats across documents, images, media, archives, and data — all powered by open-source Python libraries.",
+    "Explore 73 supported formats across documents, images, media, archives, and data, all powered by open source Python libraries.",
 };
 
 export const featuredArticles = [
@@ -11,7 +11,7 @@ export const featuredArticles = [
     id: "documents",
     title: "Document Formats",
     description:
-      "From Markdown\’s minimalism to PDF\’s precision — explore the foundations of digital text, publishing, and professional communication.",
+      "From Markdown minimalism to PDF precision, explore the foundations of digital text, publishing, and professional communication.",
     icon: FileText,
     theme: "text-blue-600",
     bgAccent: "bg-blue-50",
@@ -34,10 +34,9 @@ export const featuredArticles = [
     id: "images",
     title: "Image Formats",
     description:
-      "From PNG\’s crisp transparency to WebP\’s lightweight performance — understand the standards behind digital imagery and visual design.",
+      "From PNG crisp transparency to WebP lightweight performance, understand the standards behind digital imagery and visual design.",
     icon: Image,
-    theme: "text-orange-600",
-    bgAccent: "bg-orange-50",
+    theme: "text-purple-600",    bgAccent: "bg-purple-50",
     formats: [
       "JPG",
       "JPEG",
@@ -52,13 +51,13 @@ export const featuredArticles = [
       "AVIF",
       "PSD",
       "RAW",
-      "CR2", 
-      "NEF", 
-      "ARW", 
-      "RAF", 
-      "ORF", 
-      "RW2", 
-      "PEF", 
+      "CR2",
+      "NEF",
+      "ARW",
+      "RAF",
+      "ORF",
+      "RW2",
+      "PEF",
       "DNG",
       "EXR",
       "TGA",
@@ -69,10 +68,9 @@ export const featuredArticles = [
     id: "media",
     title: "Audio & Video Formats",
     description:
-      "Decode the language of sound and motion — from MP3 and WAV to MP4 and MKV — learn how codecs shape the media we stream every day.",
+      "Decode the language of sound and motion from MP3 and WAV to MP4 and MKV, and learn how codecs shape the media we stream every day.",
     icon: Film,
-    theme: "text-green-600",
-    bgAccent: "bg-green-50",
+    theme: "text-orange-600",    bgAccent: "bg-orange-50",
     formats: [
       "MP3",
       "WAV",
@@ -100,10 +98,9 @@ export const featuredArticles = [
     id: "archives",
     title: "Archive & Compression Formats",
     description:
-      "Efficient, compact, and reliable — dive into the technologies that compress, bundle, and preserve data across systems.",
+      "Efficient, compact, and reliable: dive into the technologies that compress, bundle, and preserve data across systems.",
     icon: Package,
-    theme: "text-gray-600",
-    bgAccent: "bg-gray-50",
+    theme: "text-green-600",    bgAccent: "bg-green-50",
     formats: [
       "ZIP",
       "TAR",
@@ -122,7 +119,7 @@ export const featuredArticles = [
     id: "data",
     title: "Data Formats",
     description:
-      "The backbone of analytics and automation — explore how CSV, JSON, Parquet, and YAML keep data structured, portable, and insightful.",
+      "The backbone of analytics and automation: explore how CSV, JSON, Parquet, and YAML keep data structured, portable, and insightful.",
     icon: Database,
     theme: "text-indigo-600",
     bgAccent: "bg-indigo-50",

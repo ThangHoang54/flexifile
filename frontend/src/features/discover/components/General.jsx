@@ -1,152 +1,111 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { articleIndexData, featuredArticles } from "../data/articleIndexData"; // Updated path
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.15 } },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 40, rotateX: 0, rotateY: 0 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 100, damping: 20 },
-  },
-};
+import { Link } from "react-router-dom";
+import { ArrowRight, RefreshCw } from "lucide-react";
+import { articleIndexData, featuredArticles } from "../data/articleIndexData";
 
 const General = () => {
-  const { title, subtitle } = articleIndexData;
+    const { title, subtitle } = articleIndexData;
 
-  const layout = [
-    [featuredArticles[0], featuredArticles[1], featuredArticles[2]],
-    [featuredArticles[3], featuredArticles[4]],
-    [featuredArticles[5], featuredArticles[6], featuredArticles[7]],
-  ];
-
-  return (
-        <div className="relative min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50 font-sans overflow-hidden">
-            {/* === Background Glow === */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-gradient-to-br from-indigo-200 via-purple-200 to-transparent rounded-full blur-3xl opacity-40 animate-pulse-slow" />
-                <div className="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] bg-gradient-to-tr from-blue-100 via-sky-200 to-transparent rounded-full blur-3xl opacity-40 animate-pulse-slow delay-1000" />
-            </div>
-
-            {/* === Main Content === */}
-            <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-20 md:py-24">
-                {/* Hero Section */}
-                <motion.header
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="text-center mb-20 bg-white/90 backdrop-blur-md rounded-3xl shadow-2xl border border-gray-100 p-10 md:p-16"
+    return (
+        <div className="font-sans">
+            {/* Compact Header (No small icon+text pill above title) */}
+            <header className="mb-6 sm:mb-7 flex flex-col md:flex-row md:items-end justify-between gap-3">
+                <div>
+                    <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        {title}
+                    </h1>
+                    <p className="mt-1.5 text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+                        {subtitle}
+                    </p>
+                </div>
+                <Link
+                    to="/convert"
+                    className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold shadow-2xs transition-colors no-underline shrink-0"
                 >
-                <p className="text-sm font-semibold text-indigo-600 uppercase tracking-wider mb-3">
-                    File Format Deep Dive
-                </p>
-                <h1 className="text-4xl md:text-6xl font-extrabold bg-gradient-to-r from-indigo-600 via-sky-600 to-purple-600 bg-clip-text text-transparent tracking-tight">
-                    {title}
-                </h1>
-                <p className="mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                    {subtitle}
-                </p>
-                </motion.header>
+                    <span>Start Converting</span>
+                    <ArrowRight className="w-4 h-4" />
+                </Link>
+            </header>
 
-                {/* === Butterfly Layout === */}
-                <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                className="flex flex-col items-center gap-10 md:gap-12"
-                >
-                {layout.map((row, i) => (
-                    <div
-                    key={i}
-                    className={`flex flex-wrap justify-center gap-6 ${
-                        i === 1 ? "md:gap-10" : "md:gap-8"
-                    } ${i === 1 ? "mt-2" : ""}`}
-                    >
-                    {row.map(
-                        (article) =>
-                        article && (
-                            <motion.a
+            {/* Responsive 2x3 Grid (5 Category Cards + 1 Full-Catalog CTA Card) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                {featuredArticles.map((article) => {
+                    const IconComponent = article.icon;
+                    return (
+                        <Link
                             key={article.id}
-                            href={article.link}
-                            variants={cardVariants}
-                            whileHover={{ y: -6, scale: 1.03 }}
-                            transition={{ duration: 0.25 }}
-                            className="group bg-white/90 border border-slate-100 rounded-2xl p-6 sm:p-8 w-[260px] md:w-[280px] shadow-sm hover:shadow-lg hover:border-indigo-200 hover:bg-white/95 transition-all duration-300 ease-in-out"
-                            >
-                            <div
-                                className={`flex items-center justify-center w-14 h-14 rounded-full ${article.bgAccent} mb-5`}
-                            >
-                                <article.icon className={`w-8 h-8 ${article.theme}`} />
+                            to={article.link}
+                            className="group h-full flex flex-col justify-between bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all duration-150 no-underline"
+                        >
+                            <div>
+                                <div className="flex items-center justify-between mb-3.5">
+                                    <div
+                                        className={`flex items-center justify-center w-10 h-10 rounded-xl ${article.bgAccent}`}
+                                    >
+                                        <IconComponent className={`w-5 h-5 ${article.theme}`} />
+                                    </div>
+                                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                                        {article.formats.length} formats
+                                    </span>
+                                </div>
+
+                                <h2 className="text-lg font-bold text-slate-900 mb-1.5 group-hover:text-blue-600 transition-colors">
+                                    {article.title}
+                                </h2>
+
+                                <p className="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed line-clamp-2">
+                                    {article.description}
+                                </p>
                             </div>
 
-                            <h2 className="text-xl md:text-2xl font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">
-                                {article.title}
-                            </h2>
+                            <div>
+                                <div className="flex flex-wrap gap-1.5 mb-3.5">
+                                    {article.formats.slice(0, 6).map((format, i) => (
+                                        <span
+                                            key={i}
+                                            className="px-2 py-0.5 text-[11px] font-mono font-medium bg-slate-50 border border-slate-200/80 text-slate-700 rounded-md"
+                                        >
+                                            .{format.toLowerCase()}
+                                        </span>
+                                    ))}
+                                    {article.formats.length > 6 && (
+                                        <span className="px-2 py-0.5 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-md">
+                                            +{article.formats.length - 6} more
+                                        </span>
+                                    )}
+                                </div>
 
-                            <p className="text-slate-600 mb-5 line-clamp-3 leading-relaxed">
-                                {article.description}
-                            </p>
-
-                            <div className="space-y-2">
-                                <p className="text-sm font-semibold text-slate-500">
-                                Key Formats:
-                                </p>
-                                <div className="flex flex-wrap gap-2">
-                                {article.formats.slice(0, 4).map((format, i) => (
-                                    <span
-                                    key={i}
-                                    className="px-3 py-1 text-xs font-medium bg-slate-100 text-slate-700 rounded-full"
-                                    >
-                                    {format}
-                                    </span>
-                                ))}
-                                {article.formats.length > 4 && (
-                                    <span className="px-3 py-1 text-xs font-medium bg-slate-200 text-slate-600 rounded-full">
-                                    +{article.formats.length - 4}
-                                    </span>
-                                )}
+                                <div className={`pt-3 border-t border-slate-100 text-xs sm:text-sm font-semibold flex items-center justify-between ${article.theme}`}>
+                                    <span>Read Format Guide</span>
+                                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                                 </div>
                             </div>
+                        </Link>
+                    );
+                })}
 
-                            <div className="mt-6 text-indigo-600 font-semibold flex items-center gap-1 group-hover:gap-2 transition-all duration-200">
-                                <span>Explore Full Guide</span>
-                                <span aria-hidden="true">→</span>
-                            </div>
-                            </motion.a>
-                        )
-                    )}
+                {/* 6th Grid Card: Ready to Convert CTA */}
+                <div className="flex flex-col justify-between bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm">
+                    <div>
+                        <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 text-emerald-400 mb-3.5">
+                            <RefreshCw className="w-5 h-5" />
+                        </div>
+                        <h2 className="text-lg sm:text-xl font-bold text-white mb-1.5">
+                            Ready to Convert Your Files?
+                        </h2>
+                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                            Put all 73 formats and 163 conversion paths to work right in your browser: fast, private, and free.
+                        </p>
                     </div>
-                ))}
-                </motion.div>
 
-                {/* Footer CTA */}
-                <motion.footer
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8, duration: 0.6 }}
-                className="mt-24 pt-12 border-t border-gray-200 text-center"
-                >
-                <h3 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3">
-                    Optimize Your Digital Life
-                </h3>
-                <p className="text-base md:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                    Understanding these 73 formats is your first step toward building faster websites,
-                    optimizing workflows, and ensuring accessibility across every device.
-                </p>
-                <div className="mt-8">
-                    <a
-                    href="/convert"
-                    className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-full shadow-md hover:shadow-lg hover:from-indigo-700 hover:to-purple-700 transition-all"
+                    <Link
+                        to="/convert"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-slate-900 hover:bg-slate-100 font-semibold text-xs sm:text-sm rounded-xl transition-colors no-underline"
                     >
-                    Start Converting →
-                    </a>
+                        <span>Open File Converter</span>
+                        <ArrowRight className="w-4 h-4" />
+                    </Link>
                 </div>
-                </motion.footer>
             </div>
         </div>
     );

@@ -27,6 +27,13 @@ export function useFlexiChat() {
         }
     }, [messages, isOpen]);
 
+    // Allow other components (like HelpPage) to open the AI Assistant widget
+    useEffect(() => {
+        const handleOpenChat = () => setIsOpen(true);
+        window.addEventListener('flexifile:open-chat', handleOpenChat);
+        return () => window.removeEventListener('flexifile:open-chat', handleOpenChat);
+    }, []);
+
     const toggleChat = () => setIsOpen(!isOpen);
 
     const resetChat = () => {
