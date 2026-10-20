@@ -78,7 +78,7 @@ const Navigation = () => {
                                             <>
                                                 <Icon
                                                     size={14}
-                                                    className={isActive ? 'text-white' : 'text-slate-500 group-hover:text-slate-900'}
+                                                    className={isActive ? 'text-emerald-400' : 'text-slate-500 group-hover:text-slate-900'}
                                                 />
                                                 <span>{item.label}</span>
                                             </>
@@ -89,12 +89,13 @@ const Navigation = () => {
                         </div>
                     </div>
 
-                    {/* Desktop Right Quick Action */}
+                    {/* Desktop Right Quick Action (Neutral Slate -> Emerald hover, not Documents Blue) */}
                     <div className="hidden md:flex items-center">
                         <Link
                             to="/convert"
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-2xs transition-colors duration-150 no-underline"
+                            className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 hover:bg-emerald-600 text-white text-xs font-semibold shadow-2xs transition-colors duration-150 no-underline"
                         >
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 group-hover:bg-white transition-colors" />
                             <span>Start Converting</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
@@ -146,7 +147,7 @@ const Navigation = () => {
                             <Link
                                 to="/convert"
                                 onClick={closeMobileMenu}
-                                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-2xs transition-colors no-underline"
+                                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-semibold text-sm shadow-2xs transition-colors no-underline"
                             >
                                 <span>Convert a File Now</span>
                                 <ArrowRight className="w-4 h-4" />

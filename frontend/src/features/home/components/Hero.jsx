@@ -1,6 +1,17 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import {
+    ArrowDown,
+    ArrowRight,
+    Github,
+    Linkedin,
+    Mail,
+    FileText,
+    Image,
+    Film,
+    Archive,
+    Database
+} from 'lucide-react';
 import { heroData } from '../data/hero';
 import { useLiveStats } from '../hooks/useLiveStats';
 
@@ -9,6 +20,70 @@ const statAccentColors = [
     'text-purple-600',
     'text-orange-500',
     'text-emerald-600'
+];
+
+// Hex colors matching the 5 categories in heroData.roles order:
+// 0: Documents (Blue), 1: Images (Purple), 2: Audio & Video (Orange), 3: Archives (Emerald), 4: Data (Indigo)
+const roleHexColors = [
+    '#2563eb',
+    '#9333ea',
+    '#ea580c',
+    '#059669',
+    '#4f46e5'
+];
+
+// 5 Background Category Shapes positioned around the Hero canvas
+const categoryShapes = [
+    {
+        name: 'Documents',
+        formats: '.PDF · .DOCX',
+        Icon: FileText,
+        position: 'top-8 left-4 sm:left-8 lg:top-12 lg:left-10 -rotate-6',
+        cardBg: 'bg-white/90 border-blue-200/90 shadow-blue-500/5',
+        iconBg: 'bg-blue-50 text-blue-600 border-blue-200/80',
+        tagText: 'text-blue-600',
+        ringBorder: 'border-blue-300/40 bg-blue-100/25'
+    },
+    {
+        name: 'Images',
+        formats: '.PNG · .SVG · .RAW',
+        Icon: Image,
+        position: 'top-10 right-4 sm:right-8 lg:top-14 lg:right-10 rotate-6',
+        cardBg: 'bg-white/90 border-purple-200/90 shadow-purple-500/5',
+        iconBg: 'bg-purple-50 text-purple-600 border-purple-200/80',
+        tagText: 'text-purple-600',
+        ringBorder: 'border-purple-300/40 bg-purple-100/25'
+    },
+    {
+        name: 'Archives',
+        formats: '.ZIP · .7Z · .TAR',
+        Icon: Archive,
+        position: 'bottom-28 left-3 sm:left-6 lg:bottom-28 lg:left-14 rotate-3',
+        cardBg: 'bg-white/90 border-emerald-200/90 shadow-emerald-500/5',
+        iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-200/80',
+        tagText: 'text-emerald-600',
+        ringBorder: 'border-emerald-300/40 bg-emerald-100/25'
+    },
+    {
+        name: 'Audio & Video',
+        formats: '.MP4 · .MP3 · .WAV',
+        Icon: Film,
+        position: 'bottom-32 right-3 sm:right-6 lg:bottom-32 lg:right-14 -rotate-3',
+        cardBg: 'bg-white/90 border-orange-200/90 shadow-orange-500/5',
+        iconBg: 'bg-orange-50 text-orange-600 border-orange-200/80',
+        tagText: 'text-orange-600',
+        ringBorder: 'border-orange-300/40 bg-orange-100/25'
+    },
+    {
+        name: 'Data',
+        formats: '.JSON · .CSV · .XLSX',
+        Icon: Database,
+        position: 'hidden md:flex top-1/2 -translate-y-1/2 right-4 lg:right-6 rotate-3',
+        cardBg: 'bg-white/90 border-indigo-200/90 shadow-indigo-500/5',
+        iconBg: 'bg-indigo-50 text-indigo-600 border-indigo-200/80',
+        tagText: 'text-indigo-600',
+        ringBorder: 'border-indigo-300/40 bg-indigo-100/25'
+    }
 ];
 
 const formatLargeNumber = (num) => {
@@ -25,13 +100,23 @@ const formatLargeNumber = (num) => {
 
 const Hero = () => {
     const typeRef = useRef(null);
+    const cursorRef = useRef(null);
     const { roles = [] } = heroData || {};
     const { displayedCount } = useLiveStats();
 
-    // Zero-rerender typewriter: mutates only the text node inside typeRef
+    // Zero-rerender typewriter that also syncs the active category color
     useEffect(() => {
         const node = typeRef.current;
+        const cursorNode = cursorRef.current;
         if (!node || roles.length === 0) return;
+
+        const applyRoleColor = (idx) => {
+            const hex = roleHexColors[idx % roleHexColors.length];
+            node.style.color = hex;
+            if (cursorNode) cursorNode.style.backgroundColor = hex;
+        };
+
+        applyRoleColor(0);
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             node.textContent = roles[0];
@@ -61,6 +146,7 @@ const Hero = () => {
                 if (charIndex <= 0) {
                     deleting = false;
                     roleIndex = (roleIndex + 1) % roles.length;
+                    applyRoleColor(roleIndex);
                 }
             }
             timer = setTimeout(tick, deleting ? 55 : 105);
@@ -80,34 +166,57 @@ const Hero = () => {
 
     return (
         <section className="relative screen-section overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-100/70 py-8 sm:py-10">
-            {/* Lightweight static grid pattern (zero GPU blur cost) */}
+            {/* Subtle architectural grid pattern */}
             <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.03)_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none" />
 
-            <div className="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-6 text-center flex flex-col justify-center">
-                <div className="animate-fade-in-up" id="hero">
-                    {/* Greeting Badge (Hero keeps all original elements) */}
-                    <div className="mb-3.5 sm:mb-4">
-                        <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-slate-900 text-white rounded-full text-xs sm:text-sm font-semibold shadow-2xs">
-                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                            <span>{heroData.greeting} {heroData.name} · Free & Open Source</span>
-                        </span>
-                    </div>
+            {/* 5 Floating Category Background Shapes */}
+            <div className="absolute inset-0 max-w-7xl mx-auto pointer-events-none select-none overflow-hidden" aria-hidden="true">
+                {categoryShapes.map((shape) => {
+                    const ShapeIcon = shape.Icon;
+                    return (
+                        <div
+                            key={shape.name}
+                            className={`absolute ${shape.position} flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl border shadow-md ${shape.cardBg} opacity-45 sm:opacity-75 lg:opacity-90`}
+                        >
+                            {/* Geometric background ring behind each shape */}
+                            <div className={` -z-10 absolute -inset-2 rounded-3xl border border-dashed ${shape.ringBorder}`} />
+                            <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl border flex items-center justify-center shrink-0 ${shape.iconBg}`}>
+                                <ShapeIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5" strokeWidth={2.2} />
+                            </div>
+                            <div className="text-left pr-1">
+                                <p className="text-[11px] sm:text-xs font-bold text-slate-800 leading-tight">
+                                    {shape.name}
+                                </p>
+                                <p className={`text-[10px] font-mono font-semibold ${shape.tagText}`}>
+                                    {shape.formats}
+                                </p>
+                            </div>
+                        </div>
+                    );
+                })}
+            </div>
 
-                    {/* Product Name */}
-                    <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold mb-2.5 sm:mb-3 tracking-tight leading-tight text-slate-900">
+            <div className="relative z-10 max-w-4xl w-full mx-auto px-4 sm:px-6 text-center flex flex-col justify-center">
+                <div className="animate-fade-in-up" id="hero">
+                    {/* Product Name (Top pill removed as requested) */}
+                    <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold mb-3 tracking-tight leading-tight text-slate-900">
                         {heroData.name}
                     </h1>
 
-                    {/* Typewriter Role */}
-                    <div className="h-10 sm:h-12 mb-3.5 sm:mb-4 flex items-center justify-center">
+                    {/* Typewriter Role synced to the 5 category colors */}
+                    <div className="h-10 sm:h-12 mb-4 flex items-center justify-center">
                         <h2 className="text-xl sm:text-3xl md:text-4xl font-semibold text-slate-700 tracking-tight">
                             Let’s{' '}
                             <span className="relative inline-block">
-                                <span ref={typeRef} className="text-blue-600 font-bold">
+                                <span ref={typeRef} className="font-bold transition-colors duration-200" style={{ color: roleHexColors[0] }}>
                                     {roles[0]}
                                 </span>
-                                <span className="inline-block w-0.5 h-5 sm:h-7 ml-1 align-middle bg-blue-600 animate-pulse" />
-                                <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-500 rounded-full" />
+                                <span
+                                    ref={cursorRef}
+                                    className="inline-block w-0.5 h-5 sm:h-7 ml-1 align-middle animate-pulse"
+                                    style={{ backgroundColor: roleHexColors[0] }}
+                                />
+                                <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-blue-600 via-purple-600 via-orange-500 to-emerald-600 rounded-full" />
                             </span>
                         </h2>
                     </div>
@@ -125,7 +234,7 @@ const Hero = () => {
                                 to={button.href}
                                 className={`group relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl transition-all duration-150 font-semibold text-sm no-underline ${
                                     button.variant === 'primary'
-                                        ? 'bg-slate-900 text-white shadow-sm hover:bg-blue-600'
+                                        ? 'bg-slate-900 text-white shadow-sm hover:bg-emerald-600'
                                         : 'bg-white border border-slate-300 text-slate-800 hover:border-slate-900 hover:bg-slate-50 shadow-2xs'
                                 }`}
                             >
@@ -138,7 +247,7 @@ const Hero = () => {
                     </div>
 
                     {/* Stats Card */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto mb-6 p-4 sm:p-5 bg-white border border-slate-200/90 rounded-2xl shadow-xs">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto mb-6 p-4 sm:p-5 bg-white/95 border border-slate-200/90 rounded-2xl shadow-xs">
                         {heroData.stats.map((stat, i) => {
                             const number =
                                 stat.label === "Converted Files"

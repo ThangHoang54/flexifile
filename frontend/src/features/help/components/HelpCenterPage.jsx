@@ -32,6 +32,51 @@ const getIcon = (iconName, className) => {
     return icons[iconName] || <HelpCircle className={className} />;
 };
 
+// Semantic topic color palettes so icons aren't all Documents blue
+const getIconTheme = (iconName) => {
+    switch (iconName) {
+        case "CloudUpload":
+        case "Zap":
+        case "Settings2":
+            return {
+                box: "bg-orange-50 border-orange-200/80",
+                icon: "text-orange-600",
+                hoverText: "group-hover:text-orange-600"
+            };
+        case "Book":
+        case "FileType":
+            return {
+                box: "bg-purple-50 border-purple-200/80",
+                icon: "text-purple-600",
+                hoverText: "group-hover:text-purple-600"
+            };
+        case "ShieldCheck":
+            return {
+                box: "bg-emerald-50 border-emerald-200/80",
+                icon: "text-emerald-600",
+                hoverText: "group-hover:text-emerald-600"
+            };
+        case "AlertTriangle":
+            return {
+                box: "bg-amber-50 border-amber-200/80",
+                icon: "text-amber-600",
+                hoverText: "group-hover:text-amber-600"
+            };
+        case "Mail":
+            return {
+                box: "bg-indigo-50 border-indigo-200/80",
+                icon: "text-indigo-600",
+                hoverText: "group-hover:text-indigo-600"
+            };
+        default:
+            return {
+                box: "bg-emerald-50 border-emerald-200/80",
+                icon: "text-emerald-600",
+                hoverText: "group-hover:text-emerald-600"
+            };
+    }
+};
+
 const HelpCenterPage = () => {
     const {
         openIndex,
@@ -69,7 +114,7 @@ const HelpCenterPage = () => {
                             placeholder="Search for answers..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none transition-colors shadow-2xs"
+                            className="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-sm text-slate-800 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none transition-colors shadow-2xs"
                         />
                     </div>
 
@@ -91,30 +136,33 @@ const HelpCenterPage = () => {
                         ))}
                     </div>
 
-                    {/* Quick Links Grid */}
+                    {/* Quick Links Grid with Semantic Colors */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5">
-                        {quickLinks.map((item, idx) => (
-                            <Link
-                                key={idx}
-                                to={item.to || "/discover"}
-                                className="group bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs hover:border-slate-300 transition-colors no-underline flex items-center justify-between gap-3"
-                            >
-                                <div className="flex items-center gap-3 min-w-0">
-                                    <div className="w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
-                                        {getIcon(item.icon, "w-4 h-4 text-blue-600")}
+                        {quickLinks.map((item, idx) => {
+                            const theme = getIconTheme(item.icon);
+                            return (
+                                <Link
+                                    key={idx}
+                                    to={item.to || "/discover"}
+                                    className="group bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs hover:border-slate-300 transition-colors no-underline flex items-center justify-between gap-3"
+                                >
+                                    <div className="flex items-center gap-3 min-w-0">
+                                        <div className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 ${theme.box}`}>
+                                            {getIcon(item.icon, `w-4 h-4 ${theme.icon}`)}
+                                        </div>
+                                        <div className="min-w-0">
+                                            <h3 className={`text-xs sm:text-sm font-bold text-slate-900 ${theme.hoverText} transition-colors truncate`}>
+                                                {item.title}
+                                            </h3>
+                                            <p className="text-xs text-slate-500 truncate">
+                                                {item.desc}
+                                            </p>
+                                        </div>
                                     </div>
-                                    <div className="min-w-0">
-                                        <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors truncate">
-                                            {item.title}
-                                        </h3>
-                                        <p className="text-xs text-slate-500 truncate">
-                                            {item.desc}
-                                        </p>
-                                    </div>
-                                </div>
-                                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all shrink-0" />
-                            </Link>
-                        ))}
+                                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 group-hover:translate-x-0.5 transition-all shrink-0" />
+                                </Link>
+                            );
+                        })}
                     </div>
 
                     {/* Assistant & Converter CTA Card */}
@@ -131,7 +179,7 @@ const HelpCenterPage = () => {
                                 onClick={handleOpenAssistant}
                                 className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer"
                             >
-                                <MessageSquare className="w-4 h-4 text-blue-600" />
+                                <MessageSquare className="w-4 h-4 text-emerald-600" />
                                 <span>Ask Flexi Assistant</span>
                             </button>
                             <Link
@@ -148,51 +196,54 @@ const HelpCenterPage = () => {
                 {/* Right Column: FAQ Accordion List */}
                 <div className="lg:col-span-7 space-y-2.5 lg:max-h-[calc(100svh-8rem)] lg:overflow-y-auto lg:pr-1">
                     {filteredFaqs.length > 0 ? (
-                        filteredFaqs.map((faq, index) => (
-                            <div
-                                key={index}
-                                className={`bg-white border rounded-2xl transition-colors ${
-                                    openIndex === index
-                                        ? "border-slate-300 shadow-xs"
-                                        : "border-slate-200/90 hover:border-slate-300 shadow-2xs"
-                                }`}
-                            >
-                                <button
-                                    type="button"
-                                    onClick={() => toggleFAQ(index)}
-                                    className="w-full flex items-center justify-between p-4 sm:p-5 text-left group cursor-pointer"
-                                >
-                                    <div className="flex items-center gap-3">
-                                        <div className="bg-blue-50 border border-blue-100 p-2 rounded-xl shrink-0">
-                                            {getIcon(faq.icon, "w-4 h-4 text-blue-600")}
-                                        </div>
-                                        <h2 className="font-bold text-sm sm:text-base text-slate-900">
-                                            {faq.question}
-                                        </h2>
-                                    </div>
-                                    <div className={`transition-transform duration-200 shrink-0 ml-3 ${openIndex === index ? "rotate-180" : ""}`}>
-                                        <ChevronDown className="w-4 h-4 text-slate-400" />
-                                    </div>
-                                </button>
-
+                        filteredFaqs.map((faq, index) => {
+                            const theme = getIconTheme(faq.icon);
+                            return (
                                 <div
-                                    className={`grid transition-[grid-template-rows] duration-200 ease-out ${
-                                        openIndex === index ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                                    key={index}
+                                    className={`bg-white border rounded-2xl transition-colors ${
+                                        openIndex === index
+                                            ? "border-slate-300 shadow-xs"
+                                            : "border-slate-200/90 hover:border-slate-300 shadow-2xs"
                                     }`}
                                 >
-                                    <div className="overflow-hidden">
-                                        <div className="px-4 sm:px-5 pb-4 sm:pb-5 border-t border-slate-100 pt-3.5">
-                                            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                                {faq.answer}
-                                            </p>
+                                    <button
+                                        type="button"
+                                        onClick={() => toggleFAQ(index)}
+                                        className="w-full flex items-center justify-between p-4 sm:p-5 text-left group cursor-pointer"
+                                    >
+                                        <div className="flex items-center gap-3">
+                                            <div className={`border p-2 rounded-xl shrink-0 ${theme.box}`}>
+                                                {getIcon(faq.icon, `w-4 h-4 ${theme.icon}`)}
+                                            </div>
+                                            <h2 className="font-bold text-sm sm:text-base text-slate-900">
+                                                {faq.question}
+                                            </h2>
+                                        </div>
+                                        <div className={`transition-transform duration-200 shrink-0 ml-3 ${openIndex === index ? "rotate-180" : ""}`}>
+                                            <ChevronDown className="w-4 h-4 text-slate-400" />
+                                        </div>
+                                    </button>
+
+                                    <div
+                                        className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+                                            openIndex === index ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                                        }`}
+                                    >
+                                        <div className="overflow-hidden">
+                                            <div className="px-4 sm:px-5 pb-4 sm:pb-5 border-t border-slate-100 pt-3.5">
+                                                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                                    {faq.answer}
+                                                </p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        ))
+                            );
+                        })
                     ) : (
                         <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300">
-                            <AlertTriangle className="w-9 h-9 text-slate-400 mx-auto mb-2.5" />
+                            <AlertTriangle className="w-9 h-9 text-amber-500 mx-auto mb-2.5" />
                             <p className="text-slate-600 text-sm font-medium">
                                 No matching questions found for "{searchQuery.replace(/[-–—;]/g, " ")}"
                             </p>

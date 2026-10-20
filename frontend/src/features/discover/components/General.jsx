@@ -20,7 +20,7 @@ const General = () => {
                 </div>
                 <Link
                     to="/convert"
-                    className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold shadow-2xs transition-colors no-underline shrink-0"
+                    className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold shadow-2xs transition-colors no-underline shrink-0"
                 >
                     <span>Start Converting</span>
                     <ArrowRight className="w-4 h-4" />
@@ -49,7 +49,7 @@ const General = () => {
                                     </span>
                                 </div>
 
-                                <h2 className="text-lg font-bold text-slate-900 mb-1.5 group-hover:text-blue-600 transition-colors">
+                                <h2 className="text-lg font-bold text-slate-900 mb-1.5">
                                     {article.title}
                                 </h2>
 
@@ -100,7 +100,7 @@ const General = () => {
 
                     <Link
                         to="/convert"
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-slate-900 hover:bg-slate-100 font-semibold text-xs sm:text-sm rounded-xl transition-colors no-underline"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-slate-900 hover:bg-emerald-500 hover:text-white font-semibold text-xs sm:text-sm rounded-xl transition-colors no-underline"
                     >
                         <span>Open File Converter</span>
                         <ArrowRight className="w-4 h-4" />

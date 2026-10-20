@@ -34,7 +34,7 @@ const TermsPage = () => (
                 </p>
                 <Link
                     to="/help"
-                    className="text-xs sm:text-sm font-semibold text-blue-600 hover:underline no-underline shrink-0"
+                    className="text-xs sm:text-sm font-semibold text-emerald-700 hover:underline no-underline shrink-0"
                 >
                     Visit Help & Support →
                 </Link>

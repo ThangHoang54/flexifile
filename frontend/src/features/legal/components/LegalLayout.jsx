@@ -1,15 +1,18 @@
 import React from 'react';
 
-/**
- * Shared 1-screen light-theme layout for Privacy, Terms, and Security pages.
- * Renders a 2x2 responsive card grid so all items are visible at a glance on
- * desktop, tablet, and mobile without hiding titles behind tiny tab numbers.
- */
+// Multi-category palette for legal/security cards so they don't all default to blue
+const cardPalette = [
+    { iconBox: 'bg-orange-50 border-orange-200 text-orange-600', numBox: 'bg-orange-500 text-white' },
+    { iconBox: 'bg-purple-50 border-purple-200 text-purple-600', numBox: 'bg-purple-600 text-white' },
+    { iconBox: 'bg-emerald-50 border-emerald-200 text-emerald-600', numBox: 'bg-emerald-600 text-white' },
+    { iconBox: 'bg-indigo-50 border-indigo-200 text-indigo-600', numBox: 'bg-indigo-600 text-white' }
+];
+
 const LegalLayout = ({ title, intro, meta = [], items = [], footer }) => {
     return (
         <main className="screen-section bg-slate-50 py-8 sm:py-10 px-4 sm:px-6 lg:px-8 font-sans">
             <div className="max-w-6xl w-full mx-auto animate-fade-in">
-                {/* Header Row (No small icon+text pill or uppercase eyebrow above title) */}
+                {/* Header Row */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
                     <div>
                         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-2">
@@ -38,6 +41,7 @@ const LegalLayout = ({ title, intro, meta = [], items = [], footer }) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
                     {items.map((item, index) => {
                         const ItemIcon = item.icon;
+                        const palette = cardPalette[index % cardPalette.length];
                         return (
                             <div
                                 key={item.title}
@@ -48,11 +52,11 @@ const LegalLayout = ({ title, intro, meta = [], items = [], footer }) => {
                                 <div>
                                     <div className="flex items-center gap-3 mb-3">
                                         {ItemIcon ? (
-                                            <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shrink-0">
+                                            <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${palette.iconBox}`}>
                                                 <ItemIcon className="w-4 h-4" />
                                             </div>
                                         ) : (
-                                            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs shrink-0">
+                                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${palette.numBox}`}>
                                                 {String(index + 1).padStart(2, '0')}
                                             </div>
                                         )}

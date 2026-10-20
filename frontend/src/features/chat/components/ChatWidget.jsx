@@ -1,40 +1,73 @@
 import React, { useState, useRef, useEffect } from 'react';
+import {
+    RotateCcw,
+    X,
+    ArrowUp,
+    FileText,
+    Image,
+    FolderArchive,
+    ShieldCheck,
+    User,
+} from 'lucide-react';
 import { useFlexiChat } from '../hooks/useFlexiChat';
 
 const AVATAR_SRC = '/Flexi.png';
-const USER_AVATAR_SRC = '/User-Avatar.png'; 
+const USER_AVATAR_SRC = '/User-Avatar.png';
 
-const THEME = {
-    '--ff-blue': '#0b8fd1',
-    '--ff-blue-dark': '#0877b0',
-    '--ff-green': '#7cc000',
-    '--ff-orange': '#ffa400',
-    '--ff-charcoal': '#3c3c3c',
-};
+const QUICK_PROMPTS = [
+    {
+        label: 'PDF to Word tips',
+        prompt: 'What is the best way to convert PDF to editable Word documents?',
+        Icon: FileText,
+        chipClass: 'bg-blue-50/90 text-blue-700 border-blue-200/80 hover:bg-blue-100/80',
+        iconClass: 'text-blue-600',
+    },
+    {
+        label: 'PNG vs WEBP quality',
+        prompt: 'Should I convert my images to PNG or WEBP for web performance?',
+        Icon: Image,
+        chipClass: 'bg-purple-50/90 text-purple-700 border-purple-200/80 hover:bg-purple-100/80',
+        iconClass: 'text-purple-600',
+    },
+    {
+        label: 'Compress large files',
+        prompt: 'How can I compress or archive large files without losing data?',
+        Icon: FolderArchive,
+        chipClass: 'bg-orange-50/90 text-orange-700 border-orange-200/80 hover:bg-orange-100/80',
+        iconClass: 'text-orange-600',
+    },
+    {
+        label: 'File privacy & security',
+        prompt: 'Are my uploaded files private and automatically deleted after conversion?',
+        Icon: ShieldCheck,
+        chipClass: 'bg-emerald-50/90 text-emerald-700 border-emerald-200/80 hover:bg-emerald-100/80',
+        iconClass: 'text-emerald-600',
+    },
+];
 
-const BrandAvatar = ({ size = 'w-8 h-8', ring = true }) => (
+const BrandAvatar = ({ size = 'w-9 h-9 sm:w-10 sm:h-10', ring = true }) => (
     <div
-        className={`${size} rounded-full bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-sm ${
-            ring ? 'ring-2 ring-[var(--ff-blue)]/20' : ''
+        className={`${size} rounded-2xl bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-xs ${
+            ring ? 'border border-slate-200/90' : ''
         }`}
     >
-        <img src={AVATAR_SRC} alt="Flexi" className="w-[82%] h-[82%] object-contain" draggable={false} />
+        <img src={AVATAR_SRC} alt="Flexi" className="w-[88%] h-[88%] object-contain" draggable={false} />
     </div>
 );
 
-const UserAvatar = ({ size = 'w-8 h-8' }) => {
+const UserAvatar = ({ size = 'w-9 h-9 sm:w-10 sm:h-10' }) => {
     const [failed, setFailed] = useState(false);
     return (
-        <div className={`${size} rounded-full bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-sm ring-2 ring-[var(--ff-charcoal)]/15`}>
+        <div className={`${size} rounded-2xl bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-xs border border-slate-200/90`}>
             {failed ? (
-                <div className="w-full h-full bg-[var(--ff-charcoal)] flex items-center justify-center">
-                    <svg width="18" height="18" className="text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
+                <div className="w-full h-full bg-slate-900 flex items-center justify-center">
+                    <User className="w-4 h-4 text-white" />
                 </div>
             ) : (
                 <img
                     src={USER_AVATAR_SRC}
                     alt="You"
-                    className="w-[82%] h-[82%] object-contain"
+                    className="w-[88%] h-[88%] object-contain"
                     draggable={false}
                     onError={() => setFailed(true)}
                 />
@@ -52,8 +85,9 @@ const ChatWidget = () => {
     // Close the chat when clicking/tapping outside the widget, or pressing Escape
     useEffect(() => {
         if (!isOpen) return;
- 
+
         const handlePointerDown = (e) => {
+            if (!e.target || !e.target.isConnected) return;
             if (containerRef.current && !containerRef.current.contains(e.target)) {
                 toggleChat();
             }
@@ -61,97 +95,128 @@ const ChatWidget = () => {
         const handleKeyDown = (e) => {
             if (e.key === 'Escape') toggleChat();
         };
- 
-        document.addEventListener('mousedown', handlePointerDown);
-        document.addEventListener('touchstart', handlePointerDown);
+
+        document.addEventListener('pointerdown', handlePointerDown);
         document.addEventListener('keydown', handleKeyDown);
         return () => {
-            document.removeEventListener('mousedown', handlePointerDown);
-            document.removeEventListener('touchstart', handlePointerDown);
+            document.removeEventListener('pointerdown', handlePointerDown);
             document.removeEventListener('keydown', handleKeyDown);
         };
     }, [isOpen, toggleChat]);
 
-    // Auto-focus the input field when the chat opens or when the AI finishes loading
+    // Auto-focus the input field on desktop/tablet when the chat opens or finishes loading
     useEffect(() => {
-        if (isOpen && !isLoading && inputRef.current) {
+        if (isOpen && !isLoading && inputRef.current && window.innerWidth >= 640) {
             inputRef.current.focus();
         }
     }, [isOpen, isLoading]);
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        if (!input.trim() || isLoading) return;
         sendMessage(input);
-        setInput(''); // Instantly clear input after submission
+        setInput('');
+    };
+
+    const handleQuickPrompt = (promptText) => {
+        if (isLoading) return;
+        sendMessage(promptText);
     };
 
     return (
         <div
             ref={containerRef}
-            style={THEME}
-            className="fixed z-50 bottom-4 right-4 sm:bottom-8 sm:right-8 font-sans flex flex-col items-end gap-4"
+            className={`fixed z-50 font-sans flex flex-col items-end gap-3 ${
+                isOpen
+                    ? 'bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-6'
+                    : 'bottom-4 right-4 sm:bottom-5 sm:right-6'
+            }`}
         >
             {/* Main Chat Window */}
             {isOpen && (
-                <div className="animate-fade-in-up bg-white rounded-3xl shadow-[0_16px_48px_rgba(60,60,60,0.22)] w-[calc(100vw-2rem)] sm:w-[400px] h-[calc(100vh-8rem)] max-h-[650px] flex flex-col border border-gray-200/80 overflow-hidden origin-bottom-right">
-
-                    {/* Brand accent strip (logo colors) */}
-                    <div className="h-1 shrink-0 bg-gradient-to-r from-[var(--ff-blue)] via-[var(--ff-green)] to-[var(--ff-orange)]" />
+                <div
+                    role="dialog"
+                    aria-label="Flexi AI Assistant"
+                    className="animate-fade-in-up bg-white rounded-2xl shadow-[0_14px_40px_-8px_rgba(15,23,42,0.16)] w-full sm:w-[380px] h-[min(480px,calc(100dvh-5.5rem))] sm:h-[min(520px,calc(100svh-9.5rem))] flex flex-col border border-slate-200/90 overflow-hidden origin-bottom-right"
+                >
+                    {/* 5-Category Brand Accent Strip */}
+                    <div className="h-1 shrink-0 bg-gradient-to-r from-blue-600 via-purple-600 via-orange-500 to-emerald-600" />
 
                     {/* Header */}
-                    <div className="px-5 py-3.5 flex justify-between items-center shrink-0 bg-white border-b border-gray-100">
-                        <div className="flex items-center gap-3">
-                            <div className="relative">
+                    <div className="px-4 py-3 flex justify-between items-center shrink-0 bg-white border-b border-slate-200/80">
+                        <div className="flex items-center gap-3 min-w-0">
+                            <div className="relative shrink-0">
                                 <BrandAvatar size="w-11 h-11" />
-                                <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[var(--ff-green)] border-2 border-white" />
+                                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white" />
                             </div>
-                            <div>
-                                <h3 className="font-bold text-[var(--ff-charcoal)] text-sm sm:text-base leading-tight">
-                                    Flexi <span className="text-[var(--ff-blue)]">Teammate</span>
-                                </h3>
-                                <p className="text-[11px] sm:text-xs text-gray-500 font-medium">
-                                    Online · Instant conversion support
+                            <div className="min-w-0">
+                                <div className="flex items-center gap-1.5">
+                                    <h3 className="font-extrabold text-slate-900 text-sm tracking-tight leading-tight truncate">
+                                        Flexi Assistant
+                                    </h3>
+                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200/80 text-[10px] font-bold text-emerald-700 leading-none">
+                                        AI
+                                    </span>
+                                </div>
+                                <p className="text-[11px] text-slate-500 font-medium truncate mt-0.5">
+                                    Instant format &amp; conversion help
                                 </p>
                             </div>
                         </div>
-                        {/* Reset Chat Button */}
-                        <button
-                            onClick={resetChat}
-                            title="Reset Conversation"
-                            className="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:text-[var(--ff-orange)] hover:bg-orange-50 transition-colors"
-                        >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-                        </button>
+
+                        {/* Header Actions: Reset & Close */}
+                        <div className="flex items-center gap-1 shrink-0">
+                            <button
+                                type="button"
+                                onClick={resetChat}
+                                title="Reset conversation"
+                                aria-label="Reset conversation"
+                                className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-orange-600 hover:bg-orange-50 transition-colors cursor-pointer"
+                            >
+                                <RotateCcw className="w-4 h-4" />
+                            </button>
+                            <button
+                                type="button"
+                                onClick={toggleChat}
+                                title="Close chat"
+                                aria-label="Close chat"
+                                className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+                            >
+                                <X className="w-4 h-4" />
+                            </button>
+                        </div>
                     </div>
 
                     {/* Message Log */}
-                    <div className="flex-1 px-4 py-4 overflow-y-auto flex flex-col gap-5 overflow-x-hidden scrollbar-hide bg-[radial-gradient(circle_at_top_right,rgba(11,143,209,0.07),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(124,192,0,0.07),transparent_55%)] bg-slate-50">
+                    <div className="flex-1 px-3.5 py-3.5 overflow-y-auto flex flex-col gap-3.5 overflow-x-hidden scrollbar-hide bg-slate-50/90">
                         {messages.map((msg, idx) => {
                             const isUser = msg.role === 'user';
-                            const cleanContent = msg.content ? msg.content.replace(/[-–—;]/g, ' ') : '';
+                            const cleanContent = msg.content ? msg.content.replace(/[–—;]/g, ' ') : '';
                             return (
-                                <div key={idx} className={`flex gap-2.5 animate-fade-in ${isUser ? 'flex-row-reverse' : 'flex-row'}`}>
+                                <div key={idx} className={`flex gap-2 animate-fade-in ${isUser ? 'flex-row-reverse' : 'flex-row'}`}>
                                     {/* Avatar */}
-                                    <div className="shrink-0 mt-auto mb-1">
+                                    <div className="shrink-0 mt-auto mb-0.5">
                                         {isUser ? <UserAvatar /> : <BrandAvatar />}
                                     </div>
 
                                     {/* Message Bubble */}
-                                    <div className={`flex flex-col min-w-0 ${isUser ? 'items-end' : 'items-start'} max-w-[75%]`}>
-                                        <div className="flex items-center gap-2 mb-1 px-1">
-                                            <span className="text-[11px] font-bold text-[var(--ff-charcoal)]">{isUser ? 'You' : 'Flexi'}</span>
-                                            <span className="text-[10px] text-gray-400 font-medium">{msg.timestamp}</span>
+                                    <div className={`flex flex-col min-w-0 ${isUser ? 'items-end' : 'items-start'} max-w-[78%]`}>
+                                        <div className="flex items-center gap-1.5 mb-1 px-0.5">
+                                            <span className="text-[11px] font-bold text-slate-700">{isUser ? 'You' : 'Flexi'}</span>
+                                            <span className="text-[10px] text-slate-400 font-medium">{msg.timestamp}</span>
                                         </div>
-                                        <div className={`px-4 py-2.5 text-[14px] sm:text-[15px] leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere] max-w-full ${
-                                            isUser
-                                                ? 'bg-gradient-to-br from-[var(--ff-blue)] to-[var(--ff-blue-dark)] text-white rounded-2xl rounded-br-sm shadow-[0_4px_12px_rgba(11,143,209,0.3)]'
-                                                : 'bg-white border border-gray-100 border-l-[3px] border-l-[var(--ff-green)] text-[var(--ff-charcoal)] rounded-2xl rounded-bl-sm shadow-sm'
-                                        }`}>
+                                        <div
+                                            className={`px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere] max-w-full ${
+                                                isUser
+                                                    ? 'bg-slate-900 text-white rounded-2xl rounded-br-xs shadow-2xs'
+                                                    : 'bg-white border border-slate-200/90 border-l-[3px] border-l-emerald-500 text-slate-800 rounded-2xl rounded-bl-xs shadow-2xs'
+                                            }`}
+                                        >
                                             {cleanContent || (msg.role === 'assistant' && isLoading ? (
-                                                <div className="flex space-x-1.5 items-center h-5">
-                                                    <div className="w-2 h-2 bg-[var(--ff-blue)] rounded-full animate-bounce"></div>
-                                                    <div className="w-2 h-2 bg-[var(--ff-green)] rounded-full animate-bounce" style={{ animationDelay: '0.15s' }}></div>
-                                                    <div className="w-2 h-2 bg-[var(--ff-orange)] rounded-full animate-bounce" style={{ animationDelay: '0.3s' }}></div>
+                                                <div className="flex space-x-1.5 items-center h-4 px-1">
+                                                    <div className="w-1.5 h-1.5 bg-blue-600 rounded-full animate-bounce" />
+                                                    <div className="w-1.5 h-1.5 bg-purple-600 rounded-full animate-bounce" style={{ animationDelay: '0.15s' }} />
+                                                    <div className="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce" style={{ animationDelay: '0.3s' }} />
                                                 </div>
                                             ) : '')}
                                         </div>
@@ -159,20 +224,48 @@ const ChatWidget = () => {
                                 </div>
                             );
                         })}
-                        <div ref={messagesEndRef} className="h-1" />
+
+                        {/* Quick-Starter Category Chips (shown on initial greeting) */}
+                        {messages.length === 1 && !isLoading && (
+                            <div className="pt-1 pl-11 sm:pl-12 pr-1">
+                                <p className="text-[11px] font-semibold text-slate-400 mb-2">
+                                    Suggested topics
+                                </p>
+                                <div className="grid grid-cols-1 gap-1.5">
+                                    {QUICK_PROMPTS.map((item) => {
+                                        const ChipIcon = item.Icon;
+                                        return (
+                                            <button
+                                                key={item.label}
+                                                type="button"
+                                                onClick={() => handleQuickPrompt(item.prompt)}
+                                                className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-left text-xs font-semibold transition-colors cursor-pointer ${item.chipClass}`}
+                                            >
+                                                <ChipIcon className={`w-3.5 h-3.5 shrink-0 ${item.iconClass}`} />
+                                                <span className="truncate">{item.label}</span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
+
+                        <div ref={messagesEndRef} className="h-0.5" />
                     </div>
 
                     {/* Input Form Area */}
-                    <div className="p-4 bg-white shrink-0 border-t border-gray-100 pb-safe">
-                        <form onSubmit={handleSubmit} className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full p-1.5 shadow-inner focus-within:border-[var(--ff-blue)] focus-within:ring-2 focus-within:ring-[var(--ff-blue)]/20 transition-all">
-
+                    <div className="p-3 bg-white shrink-0 border-t border-slate-200/80">
+                        <form
+                            onSubmit={handleSubmit}
+                            className="flex items-center gap-1.5 bg-slate-50 border border-slate-200/90 rounded-xl p-1 focus-within:bg-white focus-within:border-slate-400 transition-colors"
+                        >
                             <input
                                 ref={inputRef}
                                 type="text"
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
-                                placeholder="Type message..."
-                                className="flex-1 min-w-0 px-4 py-2 bg-transparent border-none focus:outline-none text-[var(--ff-charcoal)] text-[14px] sm:text-[15px] placeholder-gray-400 disabled:opacity-50"
+                                placeholder="Ask Flexi about formats or conversions..."
+                                className="flex-1 min-w-0 px-3 py-1.5 bg-transparent border-none focus:outline-none text-slate-900 text-[13px] placeholder-slate-400 disabled:opacity-50"
                                 disabled={isLoading}
                                 autoComplete="off"
                             />
@@ -180,35 +273,43 @@ const ChatWidget = () => {
                             <button
                                 type="submit"
                                 disabled={!input.trim() || isLoading}
-                                className={`rounded-full w-9 h-9 flex items-center justify-center shadow-md transition-all shrink-0 ${
+                                aria-label="Send message"
+                                className={`rounded-lg w-8 h-8 flex items-center justify-center transition-colors shrink-0 ${
                                     !input.trim() || isLoading
-                                        ? 'bg-gray-300 text-gray-500 scale-95 cursor-not-allowed opacity-70'
-                                        : 'bg-[var(--ff-blue)] hover:bg-[var(--ff-blue-dark)] text-white scale-100 hover:scale-105 active:scale-95'
+                                        ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                                        : 'bg-slate-900 hover:bg-emerald-600 text-white shadow-2xs cursor-pointer'
                                 }`}
                             >
-                                <svg className="w-4 h-4 transform rotate-45 -ml-0.5 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 19V5m0 0l-7 7m7-7l7 7" /></svg>
+                                <ArrowUp className="w-4 h-4" />
                             </button>
                         </form>
                     </div>
                 </div>
             )}
 
-            {/* Persistent Chat Launcher Button */}
+            {/* Persistent Chat Launcher Button (hidden on mobile while chat window is open) */}
             <button
+                type="button"
                 onClick={toggleChat}
-                aria-label={isOpen ? 'Close chat' : 'Open chat'}
-                className={`w-14 h-14 rounded-full shadow-[0_8px_24px_rgba(60,60,60,0.35)] hover:scale-105 active:scale-95 transition-all flex items-center justify-center relative z-50 shrink-0 ${
+                aria-label={isOpen ? 'Close AI Assistant' : 'Open AI Assistant'}
+                className={`h-13 sm:h-14 rounded-2xl shadow-[0_8px_24px_-4px_rgba(15,23,42,0.18)] transition-all items-center justify-center relative z-50 shrink-0 cursor-pointer ${
                     isOpen
-                        ? 'bg-[var(--ff-charcoal)] text-white'
-                        : 'bg-white ring-2 ring-[var(--ff-blue)]/30 hover:ring-[var(--ff-blue)]'
+                        ? 'hidden sm:flex w-14 bg-slate-900 hover:bg-emerald-600 text-white border border-slate-800'
+                        : 'flex px-3.5 sm:px-4 gap-2.5 sm:gap-3 bg-white hover:bg-slate-50 text-slate-900 border border-slate-200/90 hover:border-slate-300'
                 }`}
             >
                 {isOpen ? (
-                    <svg className="w-6 h-6 animate-fade-in" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+                    <X className="w-5 h-5 animate-fade-in" />
                 ) : (
-                    <img src={AVATAR_SRC} alt="" className="w-9 h-9 object-contain animate-fade-in" draggable={false} />
+                    <>
+                        <div className="relative flex items-center justify-center">
+                            <img src={AVATAR_SRC} alt="" className="w-9 h-9 object-contain" draggable={false} />
+                            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+                        </div>
+                        <span className="hidden sm:inline text-xs font-bold tracking-tight text-slate-800 pr-0.5">
+                            Ask Flexi
+                        </span>
+                    </>
                 )}
             </button>
         </div>

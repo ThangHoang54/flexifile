@@ -32,6 +32,85 @@ const formatFileSize = (bytes) => {
     return `${bytes} B`;
 };
 
+// Sample format chips in the dropzone, color-coded by their actual category
+const sampleFormatChips = [
+    { ext: 'pdf', cls: 'bg-blue-50 border-blue-200 text-blue-700' },
+    { ext: 'docx', cls: 'bg-blue-50 border-blue-200 text-blue-700' },
+    { ext: 'png', cls: 'bg-purple-50 border-purple-200 text-purple-700' },
+    { ext: 'heic', cls: 'bg-purple-50 border-purple-200 text-purple-700' },
+    { ext: 'svg', cls: 'bg-purple-50 border-purple-200 text-purple-700' },
+    { ext: 'mp4', cls: 'bg-orange-50 border-orange-200 text-orange-700' },
+    { ext: 'mp3', cls: 'bg-orange-50 border-orange-200 text-orange-700' },
+    { ext: 'zip', cls: 'bg-emerald-50 border-emerald-200 text-emerald-700' },
+    { ext: '7z', cls: 'bg-emerald-50 border-emerald-200 text-emerald-700' },
+    { ext: 'csv', cls: 'bg-indigo-50 border-indigo-200 text-indigo-700' },
+    { ext: 'json', cls: 'bg-indigo-50 border-indigo-200 text-indigo-700' },
+    { ext: 'xlsx', cls: 'bg-indigo-50 border-indigo-200 text-indigo-700' }
+];
+
+// Dynamically resolve category theme based on uploaded file extension
+const getExtensionTheme = (ext) => {
+    const e = (ext || '').toUpperCase();
+    const docExts = ['PDF', 'DOCX', 'PPTX', 'EPUB', 'MOBI', 'MD', 'MDX', 'HTML', 'ODT', 'RTF', 'TXT'];
+    const imgExts = ['PNG', 'JPG', 'JPEG', 'WEBP', 'SVG', 'HEIC', 'AVIF', 'PSD', 'GIF', 'TIFF', 'BMP', 'ICO', 'EXR', 'TGA', 'RAW', 'CR2', 'NEF', 'ARW', 'DNG', 'RAF', 'ORF', 'RW2', 'PEF'];
+    const mediaExts = ['MP4', 'MP3', 'WAV', 'FLAC', 'MKV', 'MOV', 'WEBM', 'AVI', 'AAC', 'M4A', 'OGG', 'OPUS', 'AIFF', 'WMA', 'WMV', 'FLV', 'M2TS', 'TS', 'WV'];
+    const archiveExts = ['ZIP', 'RAR', '7Z', 'TAR', 'GZ', 'BZ2', 'XZ', 'TGZ'];
+    const dataExts = ['CSV', 'JSON', 'XLSX', 'PARQUET', 'YAML', 'YML', 'XML', 'NDJSON', 'TSV', 'FEATHER'];
+
+    if (docExts.includes(e)) {
+        return {
+            name: 'Document',
+            iconText: 'text-blue-600',
+            badge: 'bg-blue-100 text-blue-700',
+            btn: 'bg-blue-600 hover:bg-blue-700',
+            bar: 'bg-blue-600'
+        };
+    }
+    if (imgExts.includes(e)) {
+        return {
+            name: 'Image',
+            iconText: 'text-purple-600',
+            badge: 'bg-purple-100 text-purple-700',
+            btn: 'bg-purple-600 hover:bg-purple-700',
+            bar: 'bg-purple-600'
+        };
+    }
+    if (mediaExts.includes(e)) {
+        return {
+            name: 'Audio & Video',
+            iconText: 'text-orange-600',
+            badge: 'bg-orange-100 text-orange-700',
+            btn: 'bg-orange-500 hover:bg-orange-600',
+            bar: 'bg-orange-500'
+        };
+    }
+    if (archiveExts.includes(e)) {
+        return {
+            name: 'Archive',
+            iconText: 'text-emerald-600',
+            badge: 'bg-emerald-100 text-emerald-700',
+            btn: 'bg-emerald-600 hover:bg-emerald-700',
+            bar: 'bg-emerald-600'
+        };
+    }
+    if (dataExts.includes(e)) {
+        return {
+            name: 'Data',
+            iconText: 'text-indigo-600',
+            badge: 'bg-indigo-100 text-indigo-700',
+            btn: 'bg-indigo-600 hover:bg-indigo-700',
+            bar: 'bg-indigo-600'
+        };
+    }
+    return {
+        name: 'File',
+        iconText: 'text-emerald-600',
+        badge: 'bg-emerald-100 text-emerald-700',
+        btn: 'bg-slate-900 hover:bg-emerald-600',
+        bar: 'bg-emerald-600'
+    };
+};
+
 const ConvertFile = () => {
     const {
         file,
@@ -55,6 +134,7 @@ const ConvertFile = () => {
 
     const fileExt = file ? getFileExtension(file.name) : '';
     const CurrentFileIcon = file ? getFileIcon(fileExt) : Upload;
+    const extTheme = getExtensionTheme(fileExt);
 
     const isBusy = jobStatus === 'UPLOADING' || jobStatus === 'CONVERTING';
     const isDone = jobStatus === 'COMPLETED' && downloadUrl && timeLeft > 0;
@@ -62,9 +142,24 @@ const ConvertFile = () => {
     const currentStep = !file ? 1 : isDone ? 3 : mode ? 3 : 2;
 
     const steps = [
-        { num: 1, label: 'Upload Your File', desc: 'Drag and drop or browse from your device' },
-        { num: 2, label: 'Choose Output Format', desc: 'Select from compatible target formats' },
-        { num: 3, label: 'Convert & Download', desc: 'Instant download link active for 30 mins' }
+        {
+            num: 1,
+            label: 'Upload Your File',
+            desc: 'Drag and drop or browse from your device',
+            activeCls: 'bg-orange-500 text-white ring-4 ring-orange-500/15'
+        },
+        {
+            num: 2,
+            label: 'Choose Output Format',
+            desc: 'Select from compatible target formats',
+            activeCls: 'bg-purple-600 text-white ring-4 ring-purple-600/15'
+        },
+        {
+            num: 3,
+            label: 'Convert & Download',
+            desc: 'Instant download link active for 30 mins',
+            activeCls: 'bg-emerald-600 text-white ring-4 ring-emerald-600/15'
+        }
     ];
 
     return (
@@ -79,7 +174,7 @@ const ConvertFile = () => {
                         Drop your file, pick a target format, and download instantly: free, private, and watermark free.
                     </p>
 
-                    {/* 3-Step Progress Guide */}
+                    {/* 3-Step Progress Guide with Multi-Color Progression */}
                     <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs mb-5 space-y-3.5">
                         {steps.map((step) => {
                             const isDoneStep = currentStep > step.num || isDone;
@@ -91,7 +186,7 @@ const ConvertFile = () => {
                                             isDoneStep
                                                 ? 'bg-emerald-600 text-white'
                                                 : isCurrentStep
-                                                ? 'bg-blue-600 text-white ring-4 ring-blue-600/15'
+                                                ? step.activeCls
                                                 : 'bg-slate-100 text-slate-500 border border-slate-200'
                                         }`}
                                     >
@@ -113,7 +208,7 @@ const ConvertFile = () => {
                     {/* Privacy & File Size Guarantees */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 text-xs text-slate-600 font-medium">
                         <div className="flex items-center gap-2.5 bg-white/80 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
-                            <HardDrive className="w-4 h-4 text-blue-600 shrink-0" />
+                            <HardDrive className="w-4 h-4 text-orange-500 shrink-0" />
                             <span>Up to {MAX_FILE_SIZE_MB} MB per file</span>
                         </div>
                         <div className="flex items-center gap-2.5 bg-white/80 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
@@ -129,14 +224,14 @@ const ConvertFile = () => {
 
                 {/* Right Column: Interactive Converter Card */}
                 <div className="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
-                    <div className="h-1.5 w-full bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-500" />
+                    <div className="h-1.5 w-full bg-gradient-to-r from-blue-600 via-purple-600 via-orange-500 to-emerald-500" />
 
                     <div className="p-5 sm:p-7">
                         {/* Step 1: Dropzone or Selected File */}
                         <div>
                             <div className="flex items-center justify-between mb-3">
                                 <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                                    {file ? 'Selected File' : 'Upload a File'}
+                                    {file ? `Selected ${extTheme.name} File` : 'Upload a File'}
                                 </h2>
                                 {file && (
                                     <button
@@ -153,8 +248,8 @@ const ConvertFile = () => {
                                 <div
                                     className={`relative border-2 border-dashed rounded-2xl p-8 sm:p-10 transition-colors duration-150 cursor-pointer ${
                                         dragActive
-                                            ? 'border-blue-600 bg-blue-50/50'
-                                            : 'border-slate-300 hover:border-blue-500 bg-slate-50/60 hover:bg-slate-50'
+                                            ? 'border-emerald-600 bg-emerald-50/40'
+                                            : 'border-slate-300 hover:border-slate-800 bg-slate-50/60 hover:bg-slate-50'
                                     }`}
                                     onDragEnter={handleDrag}
                                     onDragLeave={handleDrag}
@@ -174,24 +269,24 @@ const ConvertFile = () => {
                                     />
 
                                     <div className="text-center">
-                                        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white border border-slate-200 shadow-2xs mb-3.5">
-                                            <Upload className="w-7 h-7 text-blue-600" />
+                                        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/90 shadow-2xs mb-3.5">
+                                            <Upload className="w-7 h-7 text-orange-600" />
                                         </div>
 
                                         <p className="text-base sm:text-lg font-bold text-slate-900 mb-1">
                                             {dragActive ? "Drop your file here" : "Drag & drop your file here"}
                                         </p>
                                         <p className="text-xs sm:text-sm text-slate-500 mb-4">
-                                            or <span className="text-blue-600 font-semibold underline underline-offset-2">click to browse</span> from your device
+                                            or <span className="text-emerald-700 font-semibold underline underline-offset-2">click to browse</span> from your device
                                         </p>
 
                                         <div className="inline-flex flex-wrap items-center justify-center gap-1.5 max-w-md mx-auto">
-                                            {['PDF', 'DOCX', 'PNG', 'HEIC', 'SVG', 'MP4', 'MP3', 'ZIP', 'RAR', 'CSV', 'JSON', 'XLSX'].map((ext) => (
+                                            {sampleFormatChips.map((item) => (
                                                 <span
-                                                    key={ext}
-                                                    className="px-2 py-0.5 text-[11px] font-mono font-medium bg-white border border-slate-200/80 text-slate-600 rounded-md"
+                                                    key={item.ext}
+                                                    className={`px-2 py-0.5 text-[11px] font-mono font-semibold border rounded-md ${item.cls}`}
                                                 >
-                                                    .{ext.toLowerCase()}
+                                                    .{item.ext}
                                                 </span>
                                             ))}
                                             <span className="px-2 py-0.5 text-[11px] font-semibold bg-slate-200/70 text-slate-700 rounded-md">
@@ -203,7 +298,7 @@ const ConvertFile = () => {
                             ) : (
                                 <div className="bg-slate-50 rounded-xl p-4 border border-slate-200/90 flex items-center gap-3.5">
                                     <div className="shrink-0 w-11 h-11 rounded-xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center">
-                                        <CurrentFileIcon className="w-5 h-5 text-blue-600" />
+                                        <CurrentFileIcon className={`w-5 h-5 ${extTheme.iconText}`} />
                                     </div>
 
                                     <div className="flex-1 min-w-0">
@@ -212,7 +307,7 @@ const ConvertFile = () => {
                                                 {file.name}
                                             </p>
                                             {fileExt && (
-                                                <span className="px-2 py-0.5 text-[11px] font-mono font-bold uppercase bg-blue-100 text-blue-700 rounded-md shrink-0">
+                                                <span className={`px-2 py-0.5 text-[11px] font-mono font-bold uppercase rounded-md shrink-0 ${extTheme.badge}`}>
                                                     .{fileExt}
                                                 </span>
                                             )}
@@ -267,7 +362,7 @@ const ConvertFile = () => {
                                                 <div className="flex items-center gap-2 pr-5">
                                                     <OptionIcon
                                                         className={`w-4 h-4 shrink-0 ${
-                                                            isSelected ? 'text-white' : 'text-blue-600'
+                                                            isSelected ? 'text-white' : extTheme.iconText
                                                         }`}
                                                     />
                                                     <span className="font-semibold text-xs sm:text-sm truncate">{option.label}</span>
@@ -291,7 +386,7 @@ const ConvertFile = () => {
                             </div>
                         )}
 
-                        {/* Step 3: Convert Button & Progress */}
+                        {/* Step 3: Convert Button & Progress (Uses category color of selected file) */}
                         {file && mode && !isDone && jobStatus !== 'FAILED' && (
                             <div className="mt-5 pt-5 border-t border-slate-100">
                                 <button
@@ -301,7 +396,7 @@ const ConvertFile = () => {
                                     className={`w-full py-3.5 rounded-xl font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 shadow-xs text-white cursor-pointer ${
                                         isBusy
                                             ? 'bg-slate-500 cursor-not-allowed'
-                                            : 'bg-blue-600 hover:bg-blue-700'
+                                            : extTheme.btn
                                     }`}
                                 >
                                     {jobStatus === 'UPLOADING' && (
@@ -318,7 +413,7 @@ const ConvertFile = () => {
                                     )}
                                     {jobStatus === 'IDLE' && (
                                         <>
-                                            <span>Convert File Now</span>
+                                            <span>Convert {extTheme.name} Now</span>
                                             <ArrowRight className="w-4 h-4" />
                                         </>
                                     )}
@@ -327,7 +422,7 @@ const ConvertFile = () => {
                                 {isBusy && (
                                     <div className="mt-3 w-full h-2 rounded-full bg-slate-100 overflow-hidden border border-slate-200">
                                         <div
-                                            className="h-full bg-blue-600 transition-all duration-700 ease-out"
+                                            className={`h-full ${extTheme.bar} transition-all duration-700 ease-out`}
                                             style={{ width: jobStatus === 'UPLOADING' ? '45%' : '92%' }}
                                         />
                                     </div>

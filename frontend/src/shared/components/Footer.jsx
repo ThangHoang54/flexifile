@@ -102,7 +102,7 @@ function Footer() {
                                     <li key={item}>
                                         <Link
                                             to={item === "Home" ? "/" : `/${item.toLowerCase()}`}
-                                            className="text-xs text-slate-600 hover:text-blue-600 transition-colors font-medium no-underline"
+                                            className="text-xs text-slate-600 hover:text-slate-900 transition-colors font-medium no-underline"
                                         >
                                             {item}
                                         </Link>
@@ -123,7 +123,7 @@ function Footer() {
                                     <li key={item.label}>
                                         <Link
                                             to={item.to}
-                                            className="text-xs text-slate-600 hover:text-blue-600 transition-colors font-medium no-underline"
+                                            className="text-xs text-slate-600 hover:text-slate-900 transition-colors font-medium no-underline"
                                         >
                                             {item.label}
                                         </Link>
@@ -148,14 +148,14 @@ function Footer() {
                                     value={email}
                                     onChange={(e) => { setEmail(e.target.value); setStatus(null); }}
                                     placeholder="your@email.com"
-                                    className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-blue-600 transition-colors"
+                                    className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-slate-500 transition-colors"
                                     aria-invalid={status === "error"}
                                 />
 
                                 <button
                                     type="submit"
                                     disabled={status === "loading"}
-                                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-600 transition-colors disabled:opacity-50 cursor-pointer"
+                                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-600 transition-colors disabled:opacity-50 cursor-pointer"
                                     aria-label="Subscribe to newsletter"
                                 >
                                     <Mail className="w-3.5 h-3.5" />

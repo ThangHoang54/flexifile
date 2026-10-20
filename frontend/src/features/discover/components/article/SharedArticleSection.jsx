@@ -42,7 +42,7 @@ const LiteYouTubeEmbed = ({ videoId, title, caption }) => {
               className="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:opacity-75 transition-opacity"
             />
             <div className="relative z-10 flex flex-col items-center gap-2 px-4">
-              <div className="w-12 h-12 rounded-full bg-white text-slate-900 flex items-center justify-center shadow-lg group-hover:bg-blue-600 group-hover:text-white transition-colors">
+              <div className="w-12 h-12 rounded-full bg-white text-slate-900 flex items-center justify-center shadow-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                 <Play className="w-5 h-5 fill-current ml-0.5" />
               </div>
               <span className="px-2.5 py-1 rounded-full bg-slate-900/85 text-[11px] font-semibold text-white">
@@ -124,7 +124,7 @@ const SharedArticleSection = ({ section }) => {
 
         <Link
           to="/convert"
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors no-underline shrink-0"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors no-underline shrink-0"
         >
           <span>Convert Format</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
