@@ -62,11 +62,11 @@ const WORKBENCH_PRESETS = [
         speed: '~1.4s',
         note: 'Keeps paragraphs, tables, and headings editable',
         track: {
-            title: 'Study and Relax',
+            title: 'Relaxing Piano Music',
             artist: 'Kevin MacLeod',
             license: 'CC BY 4.0',
-            audioUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/df/Study_And_Relax_by_Kevin_MacLeod.ogg',
-            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Study_And_Relax_by_Kevin_MacLeod.ogg'
+            audioUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Relaxing_Piano_Music_(ISRC_USUAN1500075).mp3',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Relaxing_Piano_Music_(ISRC_USUAN1500075).mp3'
         }
     },
     {
@@ -85,11 +85,11 @@ const WORKBENCH_PRESETS = [
         speed: '~1.9s',
         note: 'Extracts clean stereo audio track directly',
         track: {
-            title: 'Wholesome',
+            title: 'Ultralounge',
             artist: 'Kevin MacLeod',
             license: 'CC BY 4.0',
-            audioUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/e9/Wholesome_by_Kevin_MacLeod.ogg',
-            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Wholesome_by_Kevin_MacLeod.ogg'
+            audioUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ultralounge_(ISRC_USUAN1500017).mp3',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ultralounge_(ISRC_USUAN1500017).mp3'
         }
     },
     {
@@ -108,11 +108,11 @@ const WORKBENCH_PRESETS = [
         speed: '~0.9s',
         note: 'Snappy-compressed columnar output for analytics',
         track: {
-            title: 'Clean Soul',
+            title: 'Rollin at 5 (Electronic)',
             artist: 'Kevin MacLeod',
             license: 'CC BY 4.0',
-            audioUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/07/Kevin_MacLeod_-_Clean_Soul.ogg',
-            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Clean_Soul.ogg'
+            audioUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rollin_at_5_-_electronic_(ISRC_USUAN1400028).mp3',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Rollin_at_5_-_electronic_(ISRC_USUAN1400028).mp3'
         }
     }
 ];
