@@ -39,7 +39,7 @@ const Navigation = () => {
         <header
             className={`fixed top-0 inset-x-0 z-50 h-14 transition-colors duration-150 ${
                 isScrolled
-                    ? 'bg-surface/95 backdrop-blur-md border-b border-line'
+                    ? 'bg-surface/95 backdrop-blur-md border-b border-line shadow-2xs'
                     : 'bg-paper/95 backdrop-blur-md border-b border-line'
             }`}
         >
@@ -50,10 +50,10 @@ const Navigation = () => {
                 {/* Brand */}
                 <Link
                     to="/"
-                    className="flex items-center gap-2.5 no-underline shrink-0"
+                    className="flex items-center gap-2.5 no-underline shrink-0 group"
                     onClick={closeMobileMenu}
                 >
-                    <div className="w-7 h-7 bg-surface border border-line rounded-md flex items-center justify-center p-1">
+                    <div className="w-7 h-7 bg-chassis rounded-md flex items-center justify-center p-1 transition-transform duration-150 group-hover:scale-105">
                         <img
                             src="/FlexiFile-Logo.png"
                             className="w-full h-full object-contain select-none pointer-events-none"
@@ -62,7 +62,7 @@ const Navigation = () => {
                             height="24"
                         />
                     </div>
-                    <span className="font-display text-base font-extrabold text-ink tracking-tight">
+                    <span className="font-display text-base font-bold text-ink tracking-tight">
                         FlexiFile
                     </span>
                 </Link>
@@ -77,7 +77,7 @@ const Navigation = () => {
                             className={({ isActive }) =>
                                 `relative h-full px-3.5 inline-flex items-center text-sm transition-colors duration-150 no-underline ${
                                     isActive
-                                        ? 'font-semibold text-ink after:absolute after:inset-x-3.5 after:bottom-0 after:h-0.5 after:bg-ink'
+                                        ? 'font-semibold text-ink after:absolute after:inset-x-3.5 after:bottom-0 after:h-0.5 after:bg-accent'
                                         : 'font-medium text-muted hover:text-ink'
                                 }`
                             }
@@ -89,7 +89,7 @@ const Navigation = () => {
 
                 {/* Desktop CTA */}
                 <div className="hidden md:flex items-center shrink-0">
-                    <Button to="/convert" variant="primary" size="sm">
+                    <Button to="/convert" variant="accent" size="sm">
                         <span>Start Converting</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                     </Button>
@@ -109,7 +109,7 @@ const Navigation = () => {
 
             {/* Mobile Menu Drawer */}
             {isMobileMenuOpen && (
-                <div className="md:hidden bg-surface border-b border-line shadow-sm animate-fade-in">
+                <div className="md:hidden bg-surface border-b border-line shadow-md animate-fade-in">
                     <div className="max-w-7xl mx-auto px-4 py-3 space-y-1">
                         {navItems.map((item) => (
                             <NavLink
@@ -120,7 +120,7 @@ const Navigation = () => {
                                 className={({ isActive }) =>
                                     `block px-3 py-2.5 rounded-lg text-sm transition-colors no-underline ${
                                         isActive
-                                            ? 'bg-ink text-white font-semibold'
+                                            ? 'bg-chassis text-white font-semibold'
                                             : 'text-muted hover:text-ink hover:bg-surface-subtle font-medium'
                                     }`
                                 }

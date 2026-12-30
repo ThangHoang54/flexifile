@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { featuresData } from '../data/features';
 import { Check, ArrowRight, Search, X, BookOpen } from 'lucide-react';
 import Button from '../../../shared/components/Button';
+import FormatMotif from '../../../shared/components/FormatMotif';
 
 const INITIAL_VISIBLE_FORMATS = 12;
 
@@ -71,9 +72,9 @@ const Features = () => {
         <section id="feature" className="bg-paper py-14 sm:py-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header & Format Search Row */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-7">
                     <div>
-                        <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mb-2">
+                        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-2">
                             {featuresData.title}
                         </h2>
                         <p className="text-sm sm:text-base text-muted max-w-2xl leading-relaxed text-pretty">
@@ -117,11 +118,11 @@ const Features = () => {
                     </div>
                 </div>
 
-                {/* Swiss Underline Category Tab Bar */}
+                {/* Tactile Hardware Segmented Switch Bar */}
                 <div
                     role="tablist"
                     aria-label="Conversion categories"
-                    className="flex items-center gap-1 overflow-x-auto scrollbar-hide border-b border-line mb-6"
+                    className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-6"
                 >
                     {features.map((feature, index) => {
                         const isActive = activeFeature === index;
@@ -136,18 +137,22 @@ const Features = () => {
                                 role="tab"
                                 aria-selected={isActive}
                                 onClick={() => handleSelectCategory(index)}
-                                className={`relative px-4 py-3 text-sm whitespace-nowrap transition-colors cursor-pointer shrink-0 flex items-center gap-2 ${
+                                className={`px-4 py-3 rounded-lg border text-left transition-all duration-150 cursor-pointer active:translate-y-px flex items-center justify-between gap-2 ${
+                                    index === features.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                                } ${
                                     isActive
-                                        ? 'font-bold text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-ink'
-                                        : 'font-medium text-muted hover:text-ink'
+                                        ? 'bg-chassis text-white border-chassis btn-tactile'
+                                        : isSearchHit
+                                        ? 'bg-accent-soft text-ink border-accent'
+                                        : 'bg-surface text-ink border-line hover:border-ink'
                                 }`}
                             >
-                                <span>{feature.category}</span>
+                                <span className="text-sm font-bold truncate">
+                                    {feature.category}
+                                </span>
                                 <span
-                                    className={`font-mono text-xs px-1.5 py-0.5 rounded ${
+                                    className={`font-mono text-xs px-1.5 py-0.5 rounded shrink-0 ${
                                         isActive
-                                            ? 'bg-ink text-white'
-                                            : isSearchHit
                                             ? 'bg-accent text-white'
                                             : 'bg-surface-subtle text-muted'
                                     }`}
@@ -159,27 +164,33 @@ const Features = () => {
                     })}
                 </div>
 
-                {/* Specification Panel (Flat single card with hairline internal dividers) */}
+                {/* Elevated Specification Panel (Flat single card with hairline dividers) */}
                 <div
                     key={activeFeature}
                     role="tabpanel"
-                    className="bg-surface border border-line rounded-xl overflow-hidden animate-fade-in"
+                    className="bg-surface border border-line rounded-xl panel-elevated overflow-hidden animate-fade-in"
                 >
                     <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-line">
-                        {/* Left Column (7 cols): Overview, Formats & Actions */}
+                        {/* Left Column (7 cols): Overview, Motif, Formats & Actions */}
                         <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
                             <div>
-                                <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
-                                    <div>
-                                        <h3 className="text-2xl font-extrabold text-ink tracking-tight">
-                                            {activeData.category}
-                                        </h3>
-                                        <p className="text-xs font-medium text-subtle mt-0.5">
-                                            {activeData.tagline}
-                                        </p>
+                                <div className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-line">
+                                    <div className="flex items-center gap-3.5">
+                                        <FormatMotif
+                                            category={activeData.category}
+                                            className="w-12 h-8 text-ink shrink-0"
+                                        />
+                                        <div>
+                                            <h3 className="text-2xl font-bold text-ink tracking-tight">
+                                                {activeData.category}
+                                            </h3>
+                                            <p className="text-xs font-medium text-subtle mt-0.5">
+                                                {activeData.tagline}
+                                            </p>
+                                        </div>
                                     </div>
 
-                                    <p className="font-mono text-xs font-semibold text-muted tabular-nums">
+                                    <p className="font-mono text-xs font-semibold text-ink bg-surface-subtle border border-line px-2.5 py-1 rounded-md tabular-nums">
                                         {activeData.formatCount} formats · {activeData.pathCount} paths
                                     </p>
                                 </div>
@@ -191,7 +202,7 @@ const Features = () => {
                                 {/* Supported Formats */}
                                 <div>
                                     <div className="flex items-center justify-between mb-2.5">
-                                        <span className="text-xs font-bold uppercase tracking-wider text-ink">
+                                        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
                                             Supported Formats
                                         </span>
                                         {allFormats.length > INITIAL_VISIBLE_FORMATS && (
@@ -218,7 +229,7 @@ const Features = () => {
                                                     className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-semibold transition-colors ${
                                                         isMatched
                                                             ? 'bg-accent text-white'
-                                                            : 'bg-surface-subtle text-ink border border-line'
+                                                            : 'bg-paper text-ink border border-line'
                                                     }`}
                                                 >
                                                     .{fmt.toLowerCase()}
@@ -230,7 +241,7 @@ const Features = () => {
                                             <button
                                                 type="button"
                                                 onClick={() => setShowAllFormats(true)}
-                                                className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-accent-soft text-accent-dark border border-accent/25 hover:border-accent cursor-pointer"
+                                                className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-accent-soft text-accent-dark border border-accent/30 hover:border-accent cursor-pointer"
                                             >
                                                 +{hiddenFormatCount} more
                                             </button>
@@ -242,7 +253,7 @@ const Features = () => {
                             {/* Action Row */}
                             <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-line">
                                 <div className="flex flex-wrap items-center gap-2.5">
-                                    <Button to="/convert" variant="primary" size="md">
+                                    <Button to="/convert" variant="accent" size="md">
                                         <span>Convert {activeData.category}</span>
                                         <ArrowRight className="w-4 h-4" />
                                     </Button>
@@ -265,7 +276,7 @@ const Features = () => {
                         </div>
 
                         {/* Right Column (5 cols): Popular Conversion Flows & Highlights */}
-                        <div className="lg:col-span-5 p-6 sm:p-8 bg-paper/50 flex flex-col justify-between gap-6">
+                        <div className="lg:col-span-5 p-6 sm:p-8 bg-paper/60 flex flex-col justify-between gap-6">
                             {activeData.popularConversions && (
                                 <div>
                                     <div className="flex items-center justify-between mb-3">
@@ -282,7 +293,7 @@ const Features = () => {
                                             <li key={idx}>
                                                 <Link
                                                     to="/convert"
-                                                    className="group py-3 flex items-center justify-between gap-3 hover:bg-surface-subtle/60 -mx-2 px-2 rounded-md transition-colors no-underline"
+                                                    className="group py-3 flex items-center justify-between gap-3 hover:bg-surface-subtle/70 -mx-2 px-2 rounded-md transition-colors no-underline"
                                                 >
                                                     <div className="min-w-0">
                                                         <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-ink">
@@ -295,7 +306,7 @@ const Features = () => {
                                                         </p>
                                                     </div>
 
-                                                    <span className="text-xs font-medium text-subtle bg-surface-subtle border border-line px-2 py-0.5 rounded shrink-0">
+                                                    <span className="text-xs font-medium text-ink bg-surface border border-line px-2 py-0.5 rounded shrink-0">
                                                         {pair.tag}
                                                     </span>
                                                 </Link>
@@ -314,7 +325,7 @@ const Features = () => {
                                     {activeData.highlight.map((item, idx) => (
                                         <li key={idx} className="flex items-start gap-2.5">
                                             <Check
-                                                className="w-4 h-4 text-success shrink-0 mt-0.5"
+                                                className="w-4 h-4 text-accent shrink-0 mt-0.5"
                                                 strokeWidth={2.5}
                                             />
                                             <span className="text-sm text-muted leading-snug text-pretty">

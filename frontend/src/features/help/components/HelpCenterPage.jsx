@@ -53,8 +53,8 @@ const HelpCenterPage = () => {
                 {/* Left Column: Header, Search, Filters, Quick Links & Assistant CTA */}
                 <div className="lg:col-span-5 space-y-6">
                     <div>
-                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight leading-[1.08] mb-2">
-                            Help Center
+                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink tracking-tight leading-[1.06] mb-2">
+                            Help Center<span className="text-accent">.</span>
                         </h1>
                         <p className="text-sm sm:text-base text-muted leading-relaxed text-pretty">
                             Answers to common questions about supported formats, file limits, and privacy.
@@ -133,25 +133,25 @@ const HelpCenterPage = () => {
                     </div>
 
                     {/* Assistant & Converter CTA */}
-                    <div className="bg-ink text-white rounded-xl p-6 border border-ink">
+                    <div className="bg-chassis text-white rounded-xl p-6 border border-chassis-line chassis-elevated">
                         <h2 className="text-lg font-bold text-white mb-1.5">
                             Still need assistance?
                         </h2>
-                        <p className="text-white/80 mb-5 text-sm leading-relaxed text-pretty">
+                        <p className="text-chassis-muted mb-5 text-sm leading-relaxed text-pretty">
                             Ask the Flexi assistant about supported formats or conversion errors.
                         </p>
                         <div className="flex flex-wrap gap-2.5">
                             <button
                                 type="button"
                                 onClick={handleOpenAssistant}
-                                className="inline-flex items-center justify-center gap-2 bg-white hover:bg-accent-soft text-ink font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition-colors cursor-pointer"
+                                className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-lg btn-tactile transition-colors cursor-pointer"
                             >
-                                <MessageSquare className="w-4 h-4 text-accent" />
+                                <MessageSquare className="w-4 h-4" />
                                 <span>Ask Flexi Assistant</span>
                             </button>
                             <Link
                                 to="/convert"
-                                className="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition-colors no-underline"
+                                className="inline-flex items-center justify-center gap-1.5 bg-chassis-raised hover:bg-white/15 text-white border border-chassis-line font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition-colors no-underline"
                             >
                                 <span>Open Converter</span>
                                 <ArrowRight className="w-3.5 h-3.5" />
@@ -172,7 +172,7 @@ const HelpCenterPage = () => {
                     </div>
 
                     {filteredFaqs.length > 0 ? (
-                        <div className="bg-surface border border-line rounded-xl divide-y divide-line overflow-hidden">
+                        <div className="bg-surface border border-line rounded-xl panel-elevated divide-y divide-line overflow-hidden">
                             {filteredFaqs.map((faq, index) => {
                                 const isOpen = openIndex === index;
                                 return (

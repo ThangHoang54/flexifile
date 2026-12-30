@@ -44,13 +44,13 @@ function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="bg-surface border-t border-line w-full">
+        <footer className="bg-chassis text-white border-t border-chassis-line w-full">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-line">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-chassis-line">
                     {/* Brand Column */}
                     <div className="md:col-span-4 space-y-3">
                         <div className="flex items-center gap-2.5">
-                            <div className="w-7 h-7 rounded-md bg-paper border border-line flex items-center justify-center p-1">
+                            <div className="w-7 h-7 rounded-md bg-white flex items-center justify-center p-1">
                                 <img
                                     src="/FlexiFile-Logo.png"
                                     alt=""
@@ -58,12 +58,12 @@ function Footer() {
                                     aria-hidden="true"
                                 />
                             </div>
-                            <span className="font-display text-base font-extrabold text-ink tracking-tight">
+                            <span className="font-display text-base font-bold text-white tracking-tight">
                                 FlexiFile
                             </span>
                         </div>
 
-                        <p className="text-xs text-muted leading-relaxed text-pretty max-w-sm">
+                        <p className="text-xs text-chassis-muted leading-relaxed text-pretty max-w-sm">
                             Convert documents, images, audio, video, archives, and structured data with zero watermarks and automatic 30-minute deletion.
                         </p>
 
@@ -77,7 +77,7 @@ function Footer() {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label={`FlexiFile on ${item.label}`}
-                                        className="w-8 h-8 rounded-lg bg-paper border border-line hover:border-ink hover:bg-ink text-muted hover:text-white flex items-center justify-center transition-colors duration-150"
+                                        className="w-8 h-8 rounded-lg bg-chassis-raised border border-chassis-line hover:border-accent-bright text-chassis-muted hover:text-white flex items-center justify-center transition-colors duration-150"
                                     >
                                         <SocialIcon className="w-4 h-4" />
                                     </a>
@@ -89,7 +89,7 @@ function Footer() {
                     {/* Navigation Columns */}
                     <nav aria-label="Footer navigation" className="md:col-span-4 grid grid-cols-2 gap-6">
                         <div>
-                            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink mb-3">
+                            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-3">
                                 Navigate
                             </h2>
                             <ul className="space-y-2">
@@ -102,7 +102,7 @@ function Footer() {
                                     <li key={item.label}>
                                         <Link
                                             to={item.to}
-                                            className="text-xs text-muted hover:text-ink transition-colors font-medium no-underline"
+                                            className="text-xs text-chassis-muted hover:text-white transition-colors font-medium no-underline"
                                         >
                                             {item.label}
                                         </Link>
@@ -112,7 +112,7 @@ function Footer() {
                         </div>
 
                         <div>
-                            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink mb-3">
+                            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-3">
                                 Resources
                             </h2>
                             <ul className="space-y-2">
@@ -125,7 +125,7 @@ function Footer() {
                                     <li key={item.label}>
                                         <Link
                                             to={item.to}
-                                            className="text-xs text-muted hover:text-ink transition-colors font-medium no-underline"
+                                            className="text-xs text-chassis-muted hover:text-white transition-colors font-medium no-underline"
                                         >
                                             {item.label}
                                         </Link>
@@ -135,12 +135,12 @@ function Footer() {
                         </div>
                     </nav>
 
-                    {/* Newsletter Column (Unboxed, hairline-aligned) */}
+                    {/* Newsletter Column */}
                     <div className="md:col-span-4">
-                        <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink mb-2">
+                        <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-2">
                             Release Updates
                         </h2>
-                        <p className="text-xs text-muted leading-relaxed text-pretty mb-3">
+                        <p className="text-xs text-chassis-muted leading-relaxed text-pretty mb-3">
                             Get notified when we add new formats or conversion tools.
                         </p>
 
@@ -157,14 +157,14 @@ function Footer() {
                                     setStatus(null);
                                 }}
                                 placeholder="you@domain.com"
-                                className="flex-1 min-w-0 rounded-lg bg-paper border border-line-strong px-3 py-2 text-xs text-ink placeholder:text-subtle focus:bg-surface focus:border-ink transition-colors"
+                                className="flex-1 min-w-0 rounded-lg bg-chassis-raised border border-chassis-line px-3 py-2 text-xs text-white placeholder:text-chassis-muted focus:border-accent-bright transition-colors"
                                 aria-invalid={status === "error"}
                             />
 
                             <button
                                 type="submit"
                                 disabled={status === "loading"}
-                                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white hover:bg-accent transition-colors disabled:opacity-50 cursor-pointer shrink-0"
+                                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent hover:bg-accent-dark px-4 py-2 text-xs font-semibold text-white btn-tactile transition-colors disabled:opacity-50 cursor-pointer shrink-0"
                             >
                                 <Mail className="w-3.5 h-3.5" />
                                 <span>{status === "loading" ? "Sending..." : "Subscribe"}</span>
@@ -172,12 +172,12 @@ function Footer() {
                         </form>
 
                         {status === "success" && (
-                            <p className="text-xs text-success font-medium mt-2">
+                            <p className="text-xs text-emerald-300 font-medium mt-2">
                                 Subscribed. Check your inbox for confirmation.
                             </p>
                         )}
                         {status === "error" && (
-                            <p className="text-xs text-danger font-medium mt-2">
+                            <p className="text-xs text-red-300 font-medium mt-2">
                                 Please enter a valid email address.
                             </p>
                         )}
@@ -186,9 +186,9 @@ function Footer() {
 
                 {/* Bottom Bar */}
                 <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                    <p className="text-xs text-muted text-pretty">
+                    <p className="text-xs text-chassis-muted text-pretty">
                         © 2025–{currentYear} FlexiFile · Built by{" "}
-                        <span className="whitespace-nowrap font-medium text-ink">Hoang Minh Thang</span>
+                        <span className="whitespace-nowrap font-medium text-white">Hoang Minh Thang</span>
                     </p>
 
                     <div className="flex items-center gap-4">
@@ -200,7 +200,7 @@ function Footer() {
                             <Link
                                 key={item.label}
                                 to={item.to}
-                                className="text-xs text-muted hover:text-ink transition-colors font-medium no-underline"
+                                className="text-xs text-chassis-muted hover:text-white transition-colors font-medium no-underline"
                             >
                                 {item.label}
                             </Link>
