@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Mail, Linkedin, Github, ArrowUpRight } from "lucide-react";
+import { Mail, Linkedin, Github, Coffee, ArrowUpRight } from "lucide-react";
 import { sendWelcomeEmail } from "../../core/api/emailClient";
+import { KOFI_HANDLE, LOCAL_SUPPORT_LABEL, openSupportModal } from "../../core/config/support";
 import { Link } from "react-router-dom";
 
 const resourceLinks = [
@@ -182,6 +183,26 @@ function Footer() {
                                         </li>
                                     );
                                 })}
+                                <li>
+                                    <button
+                                        type="button"
+                                        onClick={() => openSupportModal('worldwide')}
+                                        className="w-full group py-3 flex items-center justify-between gap-3 text-left text-chassis-muted hover:text-white transition-colors cursor-pointer"
+                                    >
+                                        <div className="flex items-center gap-2.5 min-w-0">
+                                            <Coffee className="w-4 h-4 text-accent-bright shrink-0" aria-hidden="true" />
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-semibold text-white truncate">
+                                                    Support FlexiFile
+                                                </p>
+                                                <p className="font-mono text-xs text-chassis-muted truncate">
+                                                    {KOFI_HANDLE} · {LOCAL_SUPPORT_LABEL}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <ArrowUpRight className="w-4 h-4 text-chassis-muted group-hover:text-white shrink-0 transition-colors" />
+                                    </button>
+                                </li>
                             </ul>
                         </div>
                     </div>

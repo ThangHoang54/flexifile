@@ -179,6 +179,13 @@ h1, h2, h3, h4 {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px -16px rgba(22, 22, 21, 0.45);
 }
 
+/* Prevent casual drag/long-press saving on images */
+img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+}
+
 /* Lightweight CSS animations (calm ease-out, zero bounce/elastic easing) */
 @keyframes fade-in {
     from {

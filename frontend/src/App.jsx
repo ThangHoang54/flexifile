@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 
@@ -9,6 +9,8 @@ import PageLoader from './shared/components/PageLoader';
 import Navigation from './shared/components/Navigation';
 import Footer from './shared/components/Footer';
 import UniversalDropOverlay from './shared/components/UniversalDropOverlay';
+import SupportToast from './shared/components/SupportToast';
+import SupportModal from './shared/components/SupportModal';
 
 import { HomePage } from './features/home';
 
@@ -34,6 +36,20 @@ const TermsPage = lazy(() => import('./features/legal').then(m => ({ default: m.
 const SecurityPage = lazy(() => import('./features/legal').then(m => ({ default: m.SecurityPage })));
 
 const App = () => {
+  useEffect(() => {
+    const preventImageSave = (e) => {
+      if (e.target instanceof Element && e.target.closest('img')) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener('contextmenu', preventImageSave);
+    document.addEventListener('dragstart', preventImageSave);
+    return () => {
+      document.removeEventListener('contextmenu', preventImageSave);
+      document.removeEventListener('dragstart', preventImageSave);
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-paper text-ink pt-16 flex flex-col">
@@ -72,6 +88,8 @@ const App = () => {
             <ChatWidget />
         </Suspense>
 
+        <SupportToast />
+        <SupportModal />
         <Analytics />
         <Footer />
     </div>

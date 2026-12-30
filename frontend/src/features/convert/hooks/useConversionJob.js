@@ -457,6 +457,7 @@ export const useConversionJob = () => {
                 `Converted ${completedCount} file${completedCount > 1 ? 's' : ''}. Ready to download.`,
                 'success'
             );
+            window.dispatchEvent(new CustomEvent('flexifile:conversion-complete'));
         }
     };
 
