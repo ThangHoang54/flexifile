@@ -94,17 +94,18 @@ const Navigation = () => {
                         ))}
                     </div>
 
-                    {/* Desktop Search Palette Trigger, GitHub Repo & CTA */}
+                    {/* Desktop Right Controls: Quiet Utilities + Single Primary 3D CTA */}
                     <div className="hidden md:flex items-center gap-2 shrink-0">
                         <button
                             type="button"
                             onClick={() => setIsPaletteOpen(true)}
                             aria-label="Search conversion paths (Ctrl+K)"
-                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-surface border-2 border-line-strong shadow-[0_3px_0_#c2c8d0] active:translate-y-[2px] active:shadow-[0_1px_0_#c2c8d0] text-xs font-bold text-muted hover:text-ink transition-all cursor-pointer"
+                            title="Search 163 conversion paths (Ctrl+K)"
+                            className="h-10 inline-flex items-center gap-2 px-3 rounded-2xl bg-surface border-2 border-line hover:border-line-strong text-xs font-bold text-muted hover:text-ink transition-colors cursor-pointer"
                         >
-                            <Search className="w-3.5 h-3.5 text-subtle" />
-                            <span>Find format...</span>
-                            <kbd className="font-mono text-xs px-1.5 py-0.5 rounded-md bg-paper border border-line text-subtle">
+                            <Search className="w-4 h-4 text-subtle shrink-0" />
+                            <span className="hidden lg:inline">Search</span>
+                            <kbd className="hidden lg:inline font-mono text-xs px-1.5 py-0.5 rounded-md bg-paper border border-line text-subtle">
                                 Ctrl K
                             </kbd>
                         </button>
@@ -115,13 +116,18 @@ const Navigation = () => {
                             rel="noopener noreferrer"
                             aria-label="View FlexiFile repository on GitHub"
                             title="View source on GitHub"
-                            className="w-9 h-9 rounded-2xl bg-surface border-2 border-line-strong shadow-[0_3px_0_#c2c8d0] active:translate-y-[2px] active:shadow-[0_1px_0_#c2c8d0] text-muted hover:text-ink flex items-center justify-center transition-all"
+                            className="w-10 h-10 rounded-2xl text-muted hover:text-ink hover:bg-surface-subtle flex items-center justify-center transition-colors"
                         >
                             <Github className="w-4 h-4" />
                         </a>
 
-                        <Button to="/convert" variant="accent" size="sm">
-                            <span>Start Converting</span>
+                        <Button
+                            to="/convert"
+                            variant="accent"
+                            size="sm"
+                            className="h-10 px-4 !shadow-[0_3px_0_#8c2d08] active:!translate-y-[2px] active:!shadow-[0_1px_0_#8c2d08]"
+                        >
+                            <span>Convert</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                         </Button>
                     </div>
@@ -131,7 +137,7 @@ const Navigation = () => {
                         <button
                             type="button"
                             onClick={() => setIsPaletteOpen(true)}
-                            className="p-2 text-ink hover:bg-surface-subtle rounded-lg transition-colors cursor-pointer"
+                            className="w-10 h-10 flex items-center justify-center text-ink hover:bg-surface-subtle rounded-2xl transition-colors cursor-pointer"
                             aria-label="Search conversion paths"
                         >
                             <Search className="w-5 h-5" />
@@ -139,7 +145,7 @@ const Navigation = () => {
                         <button
                             type="button"
                             onClick={toggleMobileMenu}
-                            className="p-2 text-ink hover:bg-surface-subtle rounded-lg transition-colors cursor-pointer"
+                            className="w-10 h-10 flex items-center justify-center text-ink hover:bg-surface-subtle rounded-2xl transition-colors cursor-pointer"
                             aria-label="Toggle navigation menu"
                             aria-expanded={isMobileMenuOpen}
                         >
