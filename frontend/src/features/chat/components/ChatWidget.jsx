@@ -368,7 +368,7 @@ const ChatWidget = () => {
                     <div className="p-3 bg-surface shrink-0 border-t-2 border-line">
                         <form
                             onSubmit={handleSubmit}
-                            className="flex items-center gap-1.5 bg-paper border-2 border-line-strong rounded-2xl p-1.5 focus-within:bg-surface focus-within:border-accent transition-colors"
+                            className="flex items-center gap-1.5 bg-paper border-2 border-line-strong rounded-2xl p-1.5 focus-within:bg-surface focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20 transition-all"
                         >
                             <label htmlFor="flexi-chat-input" className="sr-only">
                                 Ask Flexi about formats or conversions
@@ -380,7 +380,7 @@ const ChatWidget = () => {
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 placeholder="Ask about formats or conversions..."
-                                className="flex-1 min-w-0 px-3 py-1 bg-transparent border-none text-ink text-sm font-semibold placeholder:text-subtle disabled:opacity-50"
+                                className="flex-1 min-w-0 px-3 py-1 bg-transparent border-none outline-none focus:outline-none focus-visible:outline-none text-ink text-sm font-semibold placeholder:text-subtle disabled:opacity-50"
                                 disabled={isLoading}
                                 autoComplete="off"
                             />

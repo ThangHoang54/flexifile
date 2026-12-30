@@ -124,7 +124,7 @@ const CommandPalette = ({ isOpen, onClose }) => {
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="Type a format or pair (e.g. heic jpg, pdf docx, mp3)..."
-                        className="flex-1 min-w-0 bg-transparent border-none text-sm text-white placeholder:text-chassis-muted focus:outline-none"
+                        className="flex-1 min-w-0 bg-transparent border-none outline-none focus:outline-none focus-visible:outline-none text-sm text-white placeholder:text-chassis-muted"
                         autoComplete="off"
                     />
                     <button
