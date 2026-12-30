@@ -21,9 +21,9 @@ Keep future frontend updates consistent with these rules. Every rule below match
 
 - **Buttons**: Use `src/shared/components/Button.jsx` or the `.btn-duo-*` classes in `index.css` (`btn-duo-accent`, `btn-duo-primary`, `btn-duo-secondary`, `btn-duo-success`, `btn-duo-dark-outline`).
   - Shape: `rounded-2xl`, `border-2`, bold uppercase tracked label.
-  - Feel: 4px solid bottom lip that presses down 3px on `:active`.
+  - Feel: Use a thicker native bottom border (`border-b-[5px]`) that collapses to `border-b-2` + `translateY(3px)` on `:active`. Do not use hard-offset `box-shadow: 0 4px 0` (triggers Impeccable's hard-offset-shadow advisory).
 - **Navbar**: Keep right-side controls at a uniform `h-10` height with quiet utility buttons (Search, GitHub) and one primary 3D CTA. Active nav links use the framed pill (`bg-accent-soft text-accent border-2 border-accent/40`).
-- **Cards & inputs**: Use `rounded-2xl border-2 border-line` with a subtle `shadow-[0_4px_0_#dde1e6]` bottom lip. Inputs use `rounded-2xl border-2 border-line-strong` and `focus:border-accent`.
+- **Cards & inputs**: Use `rounded-2xl border-2 border-line border-b-[5px] border-b-line-strong` for tactile cards. Inputs use `rounded-2xl border-2 border-line-strong` and `focus:border-accent`.
 - **No nested cards**: Never place a bordered rounded card inside another bordered rounded card. Separate sections inside a panel with `border-t-2 border-line` dividers.
 
 ## 4. Headings, Icons & Motion

@@ -36,7 +36,7 @@ const LegalLayout = ({ title, intro, meta = [], items = [], footer }) => {
                         return (
                             <section
                                 key={item.title}
-                                className={`bg-surface rounded-2xl border-2 border-line shadow-[0_4px_0_#dde1e6] p-6 flex flex-col justify-between ${
+                                className={`bg-surface rounded-2xl border-2 border-line border-b-[5px] border-b-line-strong p-6 flex flex-col justify-between ${
                                     item.fullWidth ? 'md:col-span-2' : ''
                                 }`}
                             >

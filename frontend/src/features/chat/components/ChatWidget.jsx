@@ -234,7 +234,7 @@ const ChatWidget = () => {
                 <div
                     role="dialog"
                     aria-label="Flexi Assistant"
-                    className="animate-fade-in bg-surface rounded-2xl shadow-[0_6px_0_#c2c8d0,0_18px_36px_-10px_rgba(22,22,21,0.22)] w-full sm:w-[380px] h-[min(480px,calc(100dvh-5.5rem))] sm:h-[min(520px,calc(100svh-9.5rem))] flex flex-col border-2 border-line-strong overflow-hidden origin-bottom-right"
+                    className="animate-fade-in bg-surface rounded-2xl shadow-xl w-full sm:w-[380px] h-[min(480px,calc(100dvh-5.5rem))] sm:h-[min(520px,calc(100svh-9.5rem))] flex flex-col border-2 border-line-strong border-b-[5px] overflow-hidden origin-bottom-right"
                 >
                     {/* Header */}
                     <div className="px-4 py-3 flex justify-between items-center shrink-0 bg-surface border-b-2 border-line">
@@ -350,7 +350,7 @@ const ChatWidget = () => {
                                                 key={item.label}
                                                 type="button"
                                                 onClick={() => handleQuickPrompt(item.prompt)}
-                                                className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-surface border-2 border-line-strong shadow-[0_3px_0_#c2c8d0] active:translate-y-[2px] active:shadow-[0_1px_0_#c2c8d0] hover:bg-paper text-left text-xs font-bold text-ink transition-all cursor-pointer"
+                                                className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-surface border-2 border-line-strong border-b-4 active:translate-y-[2px] active:border-b-2 hover:bg-paper text-left text-xs font-bold text-ink transition-all cursor-pointer"
                                             >
                                                 <ChipIcon className="w-3.5 h-3.5 shrink-0 text-muted" />
                                                 <span className="truncate">{item.label}</span>
@@ -392,7 +392,7 @@ const ChatWidget = () => {
                                 className={`rounded-xl w-9 h-9 flex items-center justify-center transition-all shrink-0 ${
                                     !input.trim() || isLoading
                                         ? 'bg-surface-subtle text-subtle cursor-not-allowed'
-                                        : 'bg-accent text-white shadow-[0_3px_0_#8c2d08] active:translate-y-[2px] active:shadow-[0_1px_0_#8c2d08] cursor-pointer'
+                                        : 'bg-accent text-white border-b-4 border-b-[#8c2d08] active:translate-y-[2px] active:border-b-2 cursor-pointer'
                                 }`}
                             >
                                 <ArrowUp className="w-4 h-4" />
@@ -409,8 +409,8 @@ const ChatWidget = () => {
                 aria-label={isOpen ? 'Close Flexi Assistant' : 'Open Flexi Assistant'}
                 className={`h-13 rounded-2xl border-2 transition-all duration-100 items-center justify-center relative z-50 shrink-0 cursor-pointer ${
                     isOpen
-                        ? 'hidden sm:flex w-13 bg-chassis border-chassis text-white shadow-[0_4px_0_#000000] active:translate-y-[3px] active:shadow-[0_1px_0_#000000]'
-                        : 'flex px-4 gap-2.5 bg-surface hover:bg-paper text-ink border-line-strong shadow-[0_4px_0_#c2c8d0] active:translate-y-[3px] active:shadow-[0_1px_0_#c2c8d0]'
+                        ? 'hidden sm:flex w-13 bg-chassis border-chassis border-b-[5px] border-b-black text-white active:translate-y-[3px] active:border-b-2'
+                        : 'flex px-4 gap-2.5 bg-surface hover:bg-paper text-ink border-line-strong border-b-[5px] border-b-line-strong active:translate-y-[3px] active:border-b-2'
                 }`}
             >
                 {isOpen ? (

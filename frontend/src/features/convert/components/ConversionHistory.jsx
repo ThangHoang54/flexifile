@@ -32,7 +32,7 @@ const ConversionHistory = ({ items = [], onRemove, onClear }) => {
     return (
         <section
             aria-label="Session conversion history"
-            className="mt-6 bg-surface border-2 border-line rounded-2xl shadow-[0_4px_0_#dde1e6] overflow-hidden animate-fade-in"
+            className="mt-6 bg-surface border-2 border-line border-b-[5px] border-b-line-strong rounded-2xl overflow-hidden animate-fade-in"
         >
             <div className="px-5 py-3 bg-paper border-b border-line flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">

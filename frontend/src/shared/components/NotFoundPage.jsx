@@ -6,7 +6,7 @@ import Button from "./Button";
 const NotFoundPage = () => {
     return (
         <main className="screen-section bg-paper px-4 py-12">
-            <div className="max-w-lg w-full mx-auto bg-surface rounded-2xl border-2 border-line shadow-[0_4px_0_#dde1e6] p-8 sm:p-10 animate-fade-in">
+            <div className="max-w-lg w-full mx-auto bg-surface rounded-2xl border-2 border-line border-b-[5px] border-b-line-strong p-8 sm:p-10 animate-fade-in">
                 <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mb-3">
                     404: Page not found
                 </h1>

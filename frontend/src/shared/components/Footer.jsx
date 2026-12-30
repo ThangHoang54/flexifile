@@ -203,8 +203,8 @@ function Footer() {
                     aria-hidden="true"
                     className="pt-2 -mb-3 sm:-mb-5 lg:-mb-7 select-none pointer-events-none overflow-hidden"
                 >
-                    <p className="font-display font-bold text-white/10 tracking-[-0.05em] leading-[0.82] text-[20vw] lg:text-[11.5rem] text-center whitespace-nowrap">
-                        FLEXIFILE<span className="text-accent">.</span>
+                    <p className="font-display font-bold text-[#6e6c66] tracking-[-0.05em] leading-[0.82] text-[20vw] lg:text-[11.5rem] text-center whitespace-nowrap">
+                        FLEXIFILE<span className="text-accent-bright">.</span>
                     </p>
                 </div>
             </div>

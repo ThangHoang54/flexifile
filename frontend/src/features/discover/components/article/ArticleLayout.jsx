@@ -93,7 +93,7 @@ const ArticleLayout = ({
                 </div>
 
                 {/* Active Page Surface (Flat card with hairline internal sections) */}
-                <div className="lg:col-span-9 bg-surface border-2 border-line rounded-2xl shadow-[0_4px_0_#dde1e6] overflow-hidden">
+                <div className="lg:col-span-9 bg-surface border-2 border-line border-b-[5px] border-b-line-strong rounded-2xl overflow-hidden">
                     <div key={activeId} className="p-6 sm:p-8 animate-fade-in">
                         {activeId === "overview" && (
                             <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
