@@ -11,13 +11,16 @@ import {
     RotateCcw,
     ShieldCheck,
     Clock,
-    HardDrive
+    HardDrive,
+    Zap
 } from 'lucide-react';
 import { useConversionJob } from '../hooks/useConversionJob';
 import { getFileExtension } from '../utils/getFileExtension';
 import { getFileIcon } from '../utils/getFileIcon';
 import { estimateConversionTime } from '../utils/estimateConversionTime';
+import { canConvertLocally } from '../utils/localConverter';
 import FilePreview from './FilePreview';
+import ConversionHistory from './ConversionHistory';
 
 const DOWNLOAD_EXPIRY_SEC = 30 * 60; // 30 minutes
 const RING_LENGTH = 2 * Math.PI * 16;
@@ -51,6 +54,9 @@ const ConvertFile = () => {
         dragActive,
         availableOptions,
         timeLeft,
+        history,
+        removeHistoryItem,
+        clearHistory,
         fileInputRef,
         handleDrag,
         handleDrop,
@@ -90,6 +96,8 @@ const ConvertFile = () => {
 
     const fileExt = file ? getFileExtension(file.name) : '';
     const CurrentFileIcon = file ? getFileIcon(fileExt) : Upload;
+    const selectedTargetExt = mode ? (mode.split('-to-')[1] || '') : '';
+    const isInstantLocal = Boolean(file && mode && canConvertLocally(fileExt, selectedTargetExt));
 
     const isBusy = jobStatus === 'UPLOADING' || jobStatus === 'CONVERTING';
     const isDone = jobStatus === 'COMPLETED' && downloadUrl && timeLeft > 0;
@@ -320,6 +328,8 @@ const ConvertFile = () => {
                                         {availableOptions.map((option) => {
                                             const OptionIcon = option.icon;
                                             const isSelected = mode === option.value;
+                                            const targetExt = option.value.split('-to-')[1] || '';
+                                            const runsLocally = canConvertLocally(fileExt, targetExt);
                                             const estimated = estimateConversionTime(file, option.value);
 
                                             return (
@@ -345,11 +355,18 @@ const ConvertFile = () => {
                                                         </span>
                                                     </div>
                                                     <p
-                                                        className={`font-mono text-xs mt-1 ${
+                                                        className={`font-mono text-xs mt-1 inline-flex items-center gap-1 ${
                                                             isSelected ? 'text-chassis-muted' : 'text-subtle'
                                                         }`}
                                                     >
-                                                        ~{estimated}s
+                                                        {runsLocally ? (
+                                                            <>
+                                                                <Zap className="w-3 h-3 text-accent" />
+                                                                <span>Instant · Local</span>
+                                                            </>
+                                                        ) : (
+                                                            <span>~{estimated}s</span>
+                                                        )}
                                                     </p>
                                                     {isSelected && (
                                                         <div className="absolute top-3 right-3">
@@ -366,6 +383,12 @@ const ConvertFile = () => {
                             {/* Step 3: Convert Action & Progress */}
                             {mode && !isDone && jobStatus !== 'FAILED' && (
                                 <div className="p-5 sm:p-6 border-t border-line">
+                                    {isInstantLocal && (
+                                        <p className="flex items-center gap-1.5 font-mono text-xs text-success font-medium mb-3">
+                                            <Zap className="w-3.5 h-3.5 shrink-0" />
+                                            <span>Runs locally in your browser · 0 bytes uploaded</span>
+                                        </p>
+                                    )}
                                     <button
                                         type="button"
                                         onClick={handleSubmit}
@@ -385,12 +408,12 @@ const ConvertFile = () => {
                                         {jobStatus === 'CONVERTING' && (
                                             <>
                                                 <Loader2 className="w-4 h-4 animate-spin" />
-                                                <span>Converting file...</span>
+                                                <span>{isInstantLocal ? 'Converting locally...' : 'Converting file...'}</span>
                                             </>
                                         )}
                                         {jobStatus === 'IDLE' && (
                                             <>
-                                                <span>Convert File Now</span>
+                                                <span>{isInstantLocal ? 'Convert Instantly in Browser' : 'Convert File Now'}</span>
                                                 <ArrowRight className="w-4 h-4" />
                                             </>
                                         )}
@@ -457,44 +480,60 @@ const ConvertFile = () => {
                                         </span>
                                     </div>
 
-                                    <div className="flex items-center gap-3.5 py-3 border-y border-line">
-                                        <svg className="w-9 h-9 shrink-0 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
-                                            <circle
-                                                cx="18"
-                                                cy="18"
-                                                r="16"
-                                                fill="none"
-                                                className="stroke-current text-line"
-                                                strokeWidth="3.5"
-                                            />
-                                            <circle
-                                                cx="18"
-                                                cy="18"
-                                                r="16"
-                                                fill="none"
-                                                className="stroke-current text-success"
-                                                strokeWidth="3.5"
-                                                strokeLinecap="round"
-                                                strokeDasharray={RING_LENGTH}
-                                                strokeDashoffset={
-                                                    RING_LENGTH * (1 - Math.max(0, timeLeft / DOWNLOAD_EXPIRY_SEC))
-                                                }
-                                                style={{ transition: 'stroke-dashoffset 1s linear' }}
-                                            />
-                                        </svg>
-                                        <div>
-                                            <p className="text-ink text-xs sm:text-sm font-semibold">
-                                                Download link active for{' '}
-                                                <span className="font-mono font-bold tabular-nums text-success">
-                                                    {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
-                                                </span>{' '}
-                                                mins
-                                            </p>
-                                            <p className="text-xs text-muted mt-0.5">
-                                                Deleted automatically from our servers after 30 minutes.
-                                            </p>
+                                    {downloadUrl.engine === 'local' ? (
+                                        <div className="flex items-center justify-between gap-3 py-3 border-y border-line text-xs">
+                                            <span className="inline-flex items-center gap-2 font-semibold text-ink">
+                                                <Zap className="w-4 h-4 text-accent shrink-0" />
+                                                <span>
+                                                    Converted locally in {downloadUrl.durationMs}ms · 0 bytes uploaded
+                                                </span>
+                                            </span>
+                                            {downloadUrl.outputSize ? (
+                                                <span className="font-mono font-semibold text-success shrink-0">
+                                                    {formatFileSize(downloadUrl.inputSize)} → {formatFileSize(downloadUrl.outputSize)}
+                                                </span>
+                                            ) : null}
                                         </div>
-                                    </div>
+                                    ) : (
+                                        <div className="flex items-center gap-3.5 py-3 border-y border-line">
+                                            <svg className="w-9 h-9 shrink-0 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                                                <circle
+                                                    cx="18"
+                                                    cy="18"
+                                                    r="16"
+                                                    fill="none"
+                                                    className="stroke-current text-line"
+                                                    strokeWidth="3.5"
+                                                />
+                                                <circle
+                                                    cx="18"
+                                                    cy="18"
+                                                    r="16"
+                                                    fill="none"
+                                                    className="stroke-current text-success"
+                                                    strokeWidth="3.5"
+                                                    strokeLinecap="round"
+                                                    strokeDasharray={RING_LENGTH}
+                                                    strokeDashoffset={
+                                                        RING_LENGTH * (1 - Math.max(0, timeLeft / DOWNLOAD_EXPIRY_SEC))
+                                                    }
+                                                    style={{ transition: 'stroke-dashoffset 1s linear' }}
+                                                />
+                                            </svg>
+                                            <div>
+                                                <p className="text-ink text-xs sm:text-sm font-semibold">
+                                                    Download link active for{' '}
+                                                    <span className="font-mono font-bold tabular-nums text-success">
+                                                        {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
+                                                    </span>{' '}
+                                                    mins
+                                                </p>
+                                                <p className="text-xs text-muted mt-0.5">
+                                                    Deleted automatically from our servers after 30 minutes.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    )}
 
                                     <div className="flex flex-col sm:flex-row gap-2.5">
                                         <a
@@ -520,6 +559,13 @@ const ConvertFile = () => {
                             )}
                         </div>
                     )}
+
+                    {/* Session Conversion History */}
+                    <ConversionHistory
+                        items={history}
+                        onRemove={removeHistoryItem}
+                        onClear={clearHistory}
+                    />
                 </div>
             </div>
         </main>
