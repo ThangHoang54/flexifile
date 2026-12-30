@@ -113,9 +113,10 @@ const Hero = () => {
         setIsAutoPlaying(false);
     };
 
-    const forwardFileToConverter = (selectedFile) => {
-        if (!selectedFile) return;
-        navigate('/convert', { state: { initialFile: selectedFile } });
+    const forwardFilesToConverter = (fileList) => {
+        const files = Array.from(fileList || []).filter(Boolean);
+        if (files.length === 0) return;
+        navigate('/convert', { state: { initialFiles: files, initialFile: files[0] } });
     };
 
     const handleDrag = (e) => {
@@ -129,8 +130,8 @@ const Hero = () => {
         e.preventDefault();
         e.stopPropagation();
         setDragActive(false);
-        if (e.dataTransfer.files?.[0]) {
-            forwardFileToConverter(e.dataTransfer.files[0]);
+        if (e.dataTransfer.files?.length > 0) {
+            forwardFilesToConverter(e.dataTransfer.files);
         }
     };
 
@@ -142,7 +143,7 @@ const Hero = () => {
     };
 
     return (
-        <section id="hero" className="relative overflow-hidden bg-paper border-b border-line">
+        <section id="hero" className="relative overflow-hidden bg-paper border-b-2 border-line">
             {/* Interactive ReactBits DotGrid Canvas */}
             <DotGrid />
 
@@ -150,7 +151,7 @@ const Hero = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                     {/* Left Column: Editorial Display Headline, CTAs & Animated CountUp Telemetry */}
                     <div className="lg:col-span-6 animate-fade-in">
-                        <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-ink tracking-tight leading-[1.05] text-balance mb-5">
+                        <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-ink tracking-tight leading-[1.06] text-balance mb-5">
                             Convert any file without limits or watermarks
                             <span className="text-accent">.</span>
                         </h1>
@@ -159,7 +160,7 @@ const Hero = () => {
                             {heroData.description}
                         </p>
 
-                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-10">
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
                             <Button to="/convert" variant="accent" size="lg">
                                 <span>Open Converter</span>
                                 <ArrowRight className="w-4 h-4" />
@@ -171,12 +172,12 @@ const Hero = () => {
                         </div>
 
                         {/* Horizontal Hairline Telemetry Strip with CountUp */}
-                        <dl className="grid grid-cols-2 sm:grid-cols-4 border-t border-line-strong pt-6 gap-y-5 gap-x-6">
+                        <dl className="grid grid-cols-2 sm:grid-cols-4 border-t-2 border-line pt-6 gap-y-5 gap-x-6">
                             <div>
                                 <dt className="font-mono text-xs font-medium text-subtle mb-1">
                                     Supported formats
                                 </dt>
-                                <dd className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight tabular-nums">
+                                <dd className="font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight tabular-nums">
                                     <CountUp to={73} duration={750} />
                                 </dd>
                             </div>
@@ -184,7 +185,7 @@ const Hero = () => {
                                 <dt className="font-mono text-xs font-medium text-subtle mb-1">
                                     Conversion paths
                                 </dt>
-                                <dd className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight tabular-nums">
+                                <dd className="font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight tabular-nums">
                                     <CountUp to={163} duration={900} />
                                 </dd>
                             </div>
@@ -192,7 +193,7 @@ const Hero = () => {
                                 <dt className="font-mono text-xs font-medium text-subtle mb-1">
                                     Files converted
                                 </dt>
-                                <dd className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight tabular-nums">
+                                <dd className="font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight tabular-nums">
                                     <CountUp to={displayedCount} duration={1050} format={formatLargeNumber} />
                                 </dd>
                             </div>
@@ -200,40 +201,54 @@ const Hero = () => {
                                 <dt className="font-mono text-xs font-medium text-subtle mb-1">
                                     Auto-delete window
                                 </dt>
-                                <dd className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight tabular-nums">
+                                <dd className="font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight tabular-nums">
                                     30 min
                                 </dd>
                             </div>
                         </dl>
                     </div>
 
-                    {/* Right Column: Interactive SpotlightCard Dark Carbon Conversion Workbench */}
+                    {/* Right Column: Light Duolingo-Aligned FlexiFile Showcase Centerpiece */}
                     <div
                         className="lg:col-span-6 animate-fade-in"
                         onMouseEnter={() => setIsHovered(true)}
                         onMouseLeave={() => setIsHovered(false)}
                     >
-                        <SpotlightCard className="bg-chassis text-white rounded-2xl border-2 border-chassis-line shadow-[0_6px_0_#000000]">
-                            {/* Top Instrument Header */}
-                            <div className="px-5 py-3.5 bg-chassis-raised border-b border-chassis-line flex items-center justify-between gap-3">
+                        <SpotlightCard
+                            spotlightColor="rgba(194, 65, 12, 0.08)"
+                            className="bg-surface text-ink rounded-2xl border-2 border-line-strong shadow-[0_6px_0_#c2c8d0]"
+                        >
+                            {/* Top Showcase Header */}
+                            <div className="px-5 py-3.5 bg-paper border-b-2 border-line flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-2.5">
-                                    <span className="w-2 h-2 rounded-full bg-accent-bright" aria-hidden="true" />
-                                    <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
-                                        Conversion Workbench
+                                    <img
+                                        src="/FlexiFile-Logo.png"
+                                        alt=""
+                                        aria-hidden="true"
+                                        className="w-5 h-5 object-contain select-none pointer-events-none"
+                                    />
+                                    <h2 className="font-display text-sm font-extrabold text-ink tracking-tight">
+                                        Hybrid Conversion Showcase
                                     </h2>
                                 </div>
 
-                                <div className="flex items-center gap-3">
-                                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-chassis-muted">
+                                <div className="flex items-center gap-2.5">
+                                    <span
+                                        className={`inline-flex items-center gap-1.5 font-mono text-xs font-semibold px-2.5 py-1 rounded-xl border ${
+                                            isLocalPreset
+                                                ? 'bg-accent-soft text-accent border-accent/30'
+                                                : 'bg-success-soft text-success border-success/30'
+                                        }`}
+                                    >
                                         {isLocalPreset ? (
                                             <>
-                                                <Zap className="w-3.5 h-3.5 text-accent-bright" />
-                                                <span className="text-white font-semibold">Local · 0B upload</span>
+                                                <Zap className="w-3.5 h-3.5" />
+                                                <span>Local · 0B</span>
                                             </>
                                         ) : (
                                             <>
-                                                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                                                <span>TLS 1.3 · 30m purge</span>
+                                                <ShieldCheck className="w-3.5 h-3.5" />
+                                                <span>TLS 1.3 · 30m</span>
                                             </>
                                         )}
                                     </span>
@@ -241,24 +256,24 @@ const Hero = () => {
                                     <button
                                         type="button"
                                         onClick={() => setIsAutoPlaying((prev) => !prev)}
-                                        aria-label={isAutoPlaying ? 'Pause preset demo cycle' : 'Play preset demo cycle'}
+                                        aria-label={isAutoPlaying ? 'Pause showcase cycle' : 'Play showcase cycle'}
                                         title={isAutoPlaying ? 'Pause cycle' : 'Play cycle'}
-                                        className="w-6 h-6 rounded border border-chassis-line bg-chassis hover:border-accent-bright text-chassis-muted hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                                        className="w-7 h-7 rounded-xl border-2 border-line-strong bg-surface hover:bg-paper text-muted hover:text-ink flex items-center justify-center transition-colors cursor-pointer"
                                     >
                                         {isAutoPlaying ? (
-                                            <Pause className="w-3 h-3" />
+                                            <Pause className="w-3.5 h-3.5" />
                                         ) : (
-                                            <Play className="w-3 h-3 ml-0.5" />
+                                            <Play className="w-3.5 h-3.5 ml-0.5" />
                                         )}
                                     </button>
                                 </div>
                             </div>
 
-                            {/* Tactile Preset Switches */}
+                            {/* Chunky Duolingo 3D Preset Switch Row */}
                             <div
                                 role="tablist"
                                 aria-label="Sample conversion pipelines"
-                                className="grid grid-cols-2 sm:grid-cols-4 border-b border-chassis-line divide-x divide-y sm:divide-y-0 divide-chassis-line"
+                                className="p-4 bg-paper/60 border-b-2 border-line grid grid-cols-2 sm:grid-cols-4 gap-2"
                             >
                                 {WORKBENCH_PRESETS.map((item, idx) => {
                                     const isActive = idx === activePresetIdx;
@@ -269,10 +284,10 @@ const Hero = () => {
                                             role="tab"
                                             aria-selected={isActive}
                                             onClick={() => handleSelectPreset(idx)}
-                                            className={`px-3 py-2.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
+                                            className={`px-2.5 py-2 rounded-xl border-2 font-mono text-xs font-bold transition-all duration-100 cursor-pointer ${
                                                 isActive
-                                                    ? 'bg-accent text-white'
-                                                    : 'bg-chassis text-chassis-muted hover:text-white hover:bg-chassis-raised'
+                                                    ? 'bg-accent text-white border-accent shadow-[0_3px_0_#8c2d08] active:translate-y-[2px] active:shadow-[0_1px_0_#8c2d08]'
+                                                    : 'bg-surface text-ink border-line-strong shadow-[0_3px_0_#c2c8d0] hover:bg-paper active:translate-y-[2px] active:shadow-[0_1px_0_#c2c8d0]'
                                             }`}
                                         >
                                             {item.label}
@@ -281,7 +296,7 @@ const Hero = () => {
                                 })}
                             </div>
 
-                            {/* Live Pipeline Schematic Readout */}
+                            {/* Visual Pipeline Stage */}
                             <div key={preset.id} className="p-6 animate-fade-in">
                                 <div className="grid grid-cols-1 sm:grid-cols-11 gap-4 items-center mb-5">
                                     {/* Source Artifact */}
@@ -289,66 +304,70 @@ const Hero = () => {
                                         <div className="flex items-center gap-3 mb-2">
                                             <FormatMotif
                                                 category={preset.category}
-                                                className="w-12 h-8 text-white shrink-0"
-                                                inverted
+                                                className="w-14 h-9 text-ink shrink-0"
                                             />
-                                            <span className="font-mono text-xl font-bold text-white tracking-tight">
+                                            <span className="font-mono text-2xl font-bold text-ink tracking-tight">
                                                 {preset.sourceExt}
                                             </span>
                                         </div>
-                                        <p className="font-mono text-xs text-chassis-muted">
+                                        <p className="font-mono text-xs text-muted">
                                             {preset.sourceMeta}
                                         </p>
                                     </div>
 
-                                    {/* Center Engine Transfer Indicator */}
-                                    <div className="sm:col-span-1 flex sm:flex-col items-center justify-center gap-1 text-accent-bright">
-                                        <ArrowRight className="w-5 h-5" />
+                                    {/* Center Transfer Arrow */}
+                                    <div className="sm:col-span-1 flex sm:flex-col items-center justify-center">
+                                        <span className="w-8 h-8 rounded-full bg-accent-soft border-2 border-accent/30 text-accent flex items-center justify-center">
+                                            <ArrowRight className="w-4 h-4" />
+                                        </span>
                                     </div>
 
                                     {/* Output Artifact */}
                                     <div className="sm:col-span-5 sm:text-right">
                                         <div className="flex sm:justify-end items-baseline gap-2 mb-1.5">
-                                            <span className="font-mono text-xl font-bold text-accent-bright tracking-tight">
+                                            <span className="font-mono text-2xl font-bold text-accent tracking-tight">
                                                 {preset.targetExt}
                                             </span>
-                                            <span className="font-mono text-xs text-emerald-300">
+                                            <span className="font-mono text-xs font-bold text-success">
                                                 {preset.speed}
                                             </span>
                                         </div>
-                                        <p className="font-mono text-xs text-chassis-muted">
+                                        <p className="font-mono text-xs text-muted">
                                             {preset.targetMeta}
                                         </p>
                                     </div>
                                 </div>
 
-                                {/* Engine Readout with ReactBits DecryptedText + Preset Launch Link */}
-                                <div className="pt-4 border-t border-chassis-line flex flex-wrap items-center justify-between gap-2 text-xs">
-                                    <span className="text-chassis-muted text-pretty">
-                                        {preset.note}
-                                    </span>
-                                    <div className="flex items-center gap-3 shrink-0">
+                                {/* Engine Readout + Preset CTA */}
+                                <div className="pt-4 border-t-2 border-line flex flex-wrap items-center justify-between gap-3">
+                                    <div className="min-w-0">
                                         <DecryptedText
                                             text={preset.engine}
-                                            className="font-mono font-semibold text-white"
+                                            className="font-mono text-xs font-bold text-ink block"
                                         />
-                                        <Link
-                                            to={`/convert?from=${preset.from}&to=${preset.to}`}
-                                            className="font-mono font-semibold text-accent-bright hover:text-white transition-colors no-underline"
-                                        >
-                                            Try →
-                                        </Link>
+                                        <p className="text-xs text-muted mt-0.5 text-pretty">
+                                            {preset.note}
+                                        </p>
                                     </div>
+
+                                    <Link
+                                        to={`/convert?from=${preset.from}&to=${preset.to}`}
+                                        className="inline-flex items-center gap-1.5 px-3.5 py-2 btn-duo-primary text-xs no-underline shrink-0"
+                                    >
+                                        <span>Try Preset</span>
+                                        <ArrowRight className="w-3.5 h-3.5" />
+                                    </Link>
                                 </div>
                             </div>
 
-                            {/* Live Quick-Drop Strip (Hands file directly to /convert) */}
+                            {/* Subtle Quick-Drop Footer Strip (Supports single or batch files) */}
                             <input
                                 ref={fileInputRef}
                                 type="file"
+                                multiple
                                 onChange={(e) => {
-                                    if (e.target.files?.[0]) {
-                                        forwardFileToConverter(e.target.files[0]);
+                                    if (e.target.files?.length > 0) {
+                                        forwardFilesToConverter(e.target.files);
                                     }
                                 }}
                                 className="hidden"
@@ -356,28 +375,28 @@ const Hero = () => {
                             <div
                                 role="button"
                                 tabIndex={0}
-                                aria-label="Drop a file here or press Enter to open the converter with your file"
+                                aria-label="Drop files here or press Enter to open the converter"
                                 onDragEnter={handleDrag}
                                 onDragLeave={handleDrag}
                                 onDragOver={handleDrag}
                                 onDrop={handleDrop}
                                 onClick={() => fileInputRef.current?.click()}
                                 onKeyDown={handleDropKeyDown}
-                                className={`px-6 py-4 border-t border-dashed transition-colors cursor-pointer flex items-center justify-between gap-4 ${
+                                className={`px-6 py-3.5 border-t-2 border-dashed transition-colors cursor-pointer flex items-center justify-between gap-4 ${
                                     dragActive
-                                        ? 'border-accent-bright bg-accent/20'
-                                        : 'border-chassis-line bg-chassis-raised/85 hover:bg-chassis-raised'
+                                        ? 'border-accent bg-accent-soft'
+                                        : 'border-line-strong bg-paper hover:bg-surface-subtle'
                                 }`}
                             >
-                                <div className="flex items-center gap-3 min-w-0">
-                                    <Upload className="w-4 h-4 text-accent-bright shrink-0" />
-                                    <span className="text-xs sm:text-sm font-medium text-white truncate">
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                    <Upload className="w-4 h-4 text-accent shrink-0" />
+                                    <span className="text-xs sm:text-sm font-bold text-ink truncate">
                                         {dragActive
                                             ? 'Release to load into converter'
-                                            : 'Drop any file here to convert immediately'}
+                                            : 'Or drop your own files here to start right away'}
                                     </span>
                                 </div>
-                                <span className="font-mono text-xs font-semibold text-accent-bright shrink-0">
+                                <span className="font-mono text-xs font-bold text-accent shrink-0">
                                     Browse →
                                 </span>
                             </div>
