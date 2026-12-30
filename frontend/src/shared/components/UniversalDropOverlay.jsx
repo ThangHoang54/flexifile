@@ -44,10 +44,14 @@ const UniversalDropOverlay = () => {
             dragDepthRef.current = 0;
             setIsDraggingFiles(false);
 
-            const droppedFile = e.dataTransfer?.files?.[0];
-            if (droppedFile) {
+            const droppedFiles = e.dataTransfer?.files ? Array.from(e.dataTransfer.files) : [];
+            if (droppedFiles.length > 0) {
                 navigate('/convert', {
-                    state: { initialFile: droppedFile, droppedAt: Date.now() }
+                    state: {
+                        initialFiles: droppedFiles,
+                        initialFile: droppedFiles[0],
+                        droppedAt: Date.now()
+                    }
                 });
             }
         };

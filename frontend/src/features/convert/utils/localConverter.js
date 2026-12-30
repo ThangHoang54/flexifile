@@ -17,6 +17,17 @@ const LOCAL_DATA_PAIRS = new Set([
     'ndjson->csv'
 ]);
 
+export const isLocalImageTarget = (sourceExt, targetExt) => {
+    const src = (sourceExt || '').toLowerCase();
+    const dst = (targetExt || '').toLowerCase();
+    return (
+        LOCAL_IMAGE_SOURCES.has(src) &&
+        LOCAL_IMAGE_TARGETS.has(dst) &&
+        src !== dst &&
+        !(src === 'jpeg' && dst === 'jpg')
+    );
+};
+
 export const canConvertLocally = (sourceExt, targetExt) => {
     const src = (sourceExt || '').toLowerCase();
     const dst = (targetExt || '').toLowerCase();
@@ -50,32 +61,46 @@ const loadImageFromFile = (file) =>
         img.src = url;
     });
 
-const convertImageLocally = async (file, targetExt) => {
+const convertImageLocally = async (file, targetExt, { quality = 0.92, maxWidth = null } = {}) => {
     const img = await loadImageFromFile(file);
-    const width = img.naturalWidth || img.width;
-    const height = img.naturalHeight || img.height;
+    const naturalW = img.naturalWidth || img.width;
+    const naturalH = img.naturalHeight || img.height;
 
-    if (!width || !height) {
+    if (!naturalW || !naturalH) {
         throw new Error('Invalid image dimensions');
     }
 
+    let targetW = naturalW;
+    let targetH = naturalH;
+
+    const parsedMaxW = Number(maxWidth);
+    if (Number.isFinite(parsedMaxW) && parsedMaxW >= 64 && naturalW > parsedMaxW) {
+        const ratio = parsedMaxW / naturalW;
+        targetW = Math.round(parsedMaxW);
+        targetH = Math.max(1, Math.round(naturalH * ratio));
+    }
+
     const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
+    canvas.width = targetW;
+    canvas.height = targetH;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas 2D context unavailable');
 
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
     // Fill crisp white background when converting transparent formats to JPEG
     if (targetExt === 'jpg' || targetExt === 'jpeg') {
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, width, height);
+        ctx.fillRect(0, 0, targetW, targetH);
     }
 
-    ctx.drawImage(img, 0, 0, width, height);
+    ctx.drawImage(img, 0, 0, targetW, targetH);
 
     const mime = getImageMime(targetExt);
-    const quality = targetExt === 'png' ? undefined : 0.92;
+    const clampedQuality = Math.min(1, Math.max(0.4, Number(quality) || 0.92));
+    const encodeQuality = targetExt === 'png' ? undefined : clampedQuality;
 
     const blob = await new Promise((resolve, reject) => {
         canvas.toBlob(
@@ -84,11 +109,11 @@ const convertImageLocally = async (file, targetExt) => {
                 else reject(new Error('Browser failed to encode target image'));
             },
             mime,
-            quality
+            encodeQuality
         );
     });
 
-    return blob;
+    return { blob, width: targetW, height: targetH };
 };
 
 // RFC-4180-compatible delimited text parser (handles quoted fields, escaped quotes, embedded newlines)
@@ -240,21 +265,21 @@ const convertDataLocally = async (file, sourceExt, targetExt) => {
         throw new Error(`Unsupported local pair: ${pair}`);
     }
 
-    return new Blob([outputText], { type: mime });
+    return { blob: new Blob([outputText], { type: mime }) };
 };
 
 /**
- * Executes a browser-native conversion and returns { blob, durationMs }.
+ * Executes a browser-native conversion and returns { blob, durationMs, width?, height? }.
  */
-export const convertFileLocally = async (file, sourceExt, targetExt) => {
+export const convertFileLocally = async (file, sourceExt, targetExt, options = {}) => {
     const src = (sourceExt || '').toLowerCase();
     const dst = (targetExt || '').toLowerCase();
     const startedAt = performance.now();
 
-    const blob = LOCAL_IMAGE_SOURCES.has(src)
-        ? await convertImageLocally(file, dst)
+    const result = LOCAL_IMAGE_SOURCES.has(src)
+        ? await convertImageLocally(file, dst, options)
         : await convertDataLocally(file, src, dst);
 
     const durationMs = Math.max(1, Math.round(performance.now() - startedAt));
-    return { blob, durationMs };
+    return { ...result, durationMs };
 };

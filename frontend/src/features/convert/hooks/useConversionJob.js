@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { checkAudioStream, processConversion } from '../api/conversionClient';
 import { getFileExtension } from '../utils/getFileExtension';
 import { conversionOptions } from '../data/options';
@@ -8,9 +8,8 @@ const DOWNLOAD_EXPIRY_MS = 30 * 60 * 1000;
 const MAX_FILE_SIZE_MB = 100;
 const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
 const HISTORY_STORAGE_KEY = 'flexifile_session_history_v1';
-const MAX_HISTORY_ITEMS = 8;
+const MAX_HISTORY_ITEMS = 12;
 
-// Keep in-memory copy so local blob: URLs survive route navigation within the same tab
 let inMemoryHistory = null;
 
 const loadInitialHistory = () => {
@@ -54,6 +53,21 @@ const getCategoryByExtension = (ext) => {
     return 'data';
 };
 
+const createQueueEntry = (file) => {
+    const ext = getFileExtension(file.name);
+    const options = conversionOptions[ext] || [];
+    return {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        file,
+        ext,
+        options,
+        mode: options[0]?.value || '',
+        status: 'IDLE',
+        result: null,
+        error: null
+    };
+};
+
 export const useConversionJob = () => {
     const [file, setFile] = useState(null);
     const [mode, setMode] = useState(null);
@@ -66,16 +80,37 @@ export const useConversionJob = () => {
     const [timeLeft, setTimeLeft] = useState(null);
     const [history, setHistory] = useState(() => loadInitialHistory());
 
-    const fileInputRef = useRef(null);
-    const autoDeleteTimeRef = useRef(null);
+    // Local image tuning controls
+    const [imageQuality, setImageQuality] = useState(0.92);
+    const [imageMaxWidth, setImageMaxWidth] = useState('');
 
-    const pushHistoryItem = (entry) => {
+    // Multi-file Batch Queue
+    const [queue, setQueue] = useState([]);
+    const [isBatchRunning, setIsBatchRunning] = useState(false);
+
+    // Status toast notifications
+    const [toast, setToast] = useState(null);
+
+    const fileInputRef = useRef(null);
+    const addMoreInputRef = useRef(null);
+    const autoDeleteTimeRef = useRef(null);
+    const expiryWarnedRef = useRef(false);
+
+    const showToast = useCallback((message, tone = 'info', duration = 4200) => {
+        setToast({ id: Date.now(), message, tone, duration });
+    }, []);
+
+    const dismissToast = useCallback(() => {
+        setToast(null);
+    }, []);
+
+    const pushHistoryItem = useCallback((entry) => {
         setHistory((prev) => {
             const next = [entry, ...prev].slice(0, MAX_HISTORY_ITEMS);
             persistHistory(next);
             return next;
         });
-    };
+    }, []);
 
     const removeHistoryItem = (id) => {
         setHistory((prev) => {
@@ -173,37 +208,256 @@ export const useConversionJob = () => {
         };
     }, [jobStatus, errorContext, file]);
 
-    const handleFileSelection = (selectedFile) => {
-        if (!selectedFile) return;
+    const validateSingleFile = (selectedFile) => {
         const ext = getFileExtension(selectedFile.name);
         const supported = Object.keys(conversionOptions);
 
         if (selectedFile.size > MAX_FILE_SIZE_BYTES) {
-            setErrorContext({
-                error: 'File Too Large',
-                message: `Your file exceeds the ${MAX_FILE_SIZE_MB} MB size limit. Please select a smaller file.`,
-                cause: `Maximum supported file size is ${MAX_FILE_SIZE_MB} MB.`
-            });
-            setJobStatus('FAILED');
-            resetConversionState();
-            return;
+            return {
+                ok: false,
+                error: {
+                    error: 'File Too Large',
+                    message: `Your file exceeds the ${MAX_FILE_SIZE_MB} MB size limit. Please select a smaller file.`,
+                    cause: `Maximum supported file size is ${MAX_FILE_SIZE_MB} MB.`
+                }
+            };
         }
 
         if (!supported.includes(ext)) {
-            setErrorContext({
-                error: 'Unsupported File Format',
-                message: `We don't support .${ext || 'unknown'} files yet.`,
-                cause: 'Please upload one of our 73 supported document, image, media, archive, or data formats.'
-            });
+            return {
+                ok: false,
+                error: {
+                    error: 'Unsupported File Format',
+                    message: `We don't support .${ext || 'unknown'} files yet.`,
+                    cause: 'Please upload one of our 73 supported document, image, media, archive, or data formats.'
+                }
+            };
+        }
+
+        return { ok: true };
+    };
+
+    const handleFileSelection = (selectedFile) => {
+        if (!selectedFile) return;
+        const check = validateSingleFile(selectedFile);
+        if (!check.ok) {
+            setErrorContext(check.error);
             setJobStatus('FAILED');
             resetConversionState();
             return;
         }
 
+        setQueue([]);
         setErrorContext(null);
         setJobStatus('IDLE');
         setFile(selectedFile);
         setDownloadUrl(null);
+        expiryWarnedRef.current = false;
+    };
+
+    // Multi-file selection handler: 1 file -> single studio mode; >1 files -> Batch Queue mode
+    const handleFilesSelection = (fileList, { append = false } = {}) => {
+        const incoming = Array.from(fileList || []).filter(Boolean);
+        if (incoming.length === 0) return;
+
+        if (!append && queue.length === 0 && !file && incoming.length === 1) {
+            handleFileSelection(incoming[0]);
+            return;
+        }
+
+        const validEntries = [];
+        let skippedCount = 0;
+
+        incoming.forEach((f) => {
+            const check = validateSingleFile(f);
+            if (check.ok) {
+                validEntries.push(createQueueEntry(f));
+            } else {
+                skippedCount += 1;
+            }
+        });
+
+        if (validEntries.length === 0) {
+            showToast('No supported files under 100 MB were found in that selection.', 'warning');
+            return;
+        }
+
+        if (skippedCount > 0) {
+            showToast(
+                `Added ${validEntries.length} file${validEntries.length > 1 ? 's' : ''}; skipped ${skippedCount} unsupported or oversized.`,
+                'warning'
+            );
+        }
+
+        setQueue((prev) => {
+            const seed = prev.length > 0 ? prev : file ? [createQueueEntry(file)] : [];
+            return [...seed, ...validEntries];
+        });
+
+        // Clear single-file state when transitioning into batch queue
+        setFile(null);
+        setDownloadUrl(null);
+        setErrorContext(null);
+        setJobStatus('IDLE');
+        if (fileInputRef.current) fileInputRef.current.value = '';
+        if (addMoreInputRef.current) addMoreInputRef.current.value = '';
+    };
+
+    const updateQueueItemMode = (id, nextMode) => {
+        setQueue((prev) =>
+            prev.map((item) => (item.id === id ? { ...item, mode: nextMode } : item))
+        );
+    };
+
+    const applyTargetToAll = (targetExt) => {
+        const dst = (targetExt || '').toLowerCase();
+        setQueue((prev) =>
+            prev.map((item) => {
+                if (item.status === 'COMPLETED') return item;
+                const match = item.options.find(
+                    (opt) => (opt.value.split('-to-')[1] || '').toLowerCase() === dst
+                );
+                return match ? { ...item, mode: match.value } : item;
+            })
+        );
+        showToast(`Applied .${dst.toUpperCase()} to all compatible queued files.`, 'info', 2800);
+    };
+
+    const removeQueueItem = (id) => {
+        setQueue((prev) => {
+            const next = prev.filter((item) => item.id !== id);
+            if (next.length === 1 && next[0].status === 'IDLE') {
+                // Smoothly drop back to single-file studio if only 1 unconverted file remains
+                const remaining = next[0].file;
+                setTimeout(() => handleFileSelection(remaining), 0);
+                return [];
+            }
+            return next;
+        });
+    };
+
+    const clearQueue = () => {
+        setQueue([]);
+        setIsBatchRunning(false);
+    };
+
+    const runBatchConvert = async () => {
+        if (isBatchRunning || queue.length === 0) return;
+        setIsBatchRunning(true);
+
+        const baseUrl =
+            import.meta.env.VITE_BACKEND_DEPLOY_BASEURL ||
+            import.meta.env.VITE_BACKEND_LOCAL_BASEURL ||
+            'http://localhost:8001';
+
+        const pendingItems = queue.filter((item) => item.status !== 'COMPLETED' && item.mode);
+        let completedCount = 0;
+
+        for (const item of pendingItems) {
+            const targetFormat = item.mode.split('-to-')[1];
+            const baseName = item.file.name.split('.').slice(0, -1).join('.') || 'converted-file';
+            const filename = `${baseName}.${targetFormat}`;
+
+            setQueue((prev) =>
+                prev.map((q) =>
+                    q.id === item.id ? { ...q, status: 'CONVERTING', error: null } : q
+                )
+            );
+
+            let handledLocally = false;
+
+            if (canConvertLocally(item.ext, targetFormat)) {
+                try {
+                    const { blob, durationMs } = await convertFileLocally(
+                        item.file,
+                        item.ext,
+                        targetFormat,
+                        { quality: imageQuality, maxWidth: imageMaxWidth }
+                    );
+                    const blobUrl = URL.createObjectURL(blob);
+                    const result = {
+                        url: blobUrl,
+                        filename,
+                        engine: 'local',
+                        durationMs,
+                        inputSize: item.file.size,
+                        outputSize: blob.size
+                    };
+
+                    setQueue((prev) =>
+                        prev.map((q) =>
+                            q.id === item.id ? { ...q, status: 'COMPLETED', result } : q
+                        )
+                    );
+                    pushHistoryItem({
+                        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                        sourceName: item.file.name,
+                        filename,
+                        url: blobUrl,
+                        engine: 'local',
+                        durationMs,
+                        outputSize: blob.size,
+                        createdAt: Date.now(),
+                        expiresAt: null
+                    });
+                    completedCount += 1;
+                    handledLocally = true;
+                } catch {
+                    // Fall back to server conversion
+                }
+            }
+
+            if (handledLocally) continue;
+
+            try {
+                const category = getCategoryByExtension(item.ext);
+                const response = await processConversion(item.file, category, targetFormat);
+                const backendDownloadPath = response.data?.download_url;
+                const fullDownloadUrl = backendDownloadPath.startsWith('http')
+                    ? backendDownloadPath
+                    : `${baseUrl}${backendDownloadPath}`;
+                const expiryTime = Date.now() + DOWNLOAD_EXPIRY_MS;
+
+                const result = {
+                    url: fullDownloadUrl,
+                    filename,
+                    engine: 'server',
+                    inputSize: item.file.size
+                };
+
+                setQueue((prev) =>
+                    prev.map((q) =>
+                        q.id === item.id ? { ...q, status: 'COMPLETED', result } : q
+                    )
+                );
+                pushHistoryItem({
+                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                    sourceName: item.file.name,
+                    filename,
+                    url: fullDownloadUrl,
+                    engine: 'server',
+                    createdAt: Date.now(),
+                    expiresAt: expiryTime
+                });
+                completedCount += 1;
+            } catch (err) {
+                setQueue((prev) =>
+                    prev.map((q) =>
+                        q.id === item.id
+                            ? { ...q, status: 'FAILED', error: err?.message || 'Conversion failed' }
+                            : q
+                    )
+                );
+            }
+        }
+
+        setIsBatchRunning(false);
+        if (completedCount > 0) {
+            showToast(
+                `Converted ${completedCount} file${completedCount > 1 ? 's' : ''}. Ready to download.`,
+                'success'
+            );
+        }
     };
 
     const resetConversionState = () => {
@@ -220,6 +474,7 @@ export const useConversionJob = () => {
         setTimeLeft(null);
         setJobStatus('IDLE');
         setLoading(false);
+        expiryWarnedRef.current = false;
         if (autoDeleteTimeRef.current) clearInterval(autoDeleteTimeRef.current);
     };
 
@@ -235,12 +490,18 @@ export const useConversionJob = () => {
         setLoading(true);
         setErrorContext(null);
         setDownloadUrl(null);
+        expiryWarnedRef.current = false;
 
         // 1. Try instant client-side conversion for supported lightweight pairs
         if (canConvertLocally(ext, targetFormat)) {
             setJobStatus('CONVERTING');
             try {
-                const { blob, durationMs } = await convertFileLocally(file, ext, targetFormat);
+                const { blob, durationMs, width, height } = await convertFileLocally(
+                    file,
+                    ext,
+                    targetFormat,
+                    { quality: imageQuality, maxWidth: imageMaxWidth }
+                );
                 const blobUrl = URL.createObjectURL(blob);
                 const result = {
                     url: blobUrl,
@@ -248,7 +509,9 @@ export const useConversionJob = () => {
                     engine: 'local',
                     durationMs,
                     inputSize: file.size,
-                    outputSize: blob.size
+                    outputSize: blob.size,
+                    width,
+                    height
                 };
 
                 setDownloadUrl(result);
@@ -269,11 +532,11 @@ export const useConversionJob = () => {
                 });
                 return;
             } catch {
-                // Fall back seamlessly to server conversion if local decode fails
+                // Fall back to server conversion if local decode fails
             }
         }
 
-        // 2. Server-side conversion for heavy formats (PDF, DOCX, RAW, FFmpeg, Parquet, etc.)
+        // 2. Server-side conversion for heavy formats
         setJobStatus('UPLOADING');
 
         try {
@@ -317,6 +580,12 @@ export const useConversionJob = () => {
             autoDeleteTimeRef.current = setInterval(() => {
                 const remaining = Math.max(0, Math.floor((expiryTime - Date.now()) / 1000));
                 setTimeLeft(remaining);
+
+                if (remaining > 0 && remaining <= 120 && !expiryWarnedRef.current) {
+                    expiryWarnedRef.current = true;
+                    showToast('Download link expires in under 2 minutes.', 'warning', 6000);
+                }
+
                 if (remaining <= 0) {
                     clearInterval(autoDeleteTimeRef.current);
                     setDownloadUrl(null);
@@ -338,7 +607,7 @@ export const useConversionJob = () => {
     };
 
     const handleDownloadClick = () => {
-        // Keep the item accessible in Session History; no longer wipes state immediately
+        // Keep the item accessible in Session History
     };
 
     const handleDrag = (e) => {
@@ -352,7 +621,9 @@ export const useConversionJob = () => {
         e.preventDefault();
         e.stopPropagation();
         setDragActive(false);
-        if (e.dataTransfer.files?.[0]) handleFileSelection(e.dataTransfer.files[0]);
+        if (e.dataTransfer.files?.length > 0) {
+            handleFilesSelection(e.dataTransfer.files);
+        }
     };
 
     return {
@@ -370,7 +641,24 @@ export const useConversionJob = () => {
         history,
         removeHistoryItem,
         clearHistory,
+        imageQuality,
+        setImageQuality,
+        imageMaxWidth,
+        setImageMaxWidth,
+        queue,
+        isBatchMode: queue.length > 0,
+        isBatchRunning,
+        handleFilesSelection,
+        updateQueueItemMode,
+        applyTargetToAll,
+        removeQueueItem,
+        clearQueue,
+        runBatchConvert,
+        toast,
+        showToast,
+        dismissToast,
         fileInputRef,
+        addMoreInputRef,
         handleDrag,
         handleDrop,
         handleFileSelection,
