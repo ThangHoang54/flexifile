@@ -1,11 +1,29 @@
 import React, { useState, useEffect } from "react";
-import { Mail, Linkedin, Github } from "lucide-react";
+import { Mail, Linkedin, Github, ArrowUpRight } from "lucide-react";
 import { sendWelcomeEmail } from "../../core/api/emailClient";
 import { Link } from "react-router-dom";
 
+const resourceLinks = [
+    { label: "Format Guides", to: "/discover" },
+    { label: "FAQ & Support", to: "/help" },
+    { label: "Privacy Policy", to: "/privacy" },
+    { label: "Terms of Service", to: "/terms" },
+    { label: "Security", to: "/security" },
+];
+
 const socialLinks = [
-    { IconComp: Github, label: "GitHub Repository", url: "https://github.com/ThangHoang54/FlexiFile" },
-    { IconComp: Linkedin, label: "LinkedIn", url: "https://www.linkedin.com/in/thanghoangm54" },
+    {
+        IconComp: Github,
+        label: "GitHub Repository",
+        handle: "ThangHoang54/FlexiFile",
+        url: "https://github.com/ThangHoang54/FlexiFile"
+    },
+    {
+        IconComp: Linkedin,
+        label: "LinkedIn",
+        handle: "Hoang Minh Thang",
+        url: "https://www.linkedin.com/in/thanghoangm54"
+    },
 ];
 
 function Footer() {
@@ -44,13 +62,14 @@ function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="bg-chassis text-white border-t border-chassis-line w-full">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-chassis-line">
-                    {/* Brand Column */}
-                    <div className="md:col-span-4 space-y-3">
-                        <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-lg bg-white border border-chassis-line flex items-center justify-center p-1">
+        <footer className="bg-chassis text-white border-t border-chassis-line w-full overflow-hidden">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14">
+                {/* Top Editorial Split: Brand + Release Updates | Resources + Open Source */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 border-b border-chassis-line">
+                    {/* Left Column (6 cols): Brand & Release Updates */}
+                    <div className="lg:col-span-6 space-y-5">
+                        <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-lg bg-white border border-chassis-line flex items-center justify-center p-1 shrink-0">
                                 <img
                                     src="/FlexiFile-Logo.png"
                                     alt=""
@@ -58,154 +77,135 @@ function Footer() {
                                     aria-hidden="true"
                                 />
                             </div>
-                            <span className="font-display text-base font-bold text-white tracking-tight">
+                            <span className="font-display text-lg font-bold text-white tracking-tight">
                                 FlexiFile
                             </span>
                         </div>
 
-                        <p className="text-xs text-chassis-muted leading-relaxed text-pretty max-w-sm">
-                            Convert documents, images, audio, video, archives, and structured data with zero watermarks and automatic 30-minute deletion.
+                        <p className="text-sm text-chassis-muted leading-relaxed text-pretty max-w-md">
+                            Fast, private conversion across 73 formats. Lightweight image and data conversions run locally in your browser; server jobs purge automatically after 30 minutes.
                         </p>
 
-                        <div className="flex items-center gap-2 pt-1">
-                            {socialLinks.map((item) => {
-                                const SocialIcon = item.IconComp;
-                                return (
-                                    <a
-                                        key={item.label}
-                                        href={item.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={`FlexiFile on ${item.label}`}
-                                        className="w-8 h-8 rounded-lg bg-chassis-raised border border-chassis-line hover:border-accent-bright text-chassis-muted hover:text-white flex items-center justify-center transition-colors duration-150"
-                                    >
-                                        <SocialIcon className="w-4 h-4" />
-                                    </a>
-                                );
-                            })}
+                        {/* Release Updates Form */}
+                        <div className="max-w-md pt-1">
+                            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-2">
+                                Release Updates
+                            </h2>
+                            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2">
+                                <label htmlFor="footer-email" className="sr-only">
+                                    Email address
+                                </label>
+                                <input
+                                    id="footer-email"
+                                    type="email"
+                                    value={email}
+                                    onChange={(e) => {
+                                        setEmail(e.target.value);
+                                        setStatus(null);
+                                    }}
+                                    placeholder="you@domain.com"
+                                    className="flex-1 min-w-0 rounded-lg bg-chassis-raised border border-chassis-line px-3.5 py-2.5 text-xs text-white placeholder:text-chassis-muted focus:border-accent-bright transition-colors"
+                                    aria-invalid={status === "error"}
+                                />
+
+                                <button
+                                    type="submit"
+                                    disabled={status === "loading"}
+                                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent hover:bg-accent-dark px-4 py-2.5 text-xs font-semibold text-white btn-tactile transition-colors disabled:opacity-50 cursor-pointer shrink-0"
+                                >
+                                    <Mail className="w-3.5 h-3.5" />
+                                    <span>{status === "loading" ? "Sending..." : "Subscribe"}</span>
+                                </button>
+                            </form>
+
+                            {status === "success" && (
+                                <p className="text-xs text-emerald-300 font-medium mt-2">
+                                    Subscribed. Check your inbox for confirmation.
+                                </p>
+                            )}
+                            {status === "error" && (
+                                <p className="text-xs text-red-300 font-medium mt-2">
+                                    Please enter a valid email address.
+                                </p>
+                            )}
                         </div>
                     </div>
 
-                    {/* Navigation Columns */}
-                    <nav aria-label="Footer navigation" className="md:col-span-4 grid grid-cols-2 gap-6">
-                        <div>
-                            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-3">
-                                Navigate
+                    {/* Right Column (6 cols): Resources & Open Source Links (No duplicate Navigate column) */}
+                    <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-8 lg:pl-8">
+                        <nav aria-label="Resources and legal">
+                            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-3.5">
+                                Resources &amp; Legal
                             </h2>
-                            <ul className="space-y-2">
-                                {[
-                                    { label: "Home", to: "/" },
-                                    { label: "Convert", to: "/convert" },
-                                    { label: "Discover", to: "/discover" },
-                                    { label: "Help", to: "/help" }
-                                ].map((item) => (
+                            <ul className="space-y-2.5">
+                                {resourceLinks.map((item) => (
                                     <li key={item.label}>
                                         <Link
                                             to={item.to}
-                                            className="text-xs text-chassis-muted hover:text-white transition-colors font-medium no-underline"
+                                            className="text-sm text-chassis-muted hover:text-white transition-colors font-medium no-underline"
                                         >
                                             {item.label}
                                         </Link>
                                     </li>
                                 ))}
                             </ul>
-                        </div>
+                        </nav>
 
                         <div>
-                            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-3">
-                                Resources
+                            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-3.5">
+                                Project &amp; Social
                             </h2>
-                            <ul className="space-y-2">
-                                {[
-                                    { label: "Format Guides", to: "/discover" },
-                                    { label: "FAQ & Support", to: "/help" },
-                                    { label: "Privacy Policy", to: "/privacy" },
-                                    { label: "Security", to: "/security" }
-                                ].map((item) => (
-                                    <li key={item.label}>
-                                        <Link
-                                            to={item.to}
-                                            className="text-xs text-chassis-muted hover:text-white transition-colors font-medium no-underline"
-                                        >
-                                            {item.label}
-                                        </Link>
-                                    </li>
-                                ))}
+                            <ul className="divide-y divide-chassis-line border-y border-chassis-line">
+                                {socialLinks.map((item) => {
+                                    const SocialIcon = item.IconComp;
+                                    return (
+                                        <li key={item.label}>
+                                            <a
+                                                href={item.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="group py-3 flex items-center justify-between gap-3 text-chassis-muted hover:text-white transition-colors no-underline"
+                                            >
+                                                <div className="flex items-center gap-2.5 min-w-0">
+                                                    <SocialIcon className="w-4 h-4 text-accent-bright shrink-0" />
+                                                    <div className="min-w-0">
+                                                        <p className="text-xs font-semibold text-white truncate">
+                                                            {item.label}
+                                                        </p>
+                                                        <p className="font-mono text-xs text-chassis-muted truncate">
+                                                            {item.handle}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <ArrowUpRight className="w-4 h-4 text-chassis-muted group-hover:text-white shrink-0 transition-colors" />
+                                            </a>
+                                        </li>
+                                    );
+                                })}
                             </ul>
                         </div>
-                    </nav>
-
-                    {/* Newsletter Column */}
-                    <div className="md:col-span-4">
-                        <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-2">
-                            Release Updates
-                        </h2>
-                        <p className="text-xs text-chassis-muted leading-relaxed text-pretty mb-3">
-                            Get notified when we add new formats or conversion tools.
-                        </p>
-
-                        <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2">
-                            <label htmlFor="footer-email" className="sr-only">
-                                Email address
-                            </label>
-                            <input
-                                id="footer-email"
-                                type="email"
-                                value={email}
-                                onChange={(e) => {
-                                    setEmail(e.target.value);
-                                    setStatus(null);
-                                }}
-                                placeholder="you@domain.com"
-                                className="flex-1 min-w-0 rounded-lg bg-chassis-raised border border-chassis-line px-3 py-2 text-xs text-white placeholder:text-chassis-muted focus:border-accent-bright transition-colors"
-                                aria-invalid={status === "error"}
-                            />
-
-                            <button
-                                type="submit"
-                                disabled={status === "loading"}
-                                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent hover:bg-accent-dark px-4 py-2 text-xs font-semibold text-white btn-tactile transition-colors disabled:opacity-50 cursor-pointer shrink-0"
-                            >
-                                <Mail className="w-3.5 h-3.5" />
-                                <span>{status === "loading" ? "Sending..." : "Subscribe"}</span>
-                            </button>
-                        </form>
-
-                        {status === "success" && (
-                            <p className="text-xs text-emerald-300 font-medium mt-2">
-                                Subscribed. Check your inbox for confirmation.
-                            </p>
-                        )}
-                        {status === "error" && (
-                            <p className="text-xs text-red-300 font-medium mt-2">
-                                Please enter a valid email address.
-                            </p>
-                        )}
                     </div>
                 </div>
 
-                {/* Bottom Bar */}
-                <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                    <p className="text-xs text-chassis-muted text-pretty">
+                {/* Metadata Bar */}
+                <div className="py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-chassis-muted">
+                    <p className="text-pretty">
                         © 2025–{currentYear} FlexiFile · Built by{" "}
                         <span className="whitespace-nowrap font-medium text-white">Hoang Minh Thang</span>
                     </p>
+                    <p className="font-mono text-xs text-chassis-muted">
+                        73 formats · 163 conversion paths · Open source
+                    </p>
+                </div>
 
-                    <div className="flex items-center gap-4">
-                        {[
-                            { label: "Privacy", to: "/privacy" },
-                            { label: "Terms", to: "/terms" },
-                            { label: "Security", to: "/security" }
-                        ].map((item) => (
-                            <Link
-                                key={item.label}
-                                to={item.to}
-                                className="text-xs text-chassis-muted hover:text-white transition-colors font-medium no-underline"
-                            >
-                                {item.label}
-                            </Link>
-                        ))}
-                    </div>
+                {/* Giant Edge-to-Edge Closing Wordmark (footer.design / Leedlime sign-off) */}
+                <div
+                    aria-hidden="true"
+                    className="pt-2 -mb-3 sm:-mb-5 lg:-mb-7 select-none pointer-events-none overflow-hidden"
+                >
+                    <p className="font-display font-bold text-white/10 tracking-[-0.05em] leading-[0.82] text-[20vw] lg:text-[11.5rem] text-center whitespace-nowrap">
+                        FLEXIFILE<span className="text-accent">.</span>
+                    </p>
                 </div>
             </div>
         </footer>
