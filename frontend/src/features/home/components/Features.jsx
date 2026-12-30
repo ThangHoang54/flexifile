@@ -292,7 +292,7 @@ const Features = () => {
                                         {activeData.popularConversions.map((pair, idx) => (
                                             <li key={idx}>
                                                 <Link
-                                                    to="/convert"
+                                                    to={`/convert?from=${encodeURIComponent(pair.from.toLowerCase())}&to=${encodeURIComponent(pair.to.toLowerCase())}`}
                                                     className="group py-3 flex items-center justify-between gap-3 hover:bg-surface-subtle/70 -mx-2 px-2 rounded-md transition-colors no-underline"
                                                 >
                                                     <div className="min-w-0">

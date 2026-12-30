@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
     Upload,
     X,
@@ -17,6 +17,7 @@ import { useConversionJob } from '../hooks/useConversionJob';
 import { getFileExtension } from '../utils/getFileExtension';
 import { getFileIcon } from '../utils/getFileIcon';
 import { estimateConversionTime } from '../utils/estimateConversionTime';
+import FilePreview from './FilePreview';
 
 const DOWNLOAD_EXPIRY_SEC = 30 * 60; // 30 minutes
 const RING_LENGTH = 2 * Math.PI * 16;
@@ -35,6 +36,10 @@ const formatFileSize = (bytes) => {
 const ConvertFile = () => {
     const location = useLocation();
     const navigate = useNavigate();
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const presetFrom = (searchParams.get('from') || '').toLowerCase().replace(/^\./, '');
+    const presetTo = (searchParams.get('to') || '').toLowerCase().replace(/^\./, '');
 
     const {
         file,
@@ -56,15 +61,32 @@ const ConvertFile = () => {
         MAX_FILE_SIZE_MB
     } = useConversionJob();
 
-    // Accept files dropped directly on the Home Hero Workbench
+    // Accept files dropped directly on the Home Hero Workbench or Universal Drop overlay
     useEffect(() => {
         const initialFile = location.state?.initialFile;
         if (initialFile) {
             handleFileSelection(initialFile);
-            navigate(location.pathname, { replace: true, state: null });
+            navigate(`${location.pathname}${location.search}`, { replace: true, state: null });
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [location.state]);
+
+    // Auto-select target output format when ?to=<ext> query param is present
+    useEffect(() => {
+        if (!presetTo || availableOptions.length === 0) return;
+        const targetAlias = presetTo === 'md' ? 'markdown' : presetTo;
+        const matched = availableOptions.find((opt) => {
+            const out = (opt.value.split('-to-')[1] || '').toLowerCase();
+            return out === presetTo || out === targetAlias;
+        });
+        if (matched) {
+            setMode(matched.value);
+        }
+    }, [presetTo, availableOptions, setMode]);
+
+    const clearPreset = () => {
+        setSearchParams({}, { replace: true });
+    };
 
     const fileExt = file ? getFileExtension(file.name) : '';
     const CurrentFileIcon = file ? getFileIcon(fileExt) : Upload;
@@ -168,6 +190,7 @@ const ConvertFile = () => {
                     <input
                         ref={fileInputRef}
                         type="file"
+                        accept={presetFrom ? `.${presetFrom}` : undefined}
                         onChange={(e) => {
                             if (e.target.files && e.target.files.length > 0) {
                                 handleFileSelection(e.target.files[0]);
@@ -202,14 +225,38 @@ const ConvertFile = () => {
 
                             <h2 className="inline-flex items-center justify-center gap-2.5 text-xl sm:text-2xl font-bold text-ink mb-2">
                                 <Upload className="w-5 h-5 text-accent shrink-0" />
-                                <span>{dragActive ? 'Drop your file to upload' : 'Drag & drop a file here'}</span>
+                                <span>
+                                    {dragActive
+                                        ? 'Drop your file to upload'
+                                        : presetFrom && presetTo
+                                        ? `Drop a .${presetFrom.toUpperCase()} file to convert to .${presetTo.toUpperCase()}`
+                                        : 'Drag & drop a file here'}
+                                </span>
                             </h2>
-                            <p className="text-sm text-muted mb-7">
+                            <p className="text-sm text-muted mb-6">
                                 or{' '}
                                 <span className="text-accent font-semibold underline underline-offset-2">
                                     browse from your device
                                 </span>
                             </p>
+
+                            {presetFrom && presetTo && (
+                                <div className="mb-6 flex items-center justify-center gap-2">
+                                    <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-chassis text-white">
+                                        .{presetFrom.toUpperCase()} → .{presetTo.toUpperCase()}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            clearPreset();
+                                        }}
+                                        className="text-xs font-semibold text-muted hover:text-ink underline cursor-pointer"
+                                    >
+                                        Clear preset
+                                    </button>
+                                </div>
+                            )}
 
                             <div className="pt-5 border-t border-line max-w-md mx-auto">
                                 <p className="font-mono text-xs text-subtle leading-relaxed text-pretty">
@@ -253,6 +300,9 @@ const ConvertFile = () => {
                                     <X className="w-4 h-4" />
                                 </button>
                             </div>
+
+                            {/* Instant Client-Side File Preview & Metadata */}
+                            {!isDone && <FilePreview file={file} ext={fileExt} />}
 
                             {/* Step 2: Output Format Grid */}
                             {!isDone && availableOptions.length > 0 && (
