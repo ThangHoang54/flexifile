@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, Search, Github } from 'lucide-react';
+import { Menu, X, ArrowRight, Search, Github, Coffee } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import Button from './Button';
 import CommandPalette from './CommandPalette';
+import { LOCAL_SUPPORT_LABEL, openSupportModal } from '../../core/config/support';
 
 const navItems = [
     { href: '/', label: 'Home' },
@@ -121,6 +122,17 @@ const Navigation = () => {
                             <Github className="w-4 h-4" />
                         </a>
 
+                        <button
+                            type="button"
+                            onClick={() => openSupportModal('worldwide')}
+                            aria-label={`Support FlexiFile on Ko-fi or ${LOCAL_SUPPORT_LABEL}`}
+                            title="Support FlexiFile"
+                            className="h-10 inline-flex items-center gap-1.5 px-3 rounded-2xl bg-surface border-2 border-line hover:border-accent/40 hover:bg-accent-soft text-xs font-bold text-muted hover:text-accent transition-colors cursor-pointer"
+                        >
+                            <Coffee className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+                            <span className="hidden xl:inline">Support</span>
+                        </button>
+
                         <Button
                             to="/convert"
                             variant="accent"
@@ -175,7 +187,18 @@ const Navigation = () => {
                                     {item.label}
                                 </NavLink>
                             ))}
-                            <div className="pt-2.5 mt-2 border-t border-line">
+                            <div className="pt-2.5 mt-2 border-t border-line space-y-2">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        closeMobileMenu();
+                                        openSupportModal('worldwide');
+                                    }}
+                                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-paper border-2 border-line text-xs font-extrabold uppercase tracking-wider text-ink hover:border-accent/40 hover:bg-accent-soft hover:text-accent transition-colors cursor-pointer"
+                                >
+                                    <Coffee className="w-4 h-4 text-accent" aria-hidden="true" />
+                                    <span>Support FlexiFile</span>
+                                </button>
                                 <Button
                                     to="/convert"
                                     variant="accent"
