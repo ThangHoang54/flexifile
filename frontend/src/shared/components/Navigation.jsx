@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, Search } from 'lucide-react';
+import { Menu, X, ArrowRight, Search, Github } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import Button from './Button';
 import CommandPalette from './CommandPalette';
@@ -60,7 +60,7 @@ const Navigation = () => {
                         className="flex items-center gap-2.5 no-underline shrink-0 group"
                         onClick={closeMobileMenu}
                     >
-                        <div className="w-7 h-7 bg-chassis rounded-md flex items-center justify-center p-1 transition-transform duration-150 group-hover:scale-105">
+                        <div className="w-8 h-8 bg-white border border-line rounded-lg flex items-center justify-center p-1 shadow-2xs transition-transform duration-150 group-hover:scale-105">
                             <img
                                 src="/FlexiFile-Logo.png"
                                 className="w-full h-full object-contain select-none pointer-events-none"
@@ -94,8 +94,8 @@ const Navigation = () => {
                         ))}
                     </div>
 
-                    {/* Desktop Search Palette Trigger + CTA */}
-                    <div className="hidden md:flex items-center gap-2.5 shrink-0">
+                    {/* Desktop Search Palette Trigger, GitHub Repo & CTA */}
+                    <div className="hidden md:flex items-center gap-2 shrink-0">
                         <button
                             type="button"
                             onClick={() => setIsPaletteOpen(true)}
@@ -108,6 +108,17 @@ const Navigation = () => {
                                 Ctrl K
                             </kbd>
                         </button>
+
+                        <a
+                            href="https://github.com/ThangHoang54/FlexiFile"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="View FlexiFile repository on GitHub"
+                            title="View source on GitHub"
+                            className="w-8 h-8 rounded-lg bg-surface border border-line-strong hover:border-ink text-muted hover:text-ink flex items-center justify-center transition-colors"
+                        >
+                            <Github className="w-4 h-4" />
+                        </a>
 
                         <Button to="/convert" variant="accent" size="sm">
                             <span>Start Converting</span>

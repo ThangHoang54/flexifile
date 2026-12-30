@@ -4,7 +4,7 @@ import { sendWelcomeEmail } from "../../core/api/emailClient";
 import { Link } from "react-router-dom";
 
 const socialLinks = [
-    { IconComp: Github, label: "GitHub", url: "https://github.com/ThangHoang54" },
+    { IconComp: Github, label: "GitHub Repository", url: "https://github.com/ThangHoang54/FlexiFile" },
     { IconComp: Linkedin, label: "LinkedIn", url: "https://www.linkedin.com/in/thanghoangm54" },
 ];
 
@@ -50,7 +50,7 @@ function Footer() {
                     {/* Brand Column */}
                     <div className="md:col-span-4 space-y-3">
                         <div className="flex items-center gap-2.5">
-                            <div className="w-7 h-7 rounded-md bg-white flex items-center justify-center p-1">
+                            <div className="w-8 h-8 rounded-lg bg-white border border-chassis-line flex items-center justify-center p-1">
                                 <img
                                     src="/FlexiFile-Logo.png"
                                     alt=""
