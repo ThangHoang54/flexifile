@@ -1,15 +1,9 @@
 import React, { useState, useMemo } from 'react';
-import { Link } from "react-router-dom";
-import { featuresData, categoryColors } from '../data/features';
-import {
-    Check,
-    ArrowRight,
-    Search,
-    X,
-    BookOpen,
-    Layers,
-    GitBranch
-} from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { featuresData } from '../data/features';
+import { Check, ArrowRight, Search, X, BookOpen } from 'lucide-react';
+import Button from '../../../shared/components/Button';
+import FormatMotif from '../../../shared/components/FormatMotif';
 
 const INITIAL_VISIBLE_FORMATS = 12;
 
@@ -19,7 +13,6 @@ const Features = () => {
     const [formatQuery, setFormatQuery] = useState('');
 
     const features = useMemo(() => featuresData?.features || [], []);
-
     const normalizedQuery = formatQuery.trim().replace(/^\./, '').toUpperCase();
 
     const searchMatches = useMemo(() => {
@@ -69,9 +62,6 @@ const Features = () => {
     if (features.length === 0) return null;
 
     const activeData = features[activeFeature];
-    const color = categoryColors[activeData.category] || categoryColors.Documents;
-    const ActiveIcon = activeData.icon;
-
     const allFormats = activeData.formats || [];
     const visibleFormats = showAllFormats
         ? allFormats
@@ -79,65 +69,63 @@ const Features = () => {
     const hiddenFormatCount = Math.max(0, allFormats.length - INITIAL_VISIBLE_FORMATS);
 
     return (
-        <section
-            id="feature"
-            className="screen-section py-10 lg:py-8 bg-slate-50 border-t border-slate-200/80"
-        >
-            <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Header Row (No small icon+text pill above title) */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <section id="feature" className="bg-paper py-14 sm:py-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                {/* Header & Format Search Row */}
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-7">
                     <div>
-                        <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-1.5">
+                        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-2">
                             {featuresData.title}
                         </h2>
-                        <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+                        <p className="text-sm sm:text-base text-muted max-w-2xl leading-relaxed text-pretty">
                             {featuresData.subtitle}
                         </p>
                     </div>
 
                     {/* Quick Format Lookup */}
-                    <div className="w-full md:w-72 shrink-0">
+                    <div className="w-full md:w-80 shrink-0">
+                        <label htmlFor="quick-format-search" className="sr-only">
+                            Search supported file formats
+                        </label>
                         <div className="relative">
-                            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <Search className="w-4 h-4 text-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                             <input
+                                id="quick-format-search"
                                 type="text"
                                 value={formatQuery}
                                 onChange={(e) => handleFormatSearch(e.target.value)}
-                                placeholder="Quick format check (e.g. HEIC, PDF)"
-                                aria-label="Search supported file formats"
-                                className="w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 shadow-2xs focus:outline-none focus:border-blue-600 transition-colors"
+                                placeholder="Check a format (e.g. HEIC, PDF)"
+                                className="w-full pl-10 pr-9 py-2.5 bg-surface border-2 border-line-strong rounded-2xl text-sm font-semibold text-ink placeholder:text-subtle focus:border-accent transition-colors"
                             />
                             {formatQuery && (
                                 <button
                                     type="button"
                                     onClick={() => handleFormatSearch('')}
                                     aria-label="Clear format search"
-                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 rounded-md cursor-pointer"
+                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-subtle hover:text-ink rounded cursor-pointer"
                                 >
-                                    <X className="w-3.5 h-3.5" />
+                                    <X className="w-4 h-4" />
                                 </button>
                             )}
                         </div>
                         {normalizedQuery && (
-                            <p className="text-[11px] font-medium text-slate-500 mt-1">
+                            <p className="text-xs font-medium text-muted mt-1.5">
                                 {searchMatches.length > 0
                                     ? `Matched in ${searchMatches.map((m) => m.category).join(', ')}`
-                                    : 'No exact format match'}
+                                    : 'No exact format match found'}
                             </p>
                         )}
                     </div>
                 </div>
 
-                {/* 5-Category Selector Dock with Brand Colors */}
+                {/* Tactile Hardware Segmented Switch Bar */}
                 <div
                     role="tablist"
                     aria-label="Conversion categories"
-                    className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 p-1.5 mb-5 bg-slate-200/60 rounded-2xl border border-slate-200/90"
+                    className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-6"
                 >
                     {features.map((feature, index) => {
-                        const IconComponent = feature.icon;
                         const isActive = activeFeature === index;
-                        const catColor = categoryColors[feature.category] || categoryColors.Documents;
                         const isSearchHit =
                             normalizedQuery &&
                             searchMatches.some((m) => m.index === index);
@@ -149,116 +137,83 @@ const Features = () => {
                                 role="tab"
                                 aria-selected={isActive}
                                 onClick={() => handleSelectCategory(index)}
-                                className={`
-                                    group relative flex items-center gap-3 w-full p-2.5 sm:p-3 rounded-xl text-left
-                                    transition-all duration-150 cursor-pointer select-none
-                                    ${index === features.length - 1 ? 'col-span-2 sm:col-span-1' : ''}
-                                    ${isActive
-                                        ? `${catColor.solid} shadow-sm`
-                                        : 'bg-white/70 text-slate-700 hover:bg-white hover:text-slate-900'
-                                    }
-                                    ${isSearchHit && !isActive ? 'ring-2 ring-blue-500/40 bg-white' : ''}
-                                `}
+                                className={`px-4 py-3 rounded-2xl border-2 text-left transition-all duration-100 cursor-pointer flex items-center justify-between gap-2 ${
+                                    index === features.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                                } ${
+                                    isActive
+                                        ? 'bg-chassis text-white border-chassis shadow-[0_4px_0_#000000] active:translate-y-[3px] active:shadow-[0_1px_0_#000000]'
+                                        : isSearchHit
+                                        ? 'bg-accent-soft text-ink border-accent shadow-[0_4px_0_#c2410c] active:translate-y-[3px] active:shadow-[0_1px_0_#c2410c]'
+                                        : 'bg-surface text-ink border-line-strong shadow-[0_4px_0_#c2c8d0] hover:bg-paper active:translate-y-[3px] active:shadow-[0_1px_0_#c2c8d0]'
+                                }`}
                             >
-                                <div
-                                    className={`flex items-center justify-center w-9 h-9 rounded-lg shrink-0 transition-colors ${
+                                <span className="text-sm font-bold truncate">
+                                    {feature.category}
+                                </span>
+                                <span
+                                    className={`font-mono text-xs px-1.5 py-0.5 rounded shrink-0 ${
                                         isActive
-                                            ? 'bg-white/20 text-white'
-                                            : `${catColor.soft} ${catColor.text}`
+                                            ? 'bg-accent text-white'
+                                            : 'bg-surface-subtle text-muted'
                                     }`}
                                 >
-                                    {IconComponent && (
-                                        <IconComponent className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2.2} />
-                                    )}
-                                </div>
-
-                                <div className="min-w-0 flex-1">
-                                    <h3
-                                        className={`text-xs sm:text-sm font-bold truncate ${
-                                            isActive ? 'text-white' : 'text-slate-900'
-                                        }`}
-                                    >
-                                        {feature.category}
-                                    </h3>
-                                    <p
-                                        className={`text-[11px] font-medium truncate ${
-                                            isActive ? 'text-white/85' : 'text-slate-500'
-                                        }`}
-                                    >
-                                        {feature.formatCount} formats · {feature.pathCount} paths
-                                    </p>
-                                </div>
+                                    {feature.formatCount}
+                                </span>
                             </button>
                         );
                     })}
                 </div>
 
-                {/* Showcase Card */}
+                {/* Elevated Specification Panel (Flat single card with hairline dividers) */}
                 <div
                     key={activeFeature}
                     role="tabpanel"
-                    className="w-full bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden animate-fade-in"
+                    className="bg-surface border-2 border-line rounded-2xl shadow-[0_4px_0_#dde1e6] overflow-hidden animate-fade-in"
                 >
-                    {/* Top Brand Accent Bar */}
-                    <div className={`h-1.5 w-full ${color.dot}`} />
-
-                    <div className="grid grid-cols-1 lg:grid-cols-12">
-                        {/* Left Column (7 cols): Overview, Formats & Actions */}
-                        <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-line">
+                        {/* Left Column (7 cols): Overview, Motif, Formats & Actions */}
+                        <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
                             <div>
-                                {/* Category Title & Metrics */}
-                                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                                    <div className="flex items-center gap-3">
-                                        <div className={`inline-flex items-center justify-center w-11 h-11 rounded-xl ${color.soft} border ${color.border}`}>
-                                            {ActiveIcon && (
-                                                <ActiveIcon
-                                                    className={`w-5 h-5 ${color.text}`}
-                                                    strokeWidth={2.2}
-                                                />
-                                            )}
-                                        </div>
+                                <div className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-line">
+                                    <div className="flex items-center gap-3.5">
+                                        <FormatMotif
+                                            category={activeData.category}
+                                            className="w-12 h-8 text-ink shrink-0"
+                                        />
                                         <div>
-                                            <span className={`text-xs font-semibold ${color.text} block`}>
-                                                {activeData.tagline}
-                                            </span>
-                                            <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                                            <h3 className="text-2xl font-bold text-ink tracking-tight">
                                                 {activeData.category}
                                             </h3>
+                                            <p className="text-xs font-medium text-subtle mt-0.5">
+                                                {activeData.tagline}
+                                            </p>
                                         </div>
                                     </div>
 
-                                    <div className="flex items-center gap-2">
-                                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${color.soft} ${color.text} ${color.border}`}>
-                                            <Layers className="w-3.5 h-3.5" />
-                                            {activeData.formatCount} Formats
-                                        </span>
-                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white">
-                                            <GitBranch className="w-3.5 h-3.5" />
-                                            {activeData.pathCount} Paths
-                                        </span>
-                                    </div>
+                                    <p className="font-mono text-xs font-semibold text-ink bg-surface-subtle border border-line px-2.5 py-1 rounded-md tabular-nums">
+                                        {activeData.formatCount} formats · {activeData.pathCount} paths
+                                    </p>
                                 </div>
 
-                                {/* Description */}
-                                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">
+                                <p className="text-sm sm:text-base text-muted leading-relaxed text-pretty mb-6">
                                     {activeData.description}
                                 </p>
 
-                                {/* Supported Formats Chips */}
-                                <div className="mb-6">
-                                    <div className="flex items-center justify-between mb-2">
-                                        <span className="text-xs font-bold text-slate-700">
-                                            Supported {activeData.category} Formats
+                                {/* Supported Formats */}
+                                <div>
+                                    <div className="flex items-center justify-between mb-2.5">
+                                        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+                                            Supported Formats
                                         </span>
                                         {allFormats.length > INITIAL_VISIBLE_FORMATS && (
                                             <button
                                                 type="button"
                                                 onClick={() => setShowAllFormats((prev) => !prev)}
-                                                className={`text-xs font-semibold ${color.text} hover:underline cursor-pointer`}
+                                                className="text-xs font-semibold text-accent hover:text-accent-dark hover:underline cursor-pointer"
                                             >
                                                 {showAllFormats
                                                     ? 'Show fewer'
-                                                    : `View all ${allFormats.length} formats`}
+                                                    : `View all ${allFormats.length}`}
                                             </button>
                                         )}
                                     </div>
@@ -271,10 +226,10 @@ const Features = () => {
                                             return (
                                                 <span
                                                     key={fmt}
-                                                    className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-semibold transition-colors ${
+                                                    className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-semibold transition-colors ${
                                                         isMatched
-                                                            ? `${color.solid} shadow-2xs`
-                                                            : 'bg-slate-50 text-slate-700 border border-slate-200/90'
+                                                            ? 'bg-accent text-white'
+                                                            : 'bg-paper text-ink border border-line'
                                                     }`}
                                                 >
                                                     .{fmt.toLowerCase()}
@@ -286,7 +241,7 @@ const Features = () => {
                                             <button
                                                 type="button"
                                                 onClick={() => setShowAllFormats(true)}
-                                                className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold border ${color.soft} ${color.text} ${color.border} cursor-pointer`}
+                                                className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-accent-soft text-accent-dark border border-accent/30 hover:border-accent cursor-pointer"
                                             >
                                                 +{hiddenFormatCount} more
                                             </button>
@@ -295,98 +250,85 @@ const Features = () => {
                                 </div>
                             </div>
 
-                            {/* Action Buttons */}
-                            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                            {/* Action Row */}
+                            <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-line">
                                 <div className="flex flex-wrap items-center gap-2.5">
-                                    <Link
-                                        to="/convert"
-                                        className={`group inline-flex items-center justify-center gap-2 px-5 py-2.5 ${color.solid} ${color.hover} rounded-xl font-semibold text-xs sm:text-sm shadow-xs transition-colors no-underline`}
-                                    >
-                                        <span>Convert {activeData.category} Now</span>
-                                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                                    </Link>
+                                    <Button to="/convert" variant="accent" size="md">
+                                        <span>Convert {activeData.category}</span>
+                                        <ArrowRight className="w-4 h-4" />
+                                    </Button>
 
                                     {activeData.discoverPath && (
-                                        <Link
-                                            to={activeData.discoverPath}
-                                            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-slate-800 border border-slate-200 hover:border-slate-300 hover:bg-slate-50 rounded-xl font-semibold text-xs sm:text-sm transition-colors no-underline"
-                                        >
-                                            <BookOpen className="w-4 h-4 text-slate-500" />
-                                            <span>{activeData.category} Guide</span>
-                                        </Link>
+                                        <Button to={activeData.discoverPath} variant="secondary" size="md">
+                                            <BookOpen className="w-4 h-4" />
+                                            <span>Format Guide</span>
+                                        </Button>
                                     )}
                                 </div>
 
                                 <Link
                                     to="/discover"
-                                    className="text-xs font-semibold text-slate-500 hover:text-slate-900 no-underline"
+                                    className="text-xs font-semibold text-muted hover:text-ink no-underline"
                                 >
-                                    All 73 formats & 163 paths →
+                                    All 73 formats →
                                 </Link>
                             </div>
                         </div>
 
                         {/* Right Column (5 cols): Popular Conversion Flows & Highlights */}
-                        <div className="lg:col-span-5 p-5 sm:p-7 bg-slate-50/70 border-t lg:border-t-0 lg:border-l border-slate-200/80 flex flex-col justify-between gap-6">
+                        <div className="lg:col-span-5 p-6 sm:p-8 bg-paper/60 flex flex-col justify-between gap-6">
                             {activeData.popularConversions && (
                                 <div>
-                                    <div className="flex items-center justify-between mb-2.5">
-                                        <h4 className="text-xs font-bold text-slate-700">
-                                            Popular Conversion Flows
+                                    <div className="flex items-center justify-between mb-3">
+                                        <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+                                            Popular Flows
                                         </h4>
-                                        <span className="text-[11px] text-slate-400 font-medium">
-                                            Click to convert
+                                        <span className="text-xs font-medium text-subtle">
+                                            Open in converter
                                         </span>
                                     </div>
 
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <ul className="divide-y divide-line border-y border-line">
                                         {activeData.popularConversions.map((pair, idx) => (
-                                            <Link
-                                                key={idx}
-                                                to="/convert"
-                                                className="group p-3 rounded-xl border border-slate-200/90 bg-white hover:border-slate-300 hover:shadow-xs transition-all no-underline flex flex-col justify-between"
-                                            >
-                                                <div className="flex items-center justify-between gap-1 mb-1">
-                                                    <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-slate-900">
-                                                        <span className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-800">
-                                                            {pair.from}
-                                                        </span>
-                                                        <ArrowRight
-                                                            className={`w-3.5 h-3.5 ${color.text} group-hover:translate-x-0.5 transition-transform`}
-                                                        />
-                                                        <span
-                                                            className={`px-1.5 py-0.5 rounded border ${color.soft} ${color.text} ${color.border}`}
-                                                        >
-                                                            {pair.to}
-                                                        </span>
+                                            <li key={idx}>
+                                                <Link
+                                                    to={`/convert?from=${encodeURIComponent(pair.from.toLowerCase())}&to=${encodeURIComponent(pair.to.toLowerCase())}`}
+                                                    className="group py-3 flex items-center justify-between gap-3 hover:bg-surface-subtle/70 -mx-2 px-2 rounded-md transition-colors no-underline"
+                                                >
+                                                    <div className="min-w-0">
+                                                        <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-ink">
+                                                            <span>{pair.from}</span>
+                                                            <ArrowRight className="w-3.5 h-3.5 text-subtle group-hover:text-accent transition-colors" />
+                                                            <span className="text-accent">{pair.to}</span>
+                                                        </div>
+                                                        <p className="text-xs text-muted mt-0.5 truncate">
+                                                            {pair.label}
+                                                        </p>
                                                     </div>
-                                                    <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
+
+                                                    <span className="text-xs font-medium text-ink bg-surface border border-line px-2 py-0.5 rounded shrink-0">
                                                         {pair.tag}
                                                     </span>
-                                                </div>
-                                                <p className="text-xs text-slate-500 group-hover:text-slate-700">
-                                                    {pair.label}
-                                                </p>
-                                            </Link>
+                                                </Link>
+                                            </li>
                                         ))}
-                                    </div>
+                                    </ul>
                                 </div>
                             )}
 
                             {/* Key Capabilities Checklist */}
                             <div>
-                                <h4 className="text-xs font-bold text-slate-700 mb-2.5">
-                                    Why FlexiFile for {activeData.category}
+                                <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink mb-3">
+                                    Highlights
                                 </h4>
                                 <ul className="space-y-2.5">
                                     {activeData.highlight.map((item, idx) => (
                                         <li key={idx} className="flex items-start gap-2.5">
-                                            <div
-                                                className={`shrink-0 w-5 h-5 rounded-full ${color.solid} flex items-center justify-center mt-0.5`}
-                                            >
-                                                <Check className="w-3 h-3 text-white" strokeWidth={3} />
-                                            </div>
-                                            <span className="text-xs sm:text-sm text-slate-700 leading-snug">
+                                            <Check
+                                                className="w-4 h-4 text-accent shrink-0 mt-0.5"
+                                                strokeWidth={2.5}
+                                            />
+                                            <span className="text-sm text-muted leading-snug text-pretty">
                                                 {item}
                                             </span>
                                         </li>

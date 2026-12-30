@@ -1,22 +1,37 @@
 import React, { useState, useEffect } from "react";
-import { Mail, Linkedin, Twitter, Instagram, Youtube, Github } from "lucide-react";
+import { Mail, Linkedin, Github, ArrowUpRight } from "lucide-react";
 import { sendWelcomeEmail } from "../../core/api/emailClient";
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
+
+const resourceLinks = [
+    { label: "Format Guides", to: "/discover" },
+    { label: "FAQ & Support", to: "/help" },
+    { label: "Privacy Policy", to: "/privacy" },
+    { label: "Terms of Service", to: "/terms" },
+    { label: "Security", to: "/security" },
+];
 
 const socialLinks = [
-    { IconComp: Twitter, label: "Twitter", url: "#" },
-    { IconComp: Linkedin, label: "LinkedIn", url: "https://www.linkedin.com/in/thanghoangm54" },
-    { IconComp: Github, label: "GitHub", url: "https://github.com/ThangHoang54" },
-    { IconComp: Youtube, label: "YouTube", url: "#" },
-    { IconComp: Instagram, label: "Instagram", url: "#" },
+    {
+        IconComp: Github,
+        label: "GitHub Repository",
+        handle: "ThangHoang54/FlexiFile",
+        url: "https://github.com/ThangHoang54/FlexiFile"
+    },
+    {
+        IconComp: Linkedin,
+        label: "LinkedIn",
+        handle: "Hoang Minh Thang",
+        url: "https://www.linkedin.com/in/thanghoangm54"
+    },
 ];
 
 function Footer() {
     const [email, setEmail] = useState("");
     const [status, setStatus] = useState(null);
 
-    function validateEmail(e) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+    function validateEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
     }
 
     async function handleSubscribe(e) {
@@ -44,158 +59,153 @@ function Footer() {
         }
     }, [status]);
 
+    const currentYear = new Date().getFullYear();
+
     return (
-        <footer className="bg-slate-100/80 border-t border-slate-200/90 w-full">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-6">
-                    {/* Brand Section */}
-                    <div className="md:col-span-4">
-                        <div className="flex items-center gap-2.5 mb-2.5">
-                            <div className="w-8 h-8 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center shadow-2xs">
+        <footer className="bg-chassis text-white border-t border-chassis-line w-full overflow-hidden">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14">
+                {/* Top Editorial Split: Brand + Release Updates | Resources + Open Source */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 border-b border-chassis-line">
+                    {/* Left Column (6 cols): Brand & Release Updates */}
+                    <div className="lg:col-span-6 space-y-5">
+                        <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-lg bg-white border border-chassis-line flex items-center justify-center p-1 shrink-0">
                                 <img
                                     src="/FlexiFile-Logo.png"
-                                    alt="FlexiFile"
-                                    className="w-6 h-6 object-contain rounded select-none pointer-events-none"
+                                    alt=""
+                                    className="w-full h-full object-contain select-none pointer-events-none"
                                     aria-hidden="true"
                                 />
                             </div>
-                            <div>
-                                <h3 className="text-base font-extrabold text-slate-900 tracking-tight leading-none">FlexiFile</h3>
-                                <p className="text-[11px] text-slate-500 font-medium mt-0.5">Fast. Private. Free.</p>
-                            </div>
+                            <span className="font-display text-lg font-bold text-white tracking-tight">
+                                FlexiFile
+                            </span>
                         </div>
 
-                        <p className="text-xs text-slate-600 leading-relaxed mb-3.5 max-w-sm">
-                            Convert documents, images, audio, video, archives, and structured data instantly with complete privacy.
-                            No watermarks, no paywalls, no compromises.
+                        <p className="text-sm text-chassis-muted leading-relaxed text-pretty max-w-md">
+                            Fast, private conversion across 73 formats. Lightweight image and data conversions run locally in your browser; server jobs purge automatically after 30 minutes.
                         </p>
 
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[11px] font-medium text-slate-500 mr-1">Follow us</span>
-                            {socialLinks.map((item) => {
-                                const SocialIcon = item.IconComp;
-                                return (
-                                    <a
-                                        key={item.label}
-                                        href={item.url}
-                                        target={item.url === "#" ? undefined : "_blank"}
-                                        rel={item.url === "#" ? undefined : "noopener noreferrer"}
-                                        onClick={(e) => {
-                                            if (item.url === "#") e.preventDefault();
-                                        }}
-                                        aria-label={`Follow on ${item.label}`}
-                                        className="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-slate-900 hover:bg-slate-900 flex items-center justify-center transition-colors duration-150 shadow-2xs group"
-                                    >
-                                        <SocialIcon className="w-3.5 h-3.5 text-slate-600 group-hover:text-white transition-colors" />
-                                    </a>
-                                );
-                            })}
-                        </div>
-                    </div>
-
-                    {/* Navigation Columns */}
-                    <nav className="md:col-span-5 grid grid-cols-2 gap-6">
-                        <div>
-                            <h4 className="text-xs font-bold text-slate-900 mb-2.5">Navigate</h4>
-                            <ul className="space-y-2">
-                                {["Home", "Convert", "Discover", "Help"].map((item) => (
-                                    <li key={item}>
-                                        <Link
-                                            to={item === "Home" ? "/" : `/${item.toLowerCase()}`}
-                                            className="text-xs text-slate-600 hover:text-slate-900 transition-colors font-medium no-underline"
-                                        >
-                                            {item}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h4 className="text-xs font-bold text-slate-900 mb-2.5">Resources</h4>
-                            <ul className="space-y-2">
-                                {[
-                                    { label: "Format Guides", to: "/discover" },
-                                    { label: "FAQ & Support", to: "/help" },
-                                    { label: "Privacy Policy", to: "/privacy" },
-                                    { label: "Security", to: "/security" }
-                                ].map((item) => (
-                                    <li key={item.label}>
-                                        <Link
-                                            to={item.to}
-                                            className="text-xs text-slate-600 hover:text-slate-900 transition-colors font-medium no-underline"
-                                        >
-                                            {item.label}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </nav>
-
-                    {/* Newsletter Card */}
-                    <div className="md:col-span-3">
-                        <div className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs">
-                            <h4 className="text-sm font-bold text-slate-900 mb-1">Stay Updated</h4>
-                            <p className="text-xs text-slate-600 mb-2.5">
-                                Get tips, format updates, and new features.
-                            </p>
-
-                            <form onSubmit={handleSubscribe} className="space-y-2">
+                        {/* Release Updates Form */}
+                        <div className="max-w-md pt-1">
+                            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-2">
+                                Release Updates
+                            </h2>
+                            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2">
+                                <label htmlFor="footer-email" className="sr-only">
+                                    Email address
+                                </label>
                                 <input
                                     id="footer-email"
                                     type="email"
                                     value={email}
-                                    onChange={(e) => { setEmail(e.target.value); setStatus(null); }}
-                                    placeholder="your@email.com"
-                                    className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-slate-500 transition-colors"
+                                    onChange={(e) => {
+                                        setEmail(e.target.value);
+                                        setStatus(null);
+                                    }}
+                                    placeholder="you@domain.com"
+                                    className="flex-1 min-w-0 rounded-2xl bg-chassis-raised border-2 border-chassis-line px-4 py-2.5 text-xs font-semibold text-white placeholder:text-chassis-muted focus:border-accent-bright transition-colors"
                                     aria-invalid={status === "error"}
                                 />
 
                                 <button
                                     type="submit"
                                     disabled={status === "loading"}
-                                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-600 transition-colors disabled:opacity-50 cursor-pointer"
-                                    aria-label="Subscribe to newsletter"
+                                    className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs btn-duo-accent disabled:opacity-50 cursor-pointer shrink-0"
                                 >
                                     <Mail className="w-3.5 h-3.5" />
-                                    <span>{status === "loading" ? "Subscribing..." : "Subscribe"}</span>
+                                    <span>{status === "loading" ? "Sending..." : "Subscribe"}</span>
                                 </button>
-
-                                {status === "success" && (
-                                    <p className="text-[11px] text-emerald-600 font-medium">
-                                        ✓ Check your inbox for confirmation
-                                    </p>
-                                )}
-                                {status === "error" && (
-                                    <p className="text-[11px] text-red-600 font-medium">
-                                        Please enter a valid email address
-                                    </p>
-                                )}
                             </form>
+
+                            {status === "success" && (
+                                <p className="text-xs text-emerald-300 font-medium mt-2">
+                                    Subscribed. Check your inbox for confirmation.
+                                </p>
+                            )}
+                            {status === "error" && (
+                                <p className="text-xs text-red-300 font-medium mt-2">
+                                    Please enter a valid email address.
+                                </p>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Right Column (6 cols): Resources & Open Source Links (No duplicate Navigate column) */}
+                    <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-8 lg:pl-8">
+                        <nav aria-label="Resources and legal">
+                            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-3.5">
+                                Resources &amp; Legal
+                            </h2>
+                            <ul className="space-y-2.5">
+                                {resourceLinks.map((item) => (
+                                    <li key={item.label}>
+                                        <Link
+                                            to={item.to}
+                                            className="text-sm text-chassis-muted hover:text-white transition-colors font-medium no-underline"
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+
+                        <div>
+                            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-3.5">
+                                Project &amp; Social
+                            </h2>
+                            <ul className="divide-y divide-chassis-line border-y border-chassis-line">
+                                {socialLinks.map((item) => {
+                                    const SocialIcon = item.IconComp;
+                                    return (
+                                        <li key={item.label}>
+                                            <a
+                                                href={item.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="group py-3 flex items-center justify-between gap-3 text-chassis-muted hover:text-white transition-colors no-underline"
+                                            >
+                                                <div className="flex items-center gap-2.5 min-w-0">
+                                                    <SocialIcon className="w-4 h-4 text-accent-bright shrink-0" />
+                                                    <div className="min-w-0">
+                                                        <p className="text-xs font-semibold text-white truncate">
+                                                            {item.label}
+                                                        </p>
+                                                        <p className="font-mono text-xs text-chassis-muted truncate">
+                                                            {item.handle}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <ArrowUpRight className="w-4 h-4 text-chassis-muted group-hover:text-white shrink-0 transition-colors" />
+                                            </a>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
                         </div>
                     </div>
                 </div>
 
-                {/* Bottom Bar */}
-                <div className="pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-                    <p className="text-xs text-slate-500 text-center sm:text-left">
-                        ©2025 to {new Date().getFullYear()} FlexiFile. All rights reserved. | Developed by Hoang Minh Thang
+                {/* Metadata Bar */}
+                <div className="py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-chassis-muted">
+                    <p className="text-pretty">
+                        © 2025–{currentYear} FlexiFile · Built by{" "}
+                        <span className="whitespace-nowrap font-medium text-white">Hoang Minh Thang</span>
                     </p>
+                    <p className="font-mono text-xs text-chassis-muted">
+                        73 formats · 163 conversion paths · Open source
+                    </p>
+                </div>
 
-                    <div className="flex items-center gap-4">
-                        {["Privacy", "Terms", "Security"].map((item, idx) => (
-                            <React.Fragment key={item}>
-                                {idx > 0 && <span className="text-slate-300">•</span>}
-                                <Link
-                                    to={`/${item.toLowerCase()}`}
-                                    className="text-xs text-slate-600 hover:text-slate-900 transition-colors font-medium no-underline"
-                                >
-                                    {item}
-                                </Link>
-                            </React.Fragment>
-                        ))}
-                    </div>
+                {/* Giant Edge-to-Edge Closing Wordmark (footer.design / Leedlime sign-off) */}
+                <div
+                    aria-hidden="true"
+                    className="pt-2 -mb-3 sm:-mb-5 lg:-mb-7 select-none pointer-events-none overflow-hidden"
+                >
+                    <p className="font-display font-bold text-white/10 tracking-[-0.05em] leading-[0.82] text-[20vw] lg:text-[11.5rem] text-center whitespace-nowrap">
+                        FLEXIFILE<span className="text-accent">.</span>
+                    </p>
                 </div>
             </div>
         </footer>

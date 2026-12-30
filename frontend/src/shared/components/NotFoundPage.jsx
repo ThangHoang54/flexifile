@@ -1,48 +1,39 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Home, RefreshCw, Compass, FileQuestion } from "lucide-react";
+import { ArrowRight, Home, RefreshCw } from "lucide-react";
+import Button from "./Button";
 
 const NotFoundPage = () => {
     return (
-        <main className="screen-section bg-slate-50 px-4 py-10 text-center">
-            <div className="max-w-lg w-full mx-auto bg-white rounded-2xl border border-slate-200/90 shadow-md p-8 sm:p-10 animate-fade-in-up">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/80 text-orange-600 mb-5">
-                    <FileQuestion className="w-7 h-7" />
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-                    Page Not Found
+        <main className="screen-section bg-paper px-4 py-12">
+            <div className="max-w-lg w-full mx-auto bg-surface rounded-2xl border-2 border-line shadow-[0_4px_0_#dde1e6] p-8 sm:p-10 animate-fade-in">
+                <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mb-3">
+                    404: Page not found
                 </h1>
 
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-7">
-                    The page you’re looking for doesn’t exist or may have been moved. Let’s get you back to converting your files.
+                <p className="text-sm sm:text-base text-muted leading-relaxed text-pretty mb-7">
+                    The page you requested does not exist or has moved. Return to the home page or jump straight into the converter.
                 </p>
 
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <Link
-                        to="/"
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-emerald-600 text-white font-semibold text-sm rounded-xl shadow-xs transition-colors no-underline"
-                    >
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <Button to="/" variant="primary" size="md">
                         <Home className="w-4 h-4" />
                         <span>Back to Home</span>
-                    </Link>
+                    </Button>
 
-                    <Link
-                        to="/convert"
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-semibold text-sm rounded-xl transition-colors no-underline"
-                    >
-                        <RefreshCw className="w-4 h-4 text-emerald-600" />
+                    <Button to="/convert" variant="secondary" size="md">
+                        <RefreshCw className="w-4 h-4" />
                         <span>Open Converter</span>
-                    </Link>
+                    </Button>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-slate-100">
+                <div className="mt-6 pt-5 border-t border-line">
                     <Link
                         to="/discover"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors no-underline"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-ink transition-colors no-underline"
                     >
-                        <Compass className="w-3.5 h-3.5" />
-                        <span>Explore all 73 supported file formats →</span>
+                        <span>Explore all 73 supported file formats</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                 </div>
             </div>

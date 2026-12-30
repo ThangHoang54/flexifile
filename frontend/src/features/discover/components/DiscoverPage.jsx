@@ -8,13 +8,13 @@ const DiscoverPage = () => {
     const location = useLocation();
 
     return (
-        <main className="min-h-[calc(100svh-3.75rem)] bg-slate-50 text-slate-800 flex flex-col">
+        <main className="min-h-[calc(100svh-3.75rem)] bg-paper text-ink flex flex-col">
             {/* Sticky Category Sub-Navigation */}
-            <Suspense fallback={<div className="h-11 bg-white border-b border-slate-200" />}>
+            <Suspense fallback={<div className="h-12 bg-surface border-b border-line" />}>
                 <Navs />
             </Suspense>
 
-            <section className="flex-1 flex flex-col justify-center max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            <section className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
                 <Suspense fallback={<PageLoader text="Loading guide..." />}>
                     <div key={location.pathname} className="animate-fade-in">
                         <Outlet />

@@ -8,6 +8,7 @@ import PageLoader from './shared/components/PageLoader';
 
 import Navigation from './shared/components/Navigation';
 import Footer from './shared/components/Footer';
+import UniversalDropOverlay from './shared/components/UniversalDropOverlay';
 
 import { HomePage } from './features/home';
 
@@ -35,8 +36,9 @@ const SecurityPage = lazy(() => import('./features/legal').then(m => ({ default:
 const App = () => {
 
   return (
-    <div className="min-h-screen bg-paper text-ink pt-14 flex flex-col">
+    <div className="min-h-screen bg-paper text-ink pt-16 flex flex-col">
         <Navigation />
+        <UniversalDropOverlay />
         <ScrollToTop /> {/* resets scroll on every route change */}
 
         <div className="flex-1">

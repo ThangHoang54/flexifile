@@ -8,8 +8,8 @@ const PageLoader = ({ text = "Loading...", fullscreen = false }) => (
     }`}
     role="status"
   >
-    <div className="w-8 h-8 rounded-full border-2 border-line border-t-accent animate-spin" />
-    <p className="mt-4 text-sm">{text}</p>
+    <div className="w-7 h-7 rounded-full border-2 border-line border-t-ink animate-spin" />
+    <p className="mt-3 text-sm font-medium text-muted">{text}</p>
   </div>
 );
 
