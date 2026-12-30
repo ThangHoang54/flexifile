@@ -4,26 +4,26 @@ import LegalLayout from './LegalLayout';
 const policies = [
     {
         title: "Information We Do Not Collect",
-        content: "Unlike traditional web services, we do not require you to create an account, we do not track your IP address across third party ad networks, and we strictly do not read, analyze, or mine the contents of the files you upload to our servers."
+        content: "You do not need an account to use FlexiFile. We do not track you across ad networks, and we do not read, index, or mine the contents of uploaded files."
     },
     {
-        title: "Ephemeral File Handling",
-        content: "When you upload a file for conversion, it is securely transmitted to our backend. The file exists on our temporary server disks for a maximum of 30 minutes to allow you time to download the converted output. After this exact window, the original and converted files are permanently deleted via automated system processes."
+        title: "Temporary File Handling",
+        content: "Uploaded files are stored on temporary server disk for up to 30 minutes so you have time to download the converted output. After 30 minutes, both the original and converted files are deleted automatically."
     },
     {
         title: "Newsletter Subscriptions",
-        content: "If you choose to subscribe to our newsletter, your email address is securely proxied through our backend and stored safely with our email provider. We will never sell, rent, or distribute your email address to third parties."
+        content: "If you subscribe to release updates, your email address is sent through our backend to our email provider. We never sell, rent, or share subscriber addresses."
     },
     {
-        title: "Zero Ads & Zero Trackers",
-        content: "FlexiFile is completely free of ads. We do not integrate third party advertising trackers, social media pixels, or invasive analytics scripts into our frontend application."
+        title: "No Ads or Ad Trackers",
+        content: "FlexiFile runs without ads. We do not load third-party ad networks, social pixels, or cross-site tracking scripts."
     }
 ];
 
 const PrivacyPage = () => (
     <LegalLayout
         title="Privacy Policy"
-        intro="We believe your data is yours. FlexiFile was built on the principle of minimal data collection."
+        intro="Your files stay yours. FlexiFile collects as little data as possible."
         meta={["Version 1.0", "Updated Dec 1, 2025"]}
         items={policies}
     />

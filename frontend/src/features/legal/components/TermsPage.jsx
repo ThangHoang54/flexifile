@@ -5,38 +5,38 @@ import LegalLayout from './LegalLayout';
 const terms = [
     {
         title: "Acceptance of Terms",
-        content: "By accessing and using FlexiFile, you accept and agree to be bound by the terms and provisions of this agreement. The platform is provided \"as is\" and free of charge."
+        content: "By using FlexiFile, you agree to these terms. The service is provided as-is and free of charge."
     },
     {
-        title: "System Usage Limitations",
-        content: "To ensure system stability and fair resource allocation for all users, FlexiFile enforces a strict maximum file size limit of 100 MB per conversion. Users must not attempt to bypass these payload restrictions, automate malicious scripts, or launch denial of service attacks against the public API endpoints."
+        title: "Usage Limits",
+        content: "To keep conversions reliable for everyone, FlexiFile limits uploads to 100 MB per file. Do not attempt to bypass size limits, run abusive automated scripts, or overload the public API."
     },
     {
         title: "Content Restrictions",
-        content: "You agree not to use FlexiFile to process illegal, malicious, or heavily encrypted files intended to exploit or damage backend architecture. While we do not proactively inspect file contents, we reserve the right to permanently block IP addresses that repeatedly trigger severe server faults with intentional malicious payloads."
+        content: "Do not upload illegal files or payloads crafted to exploit or crash the server. While we do not inspect normal uploads, we may block IP addresses that repeatedly send malicious requests."
     },
     {
-        title: "Disclaimer of Warranties",
-        content: "While we leverage industry leading open source libraries for formatting, we cannot guarantee 100% pixel perfect formatting retention across complex proprietary document conversions (e.g., highly stylized PDFs to DOCX). You are responsible for verifying the integrity of your converted documents."
+        title: "Conversion Accuracy",
+        content: "FlexiFile uses open-source conversion libraries and cannot guarantee exact layout fidelity on complex documents (such as heavily styled PDFs converted to DOCX). Always check your converted output before sharing it."
     }
 ];
 
 const TermsPage = () => (
     <LegalLayout
         title="Terms of Service"
-        intro="Please read these terms carefully before utilizing the FlexiFile conversion engine."
+        intro="The basic rules and limits for using FlexiFile."
         meta={["Version 1.0", "Effective Dec 1, 2025"]}
         items={terms}
         footer={
-            <div className="bg-white rounded-2xl border border-slate-200/90 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
-                <p className="text-xs sm:text-sm text-slate-600">
-                    Have questions about our terms or encountered a bug?
+            <div className="bg-surface rounded-xl border border-line px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <p className="text-sm text-muted">
+                    Questions about these terms or found a bug?
                 </p>
                 <Link
                     to="/help"
-                    className="text-xs sm:text-sm font-semibold text-emerald-700 hover:underline no-underline shrink-0"
+                    className="text-sm font-semibold text-accent hover:text-accent-dark hover:underline no-underline shrink-0"
                 >
-                    Visit Help & Support →
+                    Visit Help &amp; Support →
                 </Link>
             </div>
         }

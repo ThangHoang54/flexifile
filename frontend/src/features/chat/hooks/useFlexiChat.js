@@ -4,12 +4,12 @@ import { chatClient } from '../api/chatClient';
 const getCurrentTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
 const MAINTENANCE_MESSAGE =
-    "I'm currently **under maintenance** and tuning up my conversion circuits! While I take a quick pit stop, our **File Converter** and **Discover Guides** are still running at full speed. Please try asking me again in a little bit!";
+    "The chat assistant is temporarily unavailable. You can still use the File Converter and Format Guides normally. Please try again in a few minutes.";
 
 const getInitialMessages = () => [
     { 
         role: 'assistant', 
-        content: 'Hi! I am Flexi. How can I help you today?',
+        content: 'Ask me about supported formats, conversion options, or file privacy.',
         timestamp: getCurrentTime()
     }
 ];
