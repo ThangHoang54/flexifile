@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, Search } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import Button from './Button';
+import CommandPalette from './CommandPalette';
 
 const navItems = [
     { href: '/', label: 'Home' },
@@ -12,6 +13,7 @@ const navItems = [
 
 const Navigation = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isPaletteOpen, setIsPaletteOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
 
     const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev);
@@ -27,123 +29,154 @@ const Navigation = () => {
     }, []);
 
     useEffect(() => {
-        if (!isMobileMenuOpen) return;
         const onKeyDown = (e) => {
-            if (e.key === 'Escape') setIsMobileMenuOpen(false);
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                setIsPaletteOpen((prev) => !prev);
+            } else if (e.key === 'Escape' && isMobileMenuOpen) {
+                setIsMobileMenuOpen(false);
+            }
         };
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
     }, [isMobileMenuOpen]);
 
     return (
-        <header
-            className={`fixed top-0 inset-x-0 z-50 h-14 transition-colors duration-150 ${
-                isScrolled
-                    ? 'bg-surface/95 backdrop-blur-md border-b border-line shadow-2xs'
-                    : 'bg-paper/95 backdrop-blur-md border-b border-line'
-            }`}
-        >
-            <nav
-                aria-label="Primary navigation"
-                className="max-w-7xl h-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4"
+        <>
+            <header
+                className={`fixed top-0 inset-x-0 z-50 h-14 transition-colors duration-150 ${
+                    isScrolled
+                        ? 'bg-surface/95 backdrop-blur-md border-b border-line shadow-2xs'
+                        : 'bg-paper/95 backdrop-blur-md border-b border-line'
+                }`}
             >
-                {/* Brand */}
-                <Link
-                    to="/"
-                    className="flex items-center gap-2.5 no-underline shrink-0 group"
-                    onClick={closeMobileMenu}
+                <nav
+                    aria-label="Primary navigation"
+                    className="max-w-7xl h-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4"
                 >
-                    <div className="w-7 h-7 bg-chassis rounded-md flex items-center justify-center p-1 transition-transform duration-150 group-hover:scale-105">
-                        <img
-                            src="/FlexiFile-Logo.png"
-                            className="w-full h-full object-contain select-none pointer-events-none"
-                            alt=""
-                            width="24"
-                            height="24"
-                        />
-                    </div>
-                    <span className="font-display text-base font-bold text-ink tracking-tight">
-                        FlexiFile
-                    </span>
-                </Link>
+                    {/* Brand */}
+                    <Link
+                        to="/"
+                        className="flex items-center gap-2.5 no-underline shrink-0 group"
+                        onClick={closeMobileMenu}
+                    >
+                        <div className="w-7 h-7 bg-chassis rounded-md flex items-center justify-center p-1 transition-transform duration-150 group-hover:scale-105">
+                            <img
+                                src="/FlexiFile-Logo.png"
+                                className="w-full h-full object-contain select-none pointer-events-none"
+                                alt=""
+                                width="24"
+                                height="24"
+                            />
+                        </div>
+                        <span className="font-display text-base font-bold text-ink tracking-tight">
+                            FlexiFile
+                        </span>
+                    </Link>
 
-                {/* Desktop Navigation Links */}
-                <div className="hidden md:flex items-center h-full gap-1">
-                    {navItems.map((item) => (
-                        <NavLink
-                            key={item.href}
-                            to={item.href}
-                            end={item.href === '/'}
-                            className={({ isActive }) =>
-                                `relative h-full px-3.5 inline-flex items-center text-sm transition-colors duration-150 no-underline ${
-                                    isActive
-                                        ? 'font-semibold text-ink after:absolute after:inset-x-3.5 after:bottom-0 after:h-0.5 after:bg-accent'
-                                        : 'font-medium text-muted hover:text-ink'
-                                }`
-                            }
-                        >
-                            {item.label}
-                        </NavLink>
-                    ))}
-                </div>
-
-                {/* Desktop CTA */}
-                <div className="hidden md:flex items-center shrink-0">
-                    <Button to="/convert" variant="accent" size="sm">
-                        <span>Start Converting</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                    </Button>
-                </div>
-
-                {/* Mobile Menu Button */}
-                <button
-                    type="button"
-                    onClick={toggleMobileMenu}
-                    className="md:hidden p-2 text-ink hover:bg-surface-subtle rounded-lg transition-colors cursor-pointer"
-                    aria-label="Toggle navigation menu"
-                    aria-expanded={isMobileMenuOpen}
-                >
-                    {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                </button>
-            </nav>
-
-            {/* Mobile Menu Drawer */}
-            {isMobileMenuOpen && (
-                <div className="md:hidden bg-surface border-b border-line shadow-md animate-fade-in">
-                    <div className="max-w-7xl mx-auto px-4 py-3 space-y-1">
+                    {/* Desktop Navigation Links */}
+                    <div className="hidden md:flex items-center h-full gap-1">
                         {navItems.map((item) => (
                             <NavLink
                                 key={item.href}
                                 to={item.href}
                                 end={item.href === '/'}
-                                onClick={closeMobileMenu}
                                 className={({ isActive }) =>
-                                    `block px-3 py-2.5 rounded-lg text-sm transition-colors no-underline ${
+                                    `relative h-full px-3.5 inline-flex items-center text-sm transition-colors duration-150 no-underline ${
                                         isActive
-                                            ? 'bg-chassis text-white font-semibold'
-                                            : 'text-muted hover:text-ink hover:bg-surface-subtle font-medium'
+                                            ? 'font-semibold text-ink after:absolute after:inset-x-3.5 after:bottom-0 after:h-0.5 after:bg-accent'
+                                            : 'font-medium text-muted hover:text-ink'
                                     }`
                                 }
                             >
                                 {item.label}
                             </NavLink>
                         ))}
-                        <div className="pt-2.5 mt-2 border-t border-line">
-                            <Button
-                                to="/convert"
-                                variant="accent"
-                                size="md"
-                                className="w-full"
-                                onClick={closeMobileMenu}
-                            >
-                                <span>Convert a File</span>
-                                <ArrowRight className="w-4 h-4" />
-                            </Button>
+                    </div>
+
+                    {/* Desktop Search Palette Trigger + CTA */}
+                    <div className="hidden md:flex items-center gap-2.5 shrink-0">
+                        <button
+                            type="button"
+                            onClick={() => setIsPaletteOpen(true)}
+                            aria-label="Search conversion paths (Ctrl+K)"
+                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface border border-line-strong hover:border-ink text-xs text-muted hover:text-ink transition-colors cursor-pointer"
+                        >
+                            <Search className="w-3.5 h-3.5 text-subtle" />
+                            <span>Find format...</span>
+                            <kbd className="font-mono text-xs px-1.5 py-0.5 rounded bg-paper border border-line text-subtle">
+                                Ctrl K
+                            </kbd>
+                        </button>
+
+                        <Button to="/convert" variant="accent" size="sm">
+                            <span>Start Converting</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                        </Button>
+                    </div>
+
+                    {/* Mobile Actions */}
+                    <div className="md:hidden flex items-center gap-1">
+                        <button
+                            type="button"
+                            onClick={() => setIsPaletteOpen(true)}
+                            className="p-2 text-ink hover:bg-surface-subtle rounded-lg transition-colors cursor-pointer"
+                            aria-label="Search conversion paths"
+                        >
+                            <Search className="w-5 h-5" />
+                        </button>
+                        <button
+                            type="button"
+                            onClick={toggleMobileMenu}
+                            className="p-2 text-ink hover:bg-surface-subtle rounded-lg transition-colors cursor-pointer"
+                            aria-label="Toggle navigation menu"
+                            aria-expanded={isMobileMenuOpen}
+                        >
+                            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                        </button>
+                    </div>
+                </nav>
+
+                {/* Mobile Menu Drawer */}
+                {isMobileMenuOpen && (
+                    <div className="md:hidden bg-surface border-b border-line shadow-md animate-fade-in">
+                        <div className="max-w-7xl mx-auto px-4 py-3 space-y-1">
+                            {navItems.map((item) => (
+                                <NavLink
+                                    key={item.href}
+                                    to={item.href}
+                                    end={item.href === '/'}
+                                    onClick={closeMobileMenu}
+                                    className={({ isActive }) =>
+                                        `block px-3 py-2.5 rounded-lg text-sm transition-colors no-underline ${
+                                            isActive
+                                                ? 'bg-chassis text-white font-semibold'
+                                                : 'text-muted hover:text-ink hover:bg-surface-subtle font-medium'
+                                        }`
+                                    }
+                                >
+                                    {item.label}
+                                </NavLink>
+                            ))}
+                            <div className="pt-2.5 mt-2 border-t border-line">
+                                <Button
+                                    to="/convert"
+                                    variant="accent"
+                                    size="md"
+                                    className="w-full"
+                                    onClick={closeMobileMenu}
+                                >
+                                    <span>Convert a File</span>
+                                    <ArrowRight className="w-4 h-4" />
+                                </Button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            )}
-        </header>
+                )}
+            </header>
+
+            <CommandPalette isOpen={isPaletteOpen} onClose={() => setIsPaletteOpen(false)} />
+        </>
     );
 };
 
