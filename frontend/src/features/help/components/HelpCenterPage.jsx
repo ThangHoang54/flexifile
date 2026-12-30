@@ -91,8 +91,8 @@ const HelpCenterPage = () => {
                                     onClick={() => setActiveCategory(category)}
                                     className={`px-3.5 py-1.5 rounded-2xl border-2 text-xs font-extrabold uppercase tracking-wide transition-all duration-100 cursor-pointer ${
                                         isSelected
-                                            ? "bg-chassis text-white border-chassis shadow-[0_3px_0_#000000] active:translate-y-[2px] active:shadow-[0_1px_0_#000000]"
-                                            : "bg-surface text-muted border-line-strong shadow-[0_3px_0_#c2c8d0] hover:text-ink active:translate-y-[2px] active:shadow-[0_1px_0_#c2c8d0]"
+                                            ? "bg-chassis text-white border-chassis border-b-4 border-b-black active:translate-y-[2px] active:border-b-2"
+                                            : "bg-surface text-muted border-line-strong border-b-4 border-b-line-strong hover:text-ink active:translate-y-[2px] active:border-b-2"
                                     }`}
                                 >
                                     {category}
@@ -133,7 +133,7 @@ const HelpCenterPage = () => {
                     </div>
 
                     {/* Assistant & Converter CTA */}
-                    <div className="bg-chassis text-white rounded-2xl p-6 border-2 border-chassis-line shadow-[0_5px_0_#000000]">
+                    <div className="bg-chassis text-white rounded-2xl p-6 border-2 border-chassis-line border-b-[5px] border-b-black">
                         <h2 className="text-lg font-bold text-white mb-1.5">
                             Still need assistance?
                         </h2>
@@ -172,7 +172,7 @@ const HelpCenterPage = () => {
                     </div>
 
                     {filteredFaqs.length > 0 ? (
-                        <div className="bg-surface border-2 border-line rounded-2xl shadow-[0_4px_0_#dde1e6] divide-y-2 divide-line overflow-hidden">
+                        <div className="bg-surface border-2 border-line border-b-[5px] border-b-line-strong rounded-2xl divide-y-2 divide-line overflow-hidden">
                             {filteredFaqs.map((faq, index) => {
                                 const isOpen = openIndex === index;
                                 return (

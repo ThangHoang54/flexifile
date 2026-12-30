@@ -141,10 +141,10 @@ const Features = () => {
                                     index === features.length - 1 ? 'col-span-2 sm:col-span-1' : ''
                                 } ${
                                     isActive
-                                        ? 'bg-chassis text-white border-chassis shadow-[0_4px_0_#000000] active:translate-y-[3px] active:shadow-[0_1px_0_#000000]'
+                                        ? 'bg-chassis text-white border-chassis border-b-[5px] border-b-black active:translate-y-[3px] active:border-b-2'
                                         : isSearchHit
-                                        ? 'bg-accent-soft text-ink border-accent shadow-[0_4px_0_#c2410c] active:translate-y-[3px] active:shadow-[0_1px_0_#c2410c]'
-                                        : 'bg-surface text-ink border-line-strong shadow-[0_4px_0_#c2c8d0] hover:bg-paper active:translate-y-[3px] active:shadow-[0_1px_0_#c2c8d0]'
+                                        ? 'bg-accent-soft text-ink border-accent border-b-[5px] border-b-accent active:translate-y-[3px] active:border-b-2'
+                                        : 'bg-surface text-ink border-line-strong border-b-[5px] border-b-line-strong hover:bg-paper active:translate-y-[3px] active:border-b-2'
                                 }`}
                             >
                                 <span className="text-sm font-bold truncate">
@@ -168,7 +168,7 @@ const Features = () => {
                 <div
                     key={activeFeature}
                     role="tabpanel"
-                    className="bg-surface border-2 border-line rounded-2xl shadow-[0_4px_0_#dde1e6] overflow-hidden animate-fade-in"
+                    className="bg-surface border-2 border-line border-b-[5px] border-b-line-strong rounded-2xl overflow-hidden animate-fade-in"
                 >
                     <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-line">
                         {/* Left Column (7 cols): Overview, Motif, Formats & Actions */}

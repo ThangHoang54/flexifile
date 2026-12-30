@@ -125,7 +125,7 @@ const Navigation = () => {
                             to="/convert"
                             variant="accent"
                             size="sm"
-                            className="h-10 px-4 !shadow-[0_3px_0_#8c2d08] active:!translate-y-[2px] active:!shadow-[0_1px_0_#8c2d08]"
+                            className="h-10 px-4"
                         >
                             <span>Convert</span>
                             <ArrowRight className="w-3.5 h-3.5" />

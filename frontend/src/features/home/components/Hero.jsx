@@ -316,7 +316,7 @@ const Hero = () => {
                     <div className="lg:col-span-6 animate-fade-in">
                         <SpotlightCard
                             spotlightColor="rgba(194, 65, 12, 0.08)"
-                            className="bg-surface text-ink rounded-2xl border-2 border-line-strong shadow-[0_6px_0_#c2c8d0]"
+                            className="bg-surface text-ink rounded-2xl border-2 border-line-strong border-b-[6px] border-b-line-strong"
                         >
                             {/* Top Showcase & Radio Header */}
                             <div className="px-5 py-3.5 bg-paper border-b-2 border-line flex items-center justify-between gap-3">
@@ -362,8 +362,8 @@ const Hero = () => {
                                         title={isRadioPlaying ? 'Pause focus radio' : 'Play focus radio'}
                                         className={`h-8 px-2.5 rounded-xl border-2 font-mono text-xs font-bold flex items-center gap-1.5 transition-all duration-100 cursor-pointer ${
                                             isRadioPlaying
-                                                ? 'bg-accent text-white border-accent shadow-[0_2px_0_#8c2d08] active:translate-y-[1px] active:shadow-none'
-                                                : 'bg-surface text-ink border-line-strong shadow-[0_2px_0_#c2c8d0] hover:bg-paper active:translate-y-[1px] active:shadow-none'
+                                                ? 'bg-accent text-white border-accent border-b-4 border-b-[#8c2d08] active:translate-y-[2px] active:border-b-2'
+                                                : 'bg-surface text-ink border-line-strong border-b-4 border-b-line-strong hover:bg-paper active:translate-y-[2px] active:border-b-2'
                                         }`}
                                     >
                                         {isRadioPlaying ? (
@@ -398,8 +398,8 @@ const Hero = () => {
                                             onClick={() => handleSelectPreset(idx)}
                                             className={`px-2.5 py-2 rounded-xl border-2 font-mono text-xs font-bold transition-all duration-100 cursor-pointer ${
                                                 isActive
-                                                    ? 'bg-accent text-white border-accent shadow-[0_3px_0_#8c2d08] active:translate-y-[2px] active:shadow-[0_1px_0_#8c2d08]'
-                                                    : 'bg-surface text-ink border-line-strong shadow-[0_3px_0_#c2c8d0] hover:bg-paper active:translate-y-[2px] active:shadow-[0_1px_0_#c2c8d0]'
+                                                    ? 'bg-accent text-white border-accent border-b-4 border-b-[#8c2d08] active:translate-y-[2px] active:border-b-2'
+                                                    : 'bg-surface text-ink border-line-strong border-b-4 border-b-line-strong hover:bg-paper active:translate-y-[2px] active:border-b-2'
                                             }`}
                                         >
                                             {item.label}

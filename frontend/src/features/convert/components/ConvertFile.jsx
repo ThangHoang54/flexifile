@@ -250,7 +250,7 @@ const ConvertFile = () => {
                     </ol>
 
                     {/* Dark Carbon Hardware Spec Strip */}
-                    <div className="bg-chassis text-white rounded-2xl border-2 border-chassis-line shadow-[0_4px_0_#000000] p-4 space-y-2.5">
+                    <div className="bg-chassis text-white rounded-2xl border-2 border-chassis-line border-b-[5px] border-b-black p-4 space-y-2.5">
                         <div className="flex items-center gap-2.5 text-xs text-chassis-muted">
                             <HardDrive className="w-4 h-4 text-accent-bright shrink-0" />
                             <span>Up to {MAX_FILE_SIZE_MB} MB per file · single or batch queue</span>
@@ -298,7 +298,7 @@ const ConvertFile = () => {
                             role="button"
                             tabIndex={0}
                             aria-label="Upload one or more files by clicking or dragging and dropping"
-                            className={`relative border-2 border-dashed rounded-2xl p-10 sm:p-16 text-center transition-all duration-150 cursor-pointer shadow-[0_4px_0_#c2c8d0] ${
+                            className={`relative border-2 border-dashed rounded-2xl p-10 sm:p-16 text-center transition-all duration-150 cursor-pointer ${
                                 dragActive
                                     ? 'border-accent bg-accent-soft'
                                     : 'border-line-strong bg-surface hover:border-ink'
@@ -365,7 +365,7 @@ const ConvertFile = () => {
                         </div>
                     ) : isBatchMode ? (
                         /* Multi-File Batch Queue Workspace */
-                        <div className="bg-surface rounded-2xl border-2 border-line shadow-[0_4px_0_#dde1e6] overflow-hidden">
+                        <div className="bg-surface rounded-2xl border-2 border-line border-b-[5px] border-b-line-strong overflow-hidden">
                             <div className="px-5 py-4 bg-chassis text-white flex flex-wrap items-center justify-between gap-3">
                                 <div>
                                     <h2 className="font-bold text-base text-white">
@@ -546,7 +546,7 @@ const ConvertFile = () => {
                         </div>
                     ) : (
                         /* Single Flat Workspace Card with Hairline Section Dividers */
-                        <div className="bg-surface rounded-2xl border-2 border-line shadow-[0_4px_0_#dde1e6] overflow-hidden">
+                        <div className="bg-surface rounded-2xl border-2 border-line border-b-[5px] border-b-line-strong overflow-hidden">
                             {/* Selected File Header */}
                             <div className="p-5 sm:p-6 flex items-center gap-3.5 bg-chassis text-white">
                                 <div className="shrink-0 w-10 h-10 rounded-lg bg-chassis-raised border border-chassis-line flex items-center justify-center text-accent-bright">
@@ -623,8 +623,8 @@ const ConvertFile = () => {
                                                     onClick={() => setMode(option.value)}
                                                     className={`relative p-3 rounded-2xl border-2 text-left transition-all duration-100 cursor-pointer disabled:cursor-not-allowed ${
                                                         isSelected
-                                                            ? 'border-chassis bg-chassis text-white shadow-[0_4px_0_#000000] active:translate-y-[3px] active:shadow-[0_1px_0_#000000]'
-                                                            : 'border-line-strong bg-surface hover:bg-paper text-ink shadow-[0_4px_0_#c2c8d0] active:translate-y-[3px] active:shadow-[0_1px_0_#c2c8d0]'
+                                                            ? 'border-chassis bg-chassis text-white border-b-[5px] border-b-black active:translate-y-[3px] active:border-b-2'
+                                                            : 'border-line-strong bg-surface hover:bg-paper text-ink border-b-[5px] border-b-line-strong active:translate-y-[3px] active:border-b-2'
                                                     }`}
                                                 >
                                                     <div className="flex items-center gap-2 pr-5">

@@ -5,7 +5,7 @@ import Button from "../../../../shared/components/Button";
 const SharedTableOfContents = ({ items = [], activeId, onSelect }) => {
     return (
         <nav aria-label="Table of contents">
-            <div className="bg-surface border-2 border-line rounded-2xl shadow-[0_4px_0_#dde1e6] p-4">
+            <div className="bg-surface border-2 border-line border-b-[5px] border-b-line-strong rounded-2xl p-4">
                 <div className="flex items-center justify-between pb-3 mb-3 border-b border-line">
                     <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
                         Directory

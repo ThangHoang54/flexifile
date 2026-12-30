@@ -69,105 +69,106 @@ h1, h2, h3, h4 {
     background-size: 24px 24px;
 }
 
-/* Duolingo-style 3D chunky tactile push-buttons */
+/* Duolingo-style 3D chunky tactile push-buttons (native border-b lip, zero hard-offset box-shadow) */
 .btn-duo-accent {
     background-color: var(--color-accent);
     color: #ffffff;
     border: 2px solid var(--color-accent);
+    border-bottom: 5px solid #8c2d08;
     border-radius: 1rem;
-    box-shadow: 0 4px 0 #8c2d08;
     font-weight: 800;
     letter-spacing: 0.03em;
     text-transform: uppercase;
-    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, filter 0.15s ease-out;
+    transition: transform 0.1s ease-out, border-bottom-width 0.1s ease-out, filter 0.15s ease-out;
 }
 .btn-duo-accent:hover:not(:disabled) {
     filter: brightness(1.07);
 }
 .btn-duo-accent:active:not(:disabled) {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 #8c2d08;
+    border-bottom-width: 2px;
 }
 
 .btn-duo-primary {
     background-color: var(--color-chassis);
     color: #ffffff;
     border: 2px solid var(--color-chassis);
+    border-bottom: 5px solid #000000;
     border-radius: 1rem;
-    box-shadow: 0 4px 0 #000000;
     font-weight: 800;
     letter-spacing: 0.03em;
     text-transform: uppercase;
-    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, background-color 0.15s ease-out;
+    transition: transform 0.1s ease-out, border-bottom-width 0.1s ease-out, background-color 0.15s ease-out;
 }
 .btn-duo-primary:hover:not(:disabled) {
     background-color: var(--color-chassis-raised);
 }
 .btn-duo-primary:active:not(:disabled) {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 #000000;
+    border-bottom-width: 2px;
 }
 
 .btn-duo-secondary {
     background-color: var(--color-surface);
     color: var(--color-ink);
     border: 2px solid var(--color-line-strong);
+    border-bottom: 5px solid var(--color-line-strong);
     border-radius: 1rem;
-    box-shadow: 0 4px 0 var(--color-line-strong);
     font-weight: 800;
     letter-spacing: 0.03em;
     text-transform: uppercase;
-    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, background-color 0.15s ease-out;
+    transition: transform 0.1s ease-out, border-bottom-width 0.1s ease-out, background-color 0.15s ease-out;
 }
 .btn-duo-secondary:hover:not(:disabled) {
     background-color: var(--color-paper);
 }
 .btn-duo-secondary:active:not(:disabled) {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--color-line-strong);
+    border-bottom-width: 2px;
 }
 
 .btn-duo-success {
     background-color: var(--color-success);
     color: #ffffff;
     border: 2px solid var(--color-success);
+    border-bottom: 5px solid #094f4a;
     border-radius: 1rem;
-    box-shadow: 0 4px 0 #094f4a;
     font-weight: 800;
     letter-spacing: 0.03em;
     text-transform: uppercase;
-    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, filter 0.15s ease-out;
+    transition: transform 0.1s ease-out, border-bottom-width 0.1s ease-out, filter 0.15s ease-out;
 }
 .btn-duo-success:hover:not(:disabled) {
     filter: brightness(1.07);
 }
 .btn-duo-success:active:not(:disabled) {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 #094f4a;
+    border-bottom-width: 2px;
 }
 
 .btn-duo-dark-outline {
     background-color: var(--color-chassis-raised);
     color: #ffffff;
     border: 2px solid var(--color-chassis-line);
+    border-bottom: 5px solid #090908;
     border-radius: 1rem;
-    box-shadow: 0 4px 0 #090908;
     font-weight: 800;
     letter-spacing: 0.03em;
     text-transform: uppercase;
-    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, border-color 0.15s ease-out;
+    transition: transform 0.1s ease-out, border-bottom-width 0.1s ease-out, border-color 0.15s ease-out;
 }
 .btn-duo-dark-outline:hover:not(:disabled) {
     border-color: var(--color-accent-bright);
+    border-bottom-color: #090908;
 }
 .btn-duo-dark-outline:active:not(:disabled) {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 #090908;
+    border-bottom-width: 2px;
 }
 
-/* Tactile physical key bevel & layered studio elevation */
+/* Tactile layered studio elevation */
 .btn-tactile {
-    box-shadow: 0 4px 0 #8c2d08;
+    border-bottom-width: 4px;
 }
 
 .panel-elevated {
