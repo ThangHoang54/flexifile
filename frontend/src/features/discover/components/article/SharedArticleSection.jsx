@@ -123,8 +123,13 @@ const SharedArticleSection = ({ section }) => {
                     </div>
                 </div>
 
-                <Button to="/convert" variant="primary" size="sm" className="shrink-0">
-                    <span>Convert Format</span>
+                <Button
+                    to={section.id ? `/convert?from=${encodeURIComponent(section.id.toLowerCase())}` : "/convert"}
+                    variant="primary"
+                    size="sm"
+                    className="shrink-0"
+                >
+                    <span>Convert {section.id ? `.${section.id.toUpperCase()}` : "Format"}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                 </Button>
             </div>
