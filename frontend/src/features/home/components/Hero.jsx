@@ -1,28 +1,38 @@
-import React, { useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Upload, ShieldCheck } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, Upload, ShieldCheck, Zap, Pause, Play } from 'lucide-react';
 import { heroData } from '../data/hero';
 import { useLiveStats } from '../hooks/useLiveStats';
 import Button from '../../../shared/components/Button';
 import FormatMotif from '../../../shared/components/FormatMotif';
+import DotGrid from '../../../shared/components/reactbits/DotGrid';
+import SpotlightCard from '../../../shared/components/reactbits/SpotlightCard';
+import CountUp from '../../../shared/components/reactbits/CountUp';
+import DecryptedText from '../../../shared/components/reactbits/DecryptedText';
 
 const WORKBENCH_PRESETS = [
     {
-        id: 'heic-jpg',
-        label: 'HEIC → JPG',
+        id: 'png-webp',
+        from: 'png',
+        to: 'webp',
+        label: 'PNG → WEBP',
         category: 'images',
-        sourceExt: '.HEIC',
-        sourceMeta: 'iPhone photo · 4.2 MB',
-        targetExt: '.JPG',
-        targetMeta: 'Universal JPEG · 1.1 MB',
-        engine: 'PILLOW / LIBHEIF',
-        speed: '~0.6s',
-        note: 'Preserves EXIF orientation and color profile'
+        mode: 'local',
+        sourceExt: '.PNG',
+        sourceMeta: 'UI screenshot · 3.6 MB',
+        targetExt: '.WEBP',
+        targetMeta: 'Web-ready · 680 KB (-81%)',
+        engine: 'CANVAS API · LOCAL',
+        speed: '42ms',
+        note: 'Runs locally in your browser with 0 bytes uploaded'
     },
     {
         id: 'pdf-docx',
+        from: 'pdf',
+        to: 'docx',
         label: 'PDF → DOCX',
         category: 'documents',
+        mode: 'server',
         sourceExt: '.PDF',
         sourceMeta: 'Report document · 2.4 MB',
         targetExt: '.DOCX',
@@ -33,24 +43,30 @@ const WORKBENCH_PRESETS = [
     },
     {
         id: 'mp4-mp3',
+        from: 'mp4',
+        to: 'mp3',
         label: 'MP4 → MP3',
         category: 'media',
+        mode: 'server',
         sourceExt: '.MP4',
         sourceMeta: 'HD video clip · 38 MB',
         targetExt: '.MP3',
         targetMeta: '320 kbps audio · 4.6 MB',
-        engine: 'FFMPEG',
+        engine: 'FFMPEG ENGINE',
         speed: '~1.9s',
         note: 'Extracts clean stereo audio track directly'
     },
     {
         id: 'csv-parquet',
+        from: 'csv',
+        to: 'parquet',
         label: 'CSV → PARQUET',
         category: 'data',
+        mode: 'server',
         sourceExt: '.CSV',
         sourceMeta: 'Raw dataset · 64 MB',
         targetExt: '.PARQUET',
-        targetMeta: 'Columnar table · 11 MB',
+        targetMeta: 'Columnar table · 11 MB (-83%)',
         engine: 'PYARROW / PANDAS',
         speed: '~0.9s',
         note: 'Snappy-compressed columnar output for analytics'
@@ -72,11 +88,30 @@ const formatLargeNumber = (num) => {
 const Hero = () => {
     const { displayedCount } = useLiveStats();
     const [activePresetIdx, setActivePresetIdx] = useState(0);
+    const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+    const [isHovered, setIsHovered] = useState(false);
     const [dragActive, setDragActive] = useState(false);
     const fileInputRef = useRef(null);
     const navigate = useNavigate();
 
     const preset = WORKBENCH_PRESETS[activePresetIdx];
+    const isLocalPreset = preset.mode === 'local';
+
+    // Gentle auto-cycle for live demo captures (pauses on hover, manual click, or reduced motion)
+    useEffect(() => {
+        if (!isAutoPlaying || isHovered) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const timer = setInterval(() => {
+            setActivePresetIdx((prev) => (prev + 1) % WORKBENCH_PRESETS.length);
+        }, 4200);
+        return () => clearInterval(timer);
+    }, [isAutoPlaying, isHovered]);
+
+    const handleSelectPreset = (idx) => {
+        setActivePresetIdx(idx);
+        setIsAutoPlaying(false);
+    };
 
     const forwardFileToConverter = (selectedFile) => {
         if (!selectedFile) return;
@@ -107,10 +142,13 @@ const Hero = () => {
     };
 
     return (
-        <section id="hero" className="relative bg-paper bg-drafting-grid border-b border-line">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <section id="hero" className="relative overflow-hidden bg-paper border-b border-line">
+            {/* Interactive ReactBits DotGrid Canvas */}
+            <DotGrid />
+
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                    {/* Left Column: Editorial Display Headline, CTAs & Telemetry Strip */}
+                    {/* Left Column: Editorial Display Headline, CTAs & Animated CountUp Telemetry */}
                     <div className="lg:col-span-6 animate-fade-in">
                         <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-ink tracking-tight leading-[1.05] text-balance mb-5">
                             Convert any file without limits or watermarks
@@ -132,43 +170,88 @@ const Hero = () => {
                             </Button>
                         </div>
 
-                        {/* Horizontal Hairline Telemetry Strip */}
+                        {/* Horizontal Hairline Telemetry Strip with CountUp */}
                         <dl className="grid grid-cols-2 sm:grid-cols-4 border-t border-line-strong pt-6 gap-y-5 gap-x-6">
-                            {heroData.stats.map((stat) => {
-                                const value =
-                                    stat.label === "Files converted"
-                                        ? formatLargeNumber(displayedCount)
-                                        : stat.number;
-
-                                return (
-                                    <div key={stat.label}>
-                                        <dt className="font-mono text-xs font-medium text-subtle mb-1">
-                                            {stat.label}
-                                        </dt>
-                                        <dd className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight tabular-nums">
-                                            {value}
-                                        </dd>
-                                    </div>
-                                );
-                            })}
+                            <div>
+                                <dt className="font-mono text-xs font-medium text-subtle mb-1">
+                                    Supported formats
+                                </dt>
+                                <dd className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight tabular-nums">
+                                    <CountUp to={73} duration={750} />
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="font-mono text-xs font-medium text-subtle mb-1">
+                                    Conversion paths
+                                </dt>
+                                <dd className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight tabular-nums">
+                                    <CountUp to={163} duration={900} />
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="font-mono text-xs font-medium text-subtle mb-1">
+                                    Files converted
+                                </dt>
+                                <dd className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight tabular-nums">
+                                    <CountUp to={displayedCount} duration={1050} format={formatLargeNumber} />
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="font-mono text-xs font-medium text-subtle mb-1">
+                                    Auto-delete window
+                                </dt>
+                                <dd className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight tabular-nums">
+                                    30 min
+                                </dd>
+                            </div>
                         </dl>
                     </div>
 
-                    {/* Right Column: Interactive Dark Carbon Conversion Workbench */}
-                    <div className="lg:col-span-6 animate-fade-in">
-                        <div className="bg-chassis text-white rounded-xl border border-chassis-line chassis-elevated overflow-hidden">
+                    {/* Right Column: Interactive SpotlightCard Dark Carbon Conversion Workbench */}
+                    <div
+                        className="lg:col-span-6 animate-fade-in"
+                        onMouseEnter={() => setIsHovered(true)}
+                        onMouseLeave={() => setIsHovered(false)}
+                    >
+                        <SpotlightCard className="bg-chassis text-white rounded-xl border border-chassis-line chassis-elevated">
                             {/* Top Instrument Header */}
                             <div className="px-5 py-3.5 bg-chassis-raised border-b border-chassis-line flex items-center justify-between gap-3">
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-2.5">
                                     <span className="w-2 h-2 rounded-full bg-accent-bright" aria-hidden="true" />
                                     <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
                                         Conversion Workbench
                                     </h2>
                                 </div>
-                                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-chassis-muted">
-                                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                                    <span>TLS 1.3 · 30m purge</span>
-                                </span>
+
+                                <div className="flex items-center gap-3">
+                                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-chassis-muted">
+                                        {isLocalPreset ? (
+                                            <>
+                                                <Zap className="w-3.5 h-3.5 text-accent-bright" />
+                                                <span className="text-white font-semibold">Local · 0B upload</span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                                                <span>TLS 1.3 · 30m purge</span>
+                                            </>
+                                        )}
+                                    </span>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsAutoPlaying((prev) => !prev)}
+                                        aria-label={isAutoPlaying ? 'Pause preset demo cycle' : 'Play preset demo cycle'}
+                                        title={isAutoPlaying ? 'Pause cycle' : 'Play cycle'}
+                                        className="w-6 h-6 rounded border border-chassis-line bg-chassis hover:border-accent-bright text-chassis-muted hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                                    >
+                                        {isAutoPlaying ? (
+                                            <Pause className="w-3 h-3" />
+                                        ) : (
+                                            <Play className="w-3 h-3 ml-0.5" />
+                                        )}
+                                    </button>
+                                </div>
                             </div>
 
                             {/* Tactile Preset Switches */}
@@ -185,7 +268,7 @@ const Hero = () => {
                                             type="button"
                                             role="tab"
                                             aria-selected={isActive}
-                                            onClick={() => setActivePresetIdx(idx)}
+                                            onClick={() => handleSelectPreset(idx)}
                                             className={`px-3 py-2.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
                                                 isActive
                                                     ? 'bg-accent text-white'
@@ -218,7 +301,7 @@ const Hero = () => {
                                         </p>
                                     </div>
 
-                                    {/* Center Engine Arrow */}
+                                    {/* Center Engine Transfer Indicator */}
                                     <div className="sm:col-span-1 flex sm:flex-col items-center justify-center gap-1 text-accent-bright">
                                         <ArrowRight className="w-5 h-5" />
                                     </div>
@@ -239,13 +322,23 @@ const Hero = () => {
                                     </div>
                                 </div>
 
+                                {/* Engine Readout with ReactBits DecryptedText + Preset Launch Link */}
                                 <div className="pt-4 border-t border-chassis-line flex flex-wrap items-center justify-between gap-2 text-xs">
                                     <span className="text-chassis-muted text-pretty">
                                         {preset.note}
                                     </span>
-                                    <span className="font-mono font-semibold text-white shrink-0">
-                                        {preset.engine}
-                                    </span>
+                                    <div className="flex items-center gap-3 shrink-0">
+                                        <DecryptedText
+                                            text={preset.engine}
+                                            className="font-mono font-semibold text-white"
+                                        />
+                                        <Link
+                                            to={`/convert?from=${preset.from}&to=${preset.to}`}
+                                            className="font-mono font-semibold text-accent-bright hover:text-white transition-colors no-underline"
+                                        >
+                                            Try →
+                                        </Link>
+                                    </div>
                                 </div>
                             </div>
 
@@ -273,7 +366,7 @@ const Hero = () => {
                                 className={`px-6 py-4 border-t border-dashed transition-colors cursor-pointer flex items-center justify-between gap-4 ${
                                     dragActive
                                         ? 'border-accent-bright bg-accent/20'
-                                        : 'border-chassis-line bg-chassis-raised/80 hover:bg-chassis-raised'
+                                        : 'border-chassis-line bg-chassis-raised/85 hover:bg-chassis-raised'
                                 }`}
                             >
                                 <div className="flex items-center gap-3 min-w-0">
@@ -288,7 +381,7 @@ const Hero = () => {
                                     Browse →
                                 </span>
                             </div>
-                        </div>
+                        </SpotlightCard>
                     </div>
                 </div>
             </div>
