@@ -1,6 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Upload, ShieldCheck, Zap, Pause, Play } from 'lucide-react';
+import {
+    ArrowRight,
+    Upload,
+    ShieldCheck,
+    Zap,
+    Pause,
+    Play,
+    Radio,
+    ExternalLink
+} from 'lucide-react';
 import { heroData } from '../data/hero';
 import { useLiveStats } from '../hooks/useLiveStats';
 import Button from '../../../shared/components/Button';
@@ -10,9 +19,13 @@ import SpotlightCard from '../../../shared/components/reactbits/SpotlightCard';
 import CountUp from '../../../shared/components/reactbits/CountUp';
 import DecryptedText from '../../../shared/components/reactbits/DecryptedText';
 
+const FALLBACK_MP3 =
+    'https://commons.wikimedia.org/wiki/Special:FilePath/Chill_Wave_(ISRC_USUAN1600048).mp3';
+
 const WORKBENCH_PRESETS = [
     {
         id: 'png-webp',
+        channel: 'CH 01',
         from: 'png',
         to: 'webp',
         label: 'PNG → WEBP',
@@ -24,10 +37,18 @@ const WORKBENCH_PRESETS = [
         targetMeta: 'Web-ready · 680 KB (-81%)',
         engine: 'CANVAS API · LOCAL',
         speed: '42ms',
-        note: 'Runs locally in your browser with 0 bytes uploaded'
+        note: 'Runs locally in your browser with 0 bytes uploaded',
+        track: {
+            title: 'Chill Wave',
+            artist: 'Kevin MacLeod',
+            license: 'CC BY 4.0',
+            audioUrl: FALLBACK_MP3,
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chill_Wave_(ISRC_USUAN1600048).mp3'
+        }
     },
     {
         id: 'pdf-docx',
+        channel: 'CH 02',
         from: 'pdf',
         to: 'docx',
         label: 'PDF → DOCX',
@@ -39,10 +60,18 @@ const WORKBENCH_PRESETS = [
         targetMeta: 'Editable Word · 1.8 MB',
         engine: 'PDF2DOCX / PANDOC',
         speed: '~1.4s',
-        note: 'Keeps paragraphs, tables, and headings editable'
+        note: 'Keeps paragraphs, tables, and headings editable',
+        track: {
+            title: 'Study and Relax',
+            artist: 'Kevin MacLeod',
+            license: 'CC BY 4.0',
+            audioUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/df/Study_And_Relax_by_Kevin_MacLeod.ogg',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Study_And_Relax_by_Kevin_MacLeod.ogg'
+        }
     },
     {
         id: 'mp4-mp3',
+        channel: 'CH 03',
         from: 'mp4',
         to: 'mp3',
         label: 'MP4 → MP3',
@@ -54,10 +83,18 @@ const WORKBENCH_PRESETS = [
         targetMeta: '320 kbps audio · 4.6 MB',
         engine: 'FFMPEG ENGINE',
         speed: '~1.9s',
-        note: 'Extracts clean stereo audio track directly'
+        note: 'Extracts clean stereo audio track directly',
+        track: {
+            title: 'Wholesome',
+            artist: 'Kevin MacLeod',
+            license: 'CC BY 4.0',
+            audioUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/e9/Wholesome_by_Kevin_MacLeod.ogg',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Wholesome_by_Kevin_MacLeod.ogg'
+        }
     },
     {
         id: 'csv-parquet',
+        channel: 'CH 04',
         from: 'csv',
         to: 'parquet',
         label: 'CSV → PARQUET',
@@ -69,7 +106,14 @@ const WORKBENCH_PRESETS = [
         targetMeta: 'Columnar table · 11 MB (-83%)',
         engine: 'PYARROW / PANDAS',
         speed: '~0.9s',
-        note: 'Snappy-compressed columnar output for analytics'
+        note: 'Snappy-compressed columnar output for analytics',
+        track: {
+            title: 'Clean Soul',
+            artist: 'Kevin MacLeod',
+            license: 'CC BY 4.0',
+            audioUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/07/Kevin_MacLeod_-_Clean_Soul.ogg',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Clean_Soul.ogg'
+        }
     }
 ];
 
@@ -88,29 +132,76 @@ const formatLargeNumber = (num) => {
 const Hero = () => {
     const { displayedCount } = useLiveStats();
     const [activePresetIdx, setActivePresetIdx] = useState(0);
-    const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-    const [isHovered, setIsHovered] = useState(false);
+    const [isRadioPlaying, setIsRadioPlaying] = useState(false);
+    const [audioError, setAudioError] = useState(false);
     const [dragActive, setDragActive] = useState(false);
     const fileInputRef = useRef(null);
+    const audioRef = useRef(null);
     const navigate = useNavigate();
 
     const preset = WORKBENCH_PRESETS[activePresetIdx];
     const isLocalPreset = preset.mode === 'local';
 
-    // Gentle auto-cycle for live demo captures (pauses on hover, manual click, or reduced motion)
+    // Sync HTML5 audio element with radio play state & active channel
     useEffect(() => {
-        if (!isAutoPlaying || isHovered) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const audio = audioRef.current;
+        if (!audio) return;
 
-        const timer = setInterval(() => {
-            setActivePresetIdx((prev) => (prev + 1) % WORKBENCH_PRESETS.length);
-        }, 4200);
-        return () => clearInterval(timer);
-    }, [isAutoPlaying, isHovered]);
+        audio.volume = 0.35;
+
+        if (!isRadioPlaying) {
+            audio.pause();
+            return;
+        }
+
+        setAudioError(false);
+        const canPlayOgg = audio.canPlayType('audio/ogg; codecs="vorbis"') !== '';
+        const targetUrl =
+            preset.track.audioUrl.endsWith('.ogg') && !canPlayOgg
+                ? FALLBACK_MP3
+                : preset.track.audioUrl;
+
+        if (audio.src !== targetUrl) {
+            audio.src = targetUrl;
+            audio.load();
+        }
+
+        audio.play().catch(() => {
+            if (audio.src !== FALLBACK_MP3) {
+                audio.src = FALLBACK_MP3;
+                audio.load();
+                audio.play().catch(() => {
+                    setAudioError(true);
+                    setIsRadioPlaying(false);
+                });
+            } else {
+                setAudioError(true);
+                setIsRadioPlaying(false);
+            }
+        });
+    }, [isRadioPlaying, preset.track.audioUrl]);
+
+    // Pause audio cleanly on unmount
+    useEffect(() => {
+        const audio = audioRef.current;
+        return () => {
+            if (audio) {
+                audio.pause();
+            }
+        };
+    }, []);
+
+    const handleToggleRadio = () => {
+        setIsRadioPlaying((prev) => !prev);
+    };
 
     const handleSelectPreset = (idx) => {
         setActivePresetIdx(idx);
-        setIsAutoPlaying(false);
+    };
+
+    const handleTrackEnded = () => {
+        // Auto-advance to the next radio channel when a track finishes
+        setActivePresetIdx((prev) => (prev + 1) % WORKBENCH_PRESETS.length);
     };
 
     const forwardFilesToConverter = (fileList) => {
@@ -144,6 +235,19 @@ const Hero = () => {
 
     return (
         <section id="hero" className="relative overflow-hidden bg-paper border-b-2 border-line">
+            {/* Hidden HTML5 Radio Audio Player */}
+            <audio
+                ref={audioRef}
+                preload="none"
+                onEnded={handleTrackEnded}
+                onError={() => {
+                    if (isRadioPlaying && audioRef.current && audioRef.current.src !== FALLBACK_MP3) {
+                        audioRef.current.src = FALLBACK_MP3;
+                        audioRef.current.play().catch(() => setIsRadioPlaying(false));
+                    }
+                }}
+            />
+
             {/* Interactive ReactBits DotGrid Canvas */}
             <DotGrid />
 
@@ -208,33 +312,29 @@ const Hero = () => {
                         </dl>
                     </div>
 
-                    {/* Right Column: Light Duolingo-Aligned FlexiFile Showcase Centerpiece */}
-                    <div
-                        className="lg:col-span-6 animate-fade-in"
-                        onMouseEnter={() => setIsHovered(true)}
-                        onMouseLeave={() => setIsHovered(false)}
-                    >
+                    {/* Right Column: Light Duolingo-Aligned Showcase & Focus Radio */}
+                    <div className="lg:col-span-6 animate-fade-in">
                         <SpotlightCard
                             spotlightColor="rgba(194, 65, 12, 0.08)"
                             className="bg-surface text-ink rounded-2xl border-2 border-line-strong shadow-[0_6px_0_#c2c8d0]"
                         >
-                            {/* Top Showcase Header */}
+                            {/* Top Showcase & Radio Header */}
                             <div className="px-5 py-3.5 bg-paper border-b-2 border-line flex items-center justify-between gap-3">
-                                <div className="flex items-center gap-2.5">
+                                <div className="flex items-center gap-2.5 min-w-0">
                                     <img
                                         src="/FlexiFile-Logo.png"
                                         alt=""
                                         aria-hidden="true"
-                                        className="w-5 h-5 object-contain select-none pointer-events-none"
+                                        className="w-5 h-5 object-contain select-none pointer-events-none shrink-0"
                                     />
-                                    <h2 className="font-display text-sm font-extrabold text-ink tracking-tight">
+                                    <h2 className="font-display text-sm font-extrabold text-ink tracking-tight truncate">
                                         Hybrid Conversion Showcase
                                     </h2>
                                 </div>
 
-                                <div className="flex items-center gap-2.5">
+                                <div className="flex items-center gap-2 shrink-0">
                                     <span
-                                        className={`inline-flex items-center gap-1.5 font-mono text-xs font-semibold px-2.5 py-1 rounded-xl border ${
+                                        className={`hidden sm:inline-flex items-center gap-1.5 font-mono text-xs font-semibold px-2.5 py-1 rounded-xl border ${
                                             isLocalPreset
                                                 ? 'bg-accent-soft text-accent border-accent/30'
                                                 : 'bg-success-soft text-success border-success/30'
@@ -253,26 +353,38 @@ const Hero = () => {
                                         )}
                                     </span>
 
+                                    {/* Same Play/Pause button — operates the Focus Radio */}
                                     <button
                                         type="button"
-                                        onClick={() => setIsAutoPlaying((prev) => !prev)}
-                                        aria-label={isAutoPlaying ? 'Pause showcase cycle' : 'Play showcase cycle'}
-                                        title={isAutoPlaying ? 'Pause cycle' : 'Play cycle'}
-                                        className="w-7 h-7 rounded-xl border-2 border-line-strong bg-surface hover:bg-paper text-muted hover:text-ink flex items-center justify-center transition-colors cursor-pointer"
+                                        onClick={handleToggleRadio}
+                                        aria-pressed={isRadioPlaying}
+                                        aria-label={isRadioPlaying ? 'Pause focus radio' : 'Play focus radio'}
+                                        title={isRadioPlaying ? 'Pause focus radio' : 'Play focus radio'}
+                                        className={`h-8 px-2.5 rounded-xl border-2 font-mono text-xs font-bold flex items-center gap-1.5 transition-all duration-100 cursor-pointer ${
+                                            isRadioPlaying
+                                                ? 'bg-accent text-white border-accent shadow-[0_2px_0_#8c2d08] active:translate-y-[1px] active:shadow-none'
+                                                : 'bg-surface text-ink border-line-strong shadow-[0_2px_0_#c2c8d0] hover:bg-paper active:translate-y-[1px] active:shadow-none'
+                                        }`}
                                     >
-                                        {isAutoPlaying ? (
-                                            <Pause className="w-3.5 h-3.5" />
+                                        {isRadioPlaying ? (
+                                            <>
+                                                <Pause className="w-3.5 h-3.5" />
+                                                <span>ON AIR</span>
+                                            </>
                                         ) : (
-                                            <Play className="w-3.5 h-3.5 ml-0.5" />
+                                            <>
+                                                <Play className="w-3.5 h-3.5 ml-0.5" />
+                                                <span>RADIO</span>
+                                            </>
                                         )}
                                     </button>
                                 </div>
                             </div>
 
-                            {/* Chunky Duolingo 3D Preset Switch Row */}
+                            {/* Chunky Duolingo 3D Radio Channel / Preset Switches */}
                             <div
                                 role="tablist"
-                                aria-label="Sample conversion pipelines"
+                                aria-label="Conversion radio channels"
                                 className="p-4 bg-paper/60 border-b-2 border-line grid grid-cols-2 sm:grid-cols-4 gap-2"
                             >
                                 {WORKBENCH_PRESETS.map((item, idx) => {
@@ -357,6 +469,44 @@ const Hero = () => {
                                         <span>Try Preset</span>
                                         <ArrowRight className="w-3.5 h-3.5" />
                                     </Link>
+                                </div>
+                            </div>
+
+                            {/* Focus Radio Attribution & Now-Playing Strip (CC BY 4.0) */}
+                            <div className="px-5 py-2.5 bg-chassis text-white border-t-2 border-chassis-line flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div className="flex items-center gap-2 min-w-0">
+                                    <Radio
+                                        className={`w-3.5 h-3.5 shrink-0 ${
+                                            isRadioPlaying ? 'text-accent-bright animate-pulse' : 'text-chassis-muted'
+                                        }`}
+                                    />
+                                    <span className="font-mono font-semibold text-accent-bright shrink-0">
+                                        {preset.channel}
+                                    </span>
+                                    <span className="truncate text-white font-semibold">
+                                        {preset.track.title}
+                                    </span>
+                                    <span className="text-chassis-muted truncate hidden sm:inline">
+                                        by {preset.track.artist}
+                                    </span>
+                                </div>
+
+                                <div className="flex items-center gap-2 shrink-0">
+                                    {audioError && (
+                                        <span className="font-mono text-xs text-amber-300">
+                                            Audio unavailable
+                                        </span>
+                                    )}
+                                    <a
+                                        href={preset.track.sourceUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 font-mono text-xs text-chassis-muted hover:text-white transition-colors no-underline"
+                                        title={`Source: ${preset.track.title} by ${preset.track.artist} (${preset.track.license}) on Wikimedia Commons`}
+                                    >
+                                        <span>{preset.track.license} · Source</span>
+                                        <ExternalLink className="w-3 h-3" />
+                                    </a>
                                 </div>
                             </div>
 
