@@ -213,7 +213,7 @@ const Hero = () => {
                         onMouseEnter={() => setIsHovered(true)}
                         onMouseLeave={() => setIsHovered(false)}
                     >
-                        <SpotlightCard className="bg-chassis text-white rounded-xl border border-chassis-line chassis-elevated">
+                        <SpotlightCard className="bg-chassis text-white rounded-2xl border-2 border-chassis-line shadow-[0_6px_0_#000000]">
                             {/* Top Instrument Header */}
                             <div className="px-5 py-3.5 bg-chassis-raised border-b border-chassis-line flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-2.5">

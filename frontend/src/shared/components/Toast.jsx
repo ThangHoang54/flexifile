@@ -26,7 +26,7 @@ const Toast = ({ toast, onDismiss }) => {
             aria-live="polite"
             className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm z-50 animate-fade-in"
         >
-            <div className="bg-chassis text-white border border-chassis-line rounded-xl px-4 py-3 chassis-elevated flex items-center justify-between gap-3">
+            <div className="bg-chassis text-white border-2 border-chassis-line rounded-2xl px-4 py-3 shadow-[0_4px_0_#000000] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                     <Icon className={`w-4 h-4 shrink-0 ${iconColor}`} />
                     <p className="text-xs sm:text-sm font-medium text-white truncate">

@@ -44,10 +44,10 @@ const Navigation = () => {
     return (
         <>
             <header
-                className={`fixed top-0 inset-x-0 z-50 h-14 transition-colors duration-150 ${
+                className={`fixed top-0 inset-x-0 z-50 h-16 transition-colors duration-150 ${
                     isScrolled
-                        ? 'bg-surface/95 backdrop-blur-md border-b border-line shadow-2xs'
-                        : 'bg-paper/95 backdrop-blur-md border-b border-line'
+                        ? 'bg-surface/95 backdrop-blur-md border-b-2 border-line'
+                        : 'bg-paper/95 backdrop-blur-md border-b-2 border-line'
                 }`}
             >
                 <nav
@@ -74,18 +74,18 @@ const Navigation = () => {
                         </span>
                     </Link>
 
-                    {/* Desktop Navigation Links */}
-                    <div className="hidden md:flex items-center h-full gap-1">
+                    {/* Desktop Navigation Links (Duolingo chunky active pill) */}
+                    <div className="hidden md:flex items-center gap-1.5">
                         {navItems.map((item) => (
                             <NavLink
                                 key={item.href}
                                 to={item.href}
                                 end={item.href === '/'}
                                 className={({ isActive }) =>
-                                    `relative h-full px-3.5 inline-flex items-center text-sm transition-colors duration-150 no-underline ${
+                                    `px-3.5 py-2 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition-all duration-100 no-underline border-2 ${
                                         isActive
-                                            ? 'font-semibold text-ink after:absolute after:inset-x-3.5 after:bottom-0 after:h-0.5 after:bg-accent'
-                                            : 'font-medium text-muted hover:text-ink'
+                                            ? 'bg-accent-soft text-accent border-accent/40'
+                                            : 'border-transparent text-muted hover:text-ink hover:bg-surface-subtle'
                                     }`
                                 }
                             >
@@ -150,8 +150,8 @@ const Navigation = () => {
 
                 {/* Mobile Menu Drawer */}
                 {isMobileMenuOpen && (
-                    <div className="md:hidden bg-surface border-b border-line shadow-md animate-fade-in">
-                        <div className="max-w-7xl mx-auto px-4 py-3 space-y-1">
+                    <div className="md:hidden bg-surface border-b-2 border-line shadow-md animate-fade-in">
+                        <div className="max-w-7xl mx-auto px-4 py-3 space-y-1.5">
                             {navItems.map((item) => (
                                 <NavLink
                                     key={item.href}
@@ -159,10 +159,10 @@ const Navigation = () => {
                                     end={item.href === '/'}
                                     onClick={closeMobileMenu}
                                     className={({ isActive }) =>
-                                        `block px-3 py-2.5 rounded-lg text-sm transition-colors no-underline ${
+                                        `block px-3.5 py-2.5 rounded-2xl text-xs font-extrabold uppercase tracking-wider border-2 transition-colors no-underline ${
                                             isActive
-                                                ? 'bg-chassis text-white font-semibold'
-                                                : 'text-muted hover:text-ink hover:bg-surface-subtle font-medium'
+                                                ? 'bg-accent-soft text-accent border-accent/40'
+                                                : 'border-transparent text-muted hover:text-ink hover:bg-surface-subtle'
                                         }`
                                     }
                                 >

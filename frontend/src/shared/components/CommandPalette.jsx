@@ -109,7 +109,7 @@ const CommandPalette = ({ isOpen, onClose }) => {
                 aria-modal="true"
                 aria-label="Search conversion paths"
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-xl bg-surface border border-line-strong rounded-xl chassis-elevated overflow-hidden animate-fade-in"
+                className="w-full max-w-xl bg-surface border-2 border-line-strong rounded-2xl shadow-[0_6px_0_#c2c8d0,0_20px_44px_-12px_rgba(22,22,21,0.35)] overflow-hidden animate-fade-in"
             >
                 {/* Search Input Header */}
                 <div className="flex items-center gap-3 px-4 py-3.5 bg-chassis text-white border-b border-chassis-line">

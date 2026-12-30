@@ -104,7 +104,7 @@ function Footer() {
                                         setStatus(null);
                                     }}
                                     placeholder="you@domain.com"
-                                    className="flex-1 min-w-0 rounded-lg bg-chassis-raised border border-chassis-line px-3.5 py-2.5 text-xs text-white placeholder:text-chassis-muted focus:border-accent-bright transition-colors"
+                                    className="flex-1 min-w-0 rounded-2xl bg-chassis-raised border-2 border-chassis-line px-4 py-2.5 text-xs font-semibold text-white placeholder:text-chassis-muted focus:border-accent-bright transition-colors"
                                     aria-invalid={status === "error"}
                                 />
 

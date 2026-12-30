@@ -90,7 +90,7 @@ const HybridArchitecture = () => {
                                         beat.reverse ? 'lg:order-2' : 'lg:order-1'
                                     }`}
                                 >
-                                    <figure className="group rounded-xl overflow-hidden border border-line bg-chassis panel-elevated">
+                                    <figure className="group rounded-2xl overflow-hidden border-2 border-line bg-chassis shadow-[0_4px_0_#dde1e6]">
                                         <div className="aspect-[16/10] w-full overflow-hidden bg-chassis-raised">
                                             <img
                                                 src={beat.image}

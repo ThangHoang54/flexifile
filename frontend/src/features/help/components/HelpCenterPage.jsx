@@ -74,7 +74,7 @@ const HelpCenterPage = () => {
                                 placeholder="Search for answers..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full pl-10 pr-4 py-2.5 bg-surface border border-line-strong rounded-lg text-sm text-ink placeholder:text-subtle focus:border-ink transition-colors"
+                                className="w-full pl-10 pr-4 py-2.5 bg-surface border-2 border-line-strong rounded-2xl text-sm font-semibold text-ink placeholder:text-subtle focus:border-accent transition-colors"
                             />
                         </div>
                     </div>
@@ -133,7 +133,7 @@ const HelpCenterPage = () => {
                     </div>
 
                     {/* Assistant & Converter CTA */}
-                    <div className="bg-chassis text-white rounded-xl p-6 border border-chassis-line chassis-elevated">
+                    <div className="bg-chassis text-white rounded-2xl p-6 border-2 border-chassis-line shadow-[0_5px_0_#000000]">
                         <h2 className="text-lg font-bold text-white mb-1.5">
                             Still need assistance?
                         </h2>
@@ -172,7 +172,7 @@ const HelpCenterPage = () => {
                     </div>
 
                     {filteredFaqs.length > 0 ? (
-                        <div className="bg-surface border border-line rounded-xl panel-elevated divide-y divide-line overflow-hidden">
+                        <div className="bg-surface border-2 border-line rounded-2xl shadow-[0_4px_0_#dde1e6] divide-y-2 divide-line overflow-hidden">
                             {filteredFaqs.map((faq, index) => {
                                 const isOpen = openIndex === index;
                                 return (

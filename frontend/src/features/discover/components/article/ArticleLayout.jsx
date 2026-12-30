@@ -93,7 +93,7 @@ const ArticleLayout = ({
                 </div>
 
                 {/* Active Page Surface (Flat card with hairline internal sections) */}
-                <div className="lg:col-span-9 bg-surface border border-line rounded-xl overflow-hidden">
+                <div className="lg:col-span-9 bg-surface border-2 border-line rounded-2xl shadow-[0_4px_0_#dde1e6] overflow-hidden">
                     <div key={activeId} className="p-6 sm:p-8 animate-fade-in">
                         {activeId === "overview" && (
                             <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
@@ -145,12 +145,12 @@ const ArticleLayout = ({
                     </div>
 
                     {/* Pagination Footer Bar */}
-                    <div className="px-6 sm:px-8 py-4 bg-surface-subtle/60 border-t border-line flex items-center justify-between gap-2">
+                    <div className="px-6 sm:px-8 py-4 bg-surface-subtle/60 border-t-2 border-line flex items-center justify-between gap-2">
                         {prevPage ? (
                             <button
                                 type="button"
                                 onClick={() => setActiveId(prevPage.id)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-line-strong text-xs font-semibold text-ink hover:border-ink transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 btn-duo-secondary text-xs cursor-pointer"
                             >
                                 <ArrowLeft className="w-3.5 h-3.5" />
                                 <span className="truncate max-w-36 sm:max-w-none">{prevPage.label}</span>
@@ -159,7 +159,7 @@ const ArticleLayout = ({
                             <span />
                         )}
 
-                        <span className="font-mono text-xs font-medium text-muted tabular-nums">
+                        <span className="font-mono text-xs font-bold text-muted tabular-nums">
                             {currentIndex + 1} / {pages.length}
                         </span>
 
@@ -167,7 +167,7 @@ const ArticleLayout = ({
                             <button
                                 type="button"
                                 onClick={() => setActiveId(nextPage.id)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ink hover:bg-accent text-white text-xs font-semibold transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 btn-duo-primary text-xs cursor-pointer"
                             >
                                 <span className="truncate max-w-36 sm:max-w-none">{nextPage.label}</span>
                                 <ArrowRight className="w-3.5 h-3.5" />

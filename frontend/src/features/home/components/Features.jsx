@@ -95,7 +95,7 @@ const Features = () => {
                                 value={formatQuery}
                                 onChange={(e) => handleFormatSearch(e.target.value)}
                                 placeholder="Check a format (e.g. HEIC, PDF)"
-                                className="w-full pl-10 pr-9 py-2.5 bg-surface border border-line-strong rounded-lg text-sm text-ink placeholder:text-subtle focus:border-ink transition-colors"
+                                className="w-full pl-10 pr-9 py-2.5 bg-surface border-2 border-line-strong rounded-2xl text-sm font-semibold text-ink placeholder:text-subtle focus:border-accent transition-colors"
                             />
                             {formatQuery && (
                                 <button
@@ -168,7 +168,7 @@ const Features = () => {
                 <div
                     key={activeFeature}
                     role="tabpanel"
-                    className="bg-surface border border-line rounded-xl panel-elevated overflow-hidden animate-fade-in"
+                    className="bg-surface border-2 border-line rounded-2xl shadow-[0_4px_0_#dde1e6] overflow-hidden animate-fade-in"
                 >
                     <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-line">
                         {/* Left Column (7 cols): Overview, Motif, Formats & Actions */}

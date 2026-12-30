@@ -33,7 +33,7 @@ const General = () => {
                     <Link
                         key={article.id}
                         to={article.link}
-                        className="group h-full flex flex-col justify-between bg-surface border border-line rounded-xl p-6 hover:border-ink panel-elevated transition-all duration-150 no-underline"
+                        className="group h-full flex flex-col justify-between bg-surface border-2 border-line rounded-2xl p-6 hover:border-ink shadow-[0_4px_0_#dde1e6] transition-all duration-150 no-underline"
                     >
                         <div>
                             <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-line">
@@ -81,7 +81,7 @@ const General = () => {
                 ))}
 
                 {/* 6th Grid Card: Dark Carbon Converter Panel */}
-                <div className="flex flex-col justify-between bg-chassis text-white rounded-xl p-6 border border-chassis-line chassis-elevated">
+                <div className="flex flex-col justify-between bg-chassis text-white rounded-2xl p-6 border-2 border-chassis-line shadow-[0_5px_0_#000000]">
                     <div>
                         <h2 className="text-xl font-bold text-white mb-2">
                             Ready to Convert Your Files?

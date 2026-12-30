@@ -234,10 +234,10 @@ const ChatWidget = () => {
                 <div
                     role="dialog"
                     aria-label="Flexi Assistant"
-                    className="animate-fade-in bg-surface rounded-xl shadow-[0_14px_40px_-8px_rgba(17,17,16,0.16)] w-full sm:w-[380px] h-[min(480px,calc(100dvh-5.5rem))] sm:h-[min(520px,calc(100svh-9.5rem))] flex flex-col border border-line overflow-hidden origin-bottom-right"
+                    className="animate-fade-in bg-surface rounded-2xl shadow-[0_6px_0_#c2c8d0,0_18px_36px_-10px_rgba(22,22,21,0.22)] w-full sm:w-[380px] h-[min(480px,calc(100dvh-5.5rem))] sm:h-[min(520px,calc(100svh-9.5rem))] flex flex-col border-2 border-line-strong overflow-hidden origin-bottom-right"
                 >
                     {/* Header */}
-                    <div className="px-4 py-3 flex justify-between items-center shrink-0 bg-surface border-b border-line">
+                    <div className="px-4 py-3 flex justify-between items-center shrink-0 bg-surface border-b-2 border-line">
                         <div className="flex items-center gap-3 min-w-0">
                             <div className="relative shrink-0">
                                 <BrandAvatar size="w-9 h-9" />
@@ -350,7 +350,7 @@ const ChatWidget = () => {
                                                 key={item.label}
                                                 type="button"
                                                 onClick={() => handleQuickPrompt(item.prompt)}
-                                                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface border border-line hover:border-ink text-left text-xs font-semibold text-ink transition-colors cursor-pointer"
+                                                className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-surface border-2 border-line-strong shadow-[0_3px_0_#c2c8d0] active:translate-y-[2px] active:shadow-[0_1px_0_#c2c8d0] hover:bg-paper text-left text-xs font-bold text-ink transition-all cursor-pointer"
                                             >
                                                 <ChipIcon className="w-3.5 h-3.5 shrink-0 text-muted" />
                                                 <span className="truncate">{item.label}</span>
@@ -365,10 +365,10 @@ const ChatWidget = () => {
                     </div>
 
                     {/* Input Form Area */}
-                    <div className="p-3 bg-surface shrink-0 border-t border-line">
+                    <div className="p-3 bg-surface shrink-0 border-t-2 border-line">
                         <form
                             onSubmit={handleSubmit}
-                            className="flex items-center gap-1.5 bg-paper border border-line-strong rounded-lg p-1 focus-within:bg-surface focus-within:border-ink transition-colors"
+                            className="flex items-center gap-1.5 bg-paper border-2 border-line-strong rounded-2xl p-1.5 focus-within:bg-surface focus-within:border-accent transition-colors"
                         >
                             <label htmlFor="flexi-chat-input" className="sr-only">
                                 Ask Flexi about formats or conversions
@@ -380,7 +380,7 @@ const ChatWidget = () => {
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 placeholder="Ask about formats or conversions..."
-                                className="flex-1 min-w-0 px-3 py-1.5 bg-transparent border-none text-ink text-sm placeholder:text-subtle disabled:opacity-50"
+                                className="flex-1 min-w-0 px-3 py-1 bg-transparent border-none text-ink text-sm font-semibold placeholder:text-subtle disabled:opacity-50"
                                 disabled={isLoading}
                                 autoComplete="off"
                             />
@@ -389,10 +389,10 @@ const ChatWidget = () => {
                                 type="submit"
                                 disabled={!input.trim() || isLoading}
                                 aria-label="Send message"
-                                className={`rounded-md w-8 h-8 flex items-center justify-center transition-colors shrink-0 ${
+                                className={`rounded-xl w-9 h-9 flex items-center justify-center transition-all shrink-0 ${
                                     !input.trim() || isLoading
                                         ? 'bg-surface-subtle text-subtle cursor-not-allowed'
-                                        : 'bg-ink hover:bg-accent text-white cursor-pointer'
+                                        : 'bg-accent text-white shadow-[0_3px_0_#8c2d08] active:translate-y-[2px] active:shadow-[0_1px_0_#8c2d08] cursor-pointer'
                                 }`}
                             >
                                 <ArrowUp className="w-4 h-4" />
@@ -407,10 +407,10 @@ const ChatWidget = () => {
                 type="button"
                 onClick={toggleChat}
                 aria-label={isOpen ? 'Close Flexi Assistant' : 'Open Flexi Assistant'}
-                className={`h-12 rounded-xl shadow-[0_8px_24px_-4px_rgba(17,17,16,0.16)] transition-colors items-center justify-center relative z-50 shrink-0 cursor-pointer ${
+                className={`h-13 rounded-2xl border-2 transition-all duration-100 items-center justify-center relative z-50 shrink-0 cursor-pointer ${
                     isOpen
-                        ? 'hidden sm:flex w-12 bg-ink hover:bg-accent text-white border border-ink'
-                        : 'flex px-3.5 gap-2.5 bg-surface hover:bg-surface-subtle text-ink border border-line-strong hover:border-ink'
+                        ? 'hidden sm:flex w-13 bg-chassis border-chassis text-white shadow-[0_4px_0_#000000] active:translate-y-[3px] active:shadow-[0_1px_0_#000000]'
+                        : 'flex px-4 gap-2.5 bg-surface hover:bg-paper text-ink border-line-strong shadow-[0_4px_0_#c2c8d0] active:translate-y-[3px] active:shadow-[0_1px_0_#c2c8d0]'
                 }`}
             >
                 {isOpen ? (

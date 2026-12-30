@@ -250,7 +250,7 @@ const ConvertFile = () => {
                     </ol>
 
                     {/* Dark Carbon Hardware Spec Strip */}
-                    <div className="bg-chassis text-white rounded-xl border border-chassis-line p-4 space-y-2.5">
+                    <div className="bg-chassis text-white rounded-2xl border-2 border-chassis-line shadow-[0_4px_0_#000000] p-4 space-y-2.5">
                         <div className="flex items-center gap-2.5 text-xs text-chassis-muted">
                             <HardDrive className="w-4 h-4 text-accent-bright shrink-0" />
                             <span>Up to {MAX_FILE_SIZE_MB} MB per file · single or batch queue</span>
@@ -298,7 +298,7 @@ const ConvertFile = () => {
                             role="button"
                             tabIndex={0}
                             aria-label="Upload one or more files by clicking or dragging and dropping"
-                            className={`relative border-2 border-dashed rounded-xl p-10 sm:p-16 text-center transition-all duration-150 cursor-pointer panel-elevated ${
+                            className={`relative border-2 border-dashed rounded-2xl p-10 sm:p-16 text-center transition-all duration-150 cursor-pointer shadow-[0_4px_0_#c2c8d0] ${
                                 dragActive
                                     ? 'border-accent bg-accent-soft'
                                     : 'border-line-strong bg-surface hover:border-ink'
@@ -365,7 +365,7 @@ const ConvertFile = () => {
                         </div>
                     ) : isBatchMode ? (
                         /* Multi-File Batch Queue Workspace */
-                        <div className="bg-surface rounded-xl border border-line panel-elevated overflow-hidden">
+                        <div className="bg-surface rounded-2xl border-2 border-line shadow-[0_4px_0_#dde1e6] overflow-hidden">
                             <div className="px-5 py-4 bg-chassis text-white flex flex-wrap items-center justify-between gap-3">
                                 <div>
                                     <h2 className="font-bold text-base text-white">
@@ -546,7 +546,7 @@ const ConvertFile = () => {
                         </div>
                     ) : (
                         /* Single Flat Workspace Card with Hairline Section Dividers */
-                        <div className="bg-surface rounded-xl border border-line panel-elevated overflow-hidden">
+                        <div className="bg-surface rounded-2xl border-2 border-line shadow-[0_4px_0_#dde1e6] overflow-hidden">
                             {/* Selected File Header */}
                             <div className="p-5 sm:p-6 flex items-center gap-3.5 bg-chassis text-white">
                                 <div className="shrink-0 w-10 h-10 rounded-lg bg-chassis-raised border border-chassis-line flex items-center justify-center text-accent-bright">
@@ -711,7 +711,7 @@ const ConvertFile = () => {
                                                 value={imageMaxWidth}
                                                 onChange={(e) => setImageMaxWidth(e.target.value)}
                                                 placeholder="Keep original width"
-                                                className="w-full px-3 py-1.5 rounded-lg bg-surface border border-line-strong text-xs font-mono text-ink placeholder:text-subtle focus:border-ink"
+                                                className="w-full px-3.5 py-2 rounded-2xl bg-surface border-2 border-line-strong text-xs font-mono font-semibold text-ink placeholder:text-subtle focus:border-accent"
                                             />
                                         </div>
                                     </div>
