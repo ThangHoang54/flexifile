@@ -137,14 +137,14 @@ const Features = () => {
                                 role="tab"
                                 aria-selected={isActive}
                                 onClick={() => handleSelectCategory(index)}
-                                className={`px-4 py-3 rounded-lg border text-left transition-all duration-150 cursor-pointer active:translate-y-px flex items-center justify-between gap-2 ${
+                                className={`px-4 py-3 rounded-2xl border-2 text-left transition-all duration-100 cursor-pointer flex items-center justify-between gap-2 ${
                                     index === features.length - 1 ? 'col-span-2 sm:col-span-1' : ''
                                 } ${
                                     isActive
-                                        ? 'bg-chassis text-white border-chassis btn-tactile'
+                                        ? 'bg-chassis text-white border-chassis shadow-[0_4px_0_#000000] active:translate-y-[3px] active:shadow-[0_1px_0_#000000]'
                                         : isSearchHit
-                                        ? 'bg-accent-soft text-ink border-accent'
-                                        : 'bg-surface text-ink border-line hover:border-ink'
+                                        ? 'bg-accent-soft text-ink border-accent shadow-[0_4px_0_#c2410c] active:translate-y-[3px] active:shadow-[0_1px_0_#c2410c]'
+                                        : 'bg-surface text-ink border-line-strong shadow-[0_4px_0_#c2c8d0] hover:bg-paper active:translate-y-[3px] active:shadow-[0_1px_0_#c2c8d0]'
                                 }`}
                             >
                                 <span className="text-sm font-bold truncate">

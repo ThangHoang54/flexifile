@@ -100,11 +100,11 @@ const Navigation = () => {
                             type="button"
                             onClick={() => setIsPaletteOpen(true)}
                             aria-label="Search conversion paths (Ctrl+K)"
-                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface border border-line-strong hover:border-ink text-xs text-muted hover:text-ink transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-surface border-2 border-line-strong shadow-[0_3px_0_#c2c8d0] active:translate-y-[2px] active:shadow-[0_1px_0_#c2c8d0] text-xs font-bold text-muted hover:text-ink transition-all cursor-pointer"
                         >
                             <Search className="w-3.5 h-3.5 text-subtle" />
                             <span>Find format...</span>
-                            <kbd className="font-mono text-xs px-1.5 py-0.5 rounded bg-paper border border-line text-subtle">
+                            <kbd className="font-mono text-xs px-1.5 py-0.5 rounded-md bg-paper border border-line text-subtle">
                                 Ctrl K
                             </kbd>
                         </button>
@@ -115,7 +115,7 @@ const Navigation = () => {
                             rel="noopener noreferrer"
                             aria-label="View FlexiFile repository on GitHub"
                             title="View source on GitHub"
-                            className="w-8 h-8 rounded-lg bg-surface border border-line-strong hover:border-ink text-muted hover:text-ink flex items-center justify-center transition-colors"
+                            className="w-9 h-9 rounded-2xl bg-surface border-2 border-line-strong shadow-[0_3px_0_#c2c8d0] active:translate-y-[2px] active:shadow-[0_1px_0_#c2c8d0] text-muted hover:text-ink flex items-center justify-center transition-all"
                         >
                             <Github className="w-4 h-4" />
                         </a>

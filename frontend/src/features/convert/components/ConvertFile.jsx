@@ -520,10 +520,10 @@ const ConvertFile = () => {
                                         type="button"
                                         disabled={isBatchRunning}
                                         onClick={runBatchConvert}
-                                        className={`w-full py-3.5 rounded-lg font-semibold text-sm transition-all active:translate-y-px flex items-center justify-center gap-2 text-white cursor-pointer ${
+                                        className={`w-full py-3.5 text-sm flex items-center justify-center gap-2 cursor-pointer ${
                                             isBatchRunning
-                                                ? 'bg-subtle cursor-not-allowed'
-                                                : 'bg-accent hover:bg-accent-dark btn-tactile'
+                                                ? 'rounded-2xl bg-subtle text-white font-extrabold uppercase tracking-wide cursor-not-allowed'
+                                                : 'btn-duo-accent'
                                         }`}
                                     >
                                         {isBatchRunning ? (
@@ -621,10 +621,10 @@ const ConvertFile = () => {
                                                     type="button"
                                                     disabled={isBusy}
                                                     onClick={() => setMode(option.value)}
-                                                    className={`relative p-3 rounded-lg border text-left transition-all cursor-pointer active:translate-y-px disabled:cursor-not-allowed ${
+                                                    className={`relative p-3 rounded-2xl border-2 text-left transition-all duration-100 cursor-pointer disabled:cursor-not-allowed ${
                                                         isSelected
-                                                            ? 'border-chassis bg-chassis text-white btn-tactile'
-                                                            : 'border-line bg-paper/50 hover:border-ink hover:bg-surface text-ink'
+                                                            ? 'border-chassis bg-chassis text-white shadow-[0_4px_0_#000000] active:translate-y-[3px] active:shadow-[0_1px_0_#000000]'
+                                                            : 'border-line-strong bg-surface hover:bg-paper text-ink shadow-[0_4px_0_#c2c8d0] active:translate-y-[3px] active:shadow-[0_1px_0_#c2c8d0]'
                                                     }`}
                                                 >
                                                     <div className="flex items-center gap-2 pr-5">
@@ -731,10 +731,10 @@ const ConvertFile = () => {
                                         type="button"
                                         onClick={handleSubmit}
                                         disabled={isBusy}
-                                        className={`w-full py-3.5 rounded-lg font-semibold text-sm transition-all active:translate-y-px flex items-center justify-center gap-2 text-white cursor-pointer ${
+                                        className={`w-full py-3.5 text-sm flex items-center justify-center gap-2 cursor-pointer ${
                                             isBusy
-                                                ? 'bg-subtle cursor-not-allowed'
-                                                : 'bg-accent hover:bg-accent-dark btn-tactile'
+                                                ? 'rounded-2xl bg-subtle text-white font-extrabold uppercase tracking-wide cursor-not-allowed'
+                                                : 'btn-duo-accent'
                                         }`}
                                     >
                                         {jobStatus === 'UPLOADING' && (
@@ -877,12 +877,12 @@ const ConvertFile = () => {
                                         </div>
                                     )}
 
-                                    <div className="flex flex-col sm:flex-row gap-2.5">
+                                    <div className="flex flex-col sm:flex-row gap-3">
                                         <a
                                             href={downloadUrl.url}
                                             download={downloadUrl.filename}
                                             onClick={handleDownloadClick}
-                                            className="flex-1 py-3 px-5 rounded-lg bg-success hover:bg-chassis text-white font-semibold text-center text-sm btn-tactile transition-colors no-underline flex items-center justify-center gap-2"
+                                            className="flex-1 py-3 px-5 btn-duo-success text-center text-sm no-underline flex items-center justify-center gap-2"
                                         >
                                             <Download className="w-4 h-4" />
                                             <span>Download Converted File</span>
@@ -891,7 +891,7 @@ const ConvertFile = () => {
                                         <button
                                             type="button"
                                             onClick={removeFile}
-                                            className="py-3 px-4 rounded-lg bg-surface hover:bg-surface-subtle text-ink border border-line-strong font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                                            className="py-3 px-5 btn-duo-secondary text-sm flex items-center justify-center gap-2 cursor-pointer"
                                         >
                                             <RotateCcw className="w-4 h-4" />
                                             <span>Convert Another</span>

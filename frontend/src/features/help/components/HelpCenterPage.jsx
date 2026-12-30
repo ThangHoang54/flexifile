@@ -89,10 +89,10 @@ const HelpCenterPage = () => {
                                     type="button"
                                     aria-pressed={isSelected}
                                     onClick={() => setActiveCategory(category)}
-                                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                                    className={`px-3.5 py-1.5 rounded-2xl border-2 text-xs font-extrabold uppercase tracking-wide transition-all duration-100 cursor-pointer ${
                                         isSelected
-                                            ? "bg-ink text-white"
-                                            : "bg-surface text-muted border border-line hover:border-ink hover:text-ink"
+                                            ? "bg-chassis text-white border-chassis shadow-[0_3px_0_#000000] active:translate-y-[2px] active:shadow-[0_1px_0_#000000]"
+                                            : "bg-surface text-muted border-line-strong shadow-[0_3px_0_#c2c8d0] hover:text-ink active:translate-y-[2px] active:shadow-[0_1px_0_#c2c8d0]"
                                     }`}
                                 >
                                     {category}
@@ -140,18 +140,18 @@ const HelpCenterPage = () => {
                         <p className="text-chassis-muted mb-5 text-sm leading-relaxed text-pretty">
                             Ask the Flexi assistant about supported formats or conversion errors.
                         </p>
-                        <div className="flex flex-wrap gap-2.5">
+                        <div className="flex flex-wrap gap-3">
                             <button
                                 type="button"
                                 onClick={handleOpenAssistant}
-                                className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-lg btn-tactile transition-colors cursor-pointer"
+                                className="inline-flex items-center justify-center gap-2 btn-duo-accent text-xs sm:text-sm px-5 py-2.5 cursor-pointer"
                             >
                                 <MessageSquare className="w-4 h-4" />
                                 <span>Ask Flexi Assistant</span>
                             </button>
                             <Link
                                 to="/convert"
-                                className="inline-flex items-center justify-center gap-1.5 bg-chassis-raised hover:bg-white/15 text-white border border-chassis-line font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition-colors no-underline"
+                                className="inline-flex items-center justify-center gap-1.5 btn-duo-dark-outline text-xs sm:text-sm px-5 py-2.5 no-underline"
                             >
                                 <span>Open Converter</span>
                                 <ArrowRight className="w-3.5 h-3.5" />

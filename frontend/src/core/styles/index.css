@@ -1,13 +1,13 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 
-/* Design tokens: Tactile Hardware / Studio Craft
- * Warm drafting paper + dark carbon chassis + Signal Vermilion accent.
+/* Design tokens: Duolingo-inspired Tactile Rounded Typography + 3D Push-Buttons
+ * Anodized light aluminum + dark carbon chassis + Signal Vermilion accent.
  * Every text/surface pair exceeds WCAG AA (>= 4.5:1 normal, >= 3:1 large).
  */
 @theme {
-    --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --font-display: "Space Grotesk", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Nunito", "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: "Nunito", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
     --color-paper: #f5f6f8;
@@ -46,12 +46,15 @@ body {
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-weight: 600;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4 {
     font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
 }
 
 /* Global accessible keyboard focus indicator */
@@ -60,15 +63,111 @@ h1, h2, h3, h4 {
     outline-offset: 2px;
 }
 
-/* Subtle architectural drafting dot matrix for hero & workbench backdrops */
+/* Subtle architectural drafting dot matrix */
 .bg-drafting-grid {
     background-image: radial-gradient(rgba(22, 22, 21, 0.11) 1px, transparent 1px);
     background-size: 24px 24px;
 }
 
+/* Duolingo-style 3D chunky tactile push-buttons */
+.btn-duo-accent {
+    background-color: var(--color-accent);
+    color: #ffffff;
+    border: 2px solid var(--color-accent);
+    border-radius: 1rem;
+    box-shadow: 0 4px 0 #8c2d08;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, filter 0.15s ease-out;
+}
+.btn-duo-accent:hover:not(:disabled) {
+    filter: brightness(1.07);
+}
+.btn-duo-accent:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #8c2d08;
+}
+
+.btn-duo-primary {
+    background-color: var(--color-chassis);
+    color: #ffffff;
+    border: 2px solid var(--color-chassis);
+    border-radius: 1rem;
+    box-shadow: 0 4px 0 #000000;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, background-color 0.15s ease-out;
+}
+.btn-duo-primary:hover:not(:disabled) {
+    background-color: var(--color-chassis-raised);
+}
+.btn-duo-primary:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #000000;
+}
+
+.btn-duo-secondary {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    border: 2px solid var(--color-line-strong);
+    border-radius: 1rem;
+    box-shadow: 0 4px 0 var(--color-line-strong);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, background-color 0.15s ease-out;
+}
+.btn-duo-secondary:hover:not(:disabled) {
+    background-color: var(--color-paper);
+}
+.btn-duo-secondary:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--color-line-strong);
+}
+
+.btn-duo-success {
+    background-color: var(--color-success);
+    color: #ffffff;
+    border: 2px solid var(--color-success);
+    border-radius: 1rem;
+    box-shadow: 0 4px 0 #094f4a;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, filter 0.15s ease-out;
+}
+.btn-duo-success:hover:not(:disabled) {
+    filter: brightness(1.07);
+}
+.btn-duo-success:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #094f4a;
+}
+
+.btn-duo-dark-outline {
+    background-color: var(--color-chassis-raised);
+    color: #ffffff;
+    border: 2px solid var(--color-chassis-line);
+    border-radius: 1rem;
+    box-shadow: 0 4px 0 #090908;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, border-color 0.15s ease-out;
+}
+.btn-duo-dark-outline:hover:not(:disabled) {
+    border-color: var(--color-accent-bright);
+}
+.btn-duo-dark-outline:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #090908;
+}
+
 /* Tactile physical key bevel & layered studio elevation */
 .btn-tactile {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(22, 22, 21, 0.16);
+    box-shadow: 0 4px 0 #8c2d08;
 }
 
 .panel-elevated {

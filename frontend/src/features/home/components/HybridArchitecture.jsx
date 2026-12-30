@@ -152,7 +152,7 @@ const HybridArchitecture = () => {
                                                 href={beat.secondaryHref}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-line-strong hover:border-ink text-sm font-semibold text-ink transition-colors no-underline"
+                                                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm btn-duo-secondary no-underline"
                                             >
                                                 <Github className="w-4 h-4" />
                                                 <span>{beat.secondaryLabel}</span>

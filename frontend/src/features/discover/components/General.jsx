@@ -93,7 +93,7 @@ const General = () => {
 
                     <Link
                         to="/convert"
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-accent hover:bg-accent-dark text-white font-semibold text-sm rounded-lg btn-tactile transition-colors no-underline"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 btn-duo-accent text-sm no-underline"
                     >
                         <span>Open File Converter</span>
                         <ArrowRight className="w-4 h-4" />
