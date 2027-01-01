@@ -1,49 +1,52 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FlexiFile - Free Online File Converter</title>
-    <meta
-      name="description"
-      content="Convert documents, images, audio, video, archives, and structured data online with FlexiFile across 73 supported formats. Free, watermark-free, and auto-deleted in 30 minutes."
-    />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#F5F6F8" />
 
-    <link rel="canonical" href="https://flexifile.vercel.app/" />
-    <link rel="icon" type="image/png" href="/FlexiFile-Logo.png" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlexiFile - Free Online File Converter</title>
+  <meta name="description"
+    content="Convert documents, images, audio, video, archives, and structured data online with FlexiFile across 73 supported formats. Free, watermark-free, and auto-deleted in 30 minutes." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#F5F6F8" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FlexiFile" />
-    <meta property="og:title" content="FlexiFile - Free Online File Converter" />
-    <meta
-      property="og:description"
-      content="Convert documents, images, audio, video, archives, and structured data online with FlexiFile across 73 supported formats. Free, watermark-free, and auto-deleted in 30 minutes."
-    />
-    <meta property="og:url" content="https://flexifile.vercel.app/" />
-    <meta property="og:image" content="https://flexifile.vercel.app/FlexiFile-Logo.png" />
+  <link rel="canonical" href="https://flexifile.vercel.app/" />
+  <link rel="icon" type="image/png" href="/FlexiFile-Logo.png" />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="FlexiFile - Free Online File Converter" />
-    <meta
-      name="twitter:description"
-      content="Convert documents, images, audio, video, archives, and structured data online with FlexiFile across 73 supported formats."
-    />
-    <meta name="twitter:image" content="https://flexifile.vercel.app/FlexiFile-Logo.png" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FlexiFile" />
+  <meta property="og:title" content="FlexiFile - Free Online File Converter" />
+  <meta property="og:description"
+    content="Convert documents, images, audio, video, archives, and structured data online with FlexiFile across 73 supported formats. Free, watermark-free, and auto-deleted in 30 minutes." />
+  <meta property="og:url" content="https://flexifile.vercel.app/" />
+  <meta property="og:image" content="https://flexifile.vercel.app/FlexiFile-Logo.png" />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="FlexiFile - Free Online File Converter" />
+  <meta name="twitter:description"
+    content="Convert documents, images, audio, video, archives, and structured data online with FlexiFile across 73 supported formats." />
+  <meta name="twitter:image" content="https://flexifile.vercel.app/FlexiFile-Logo.png" />
+
+  <!-- Fonts (non-render-blocking preload + swap) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Nunito:wght@500;600;700;800;900&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'"
+  />
+  <noscript>
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Nunito:wght@500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
+  </noscript>
 
-    <!-- Base Schema.org Structured Data -->
-    <script id="flexifile-base-jsonld" type="application/ld+json">
+  <!-- Base Schema.org Structured Data -->
+  <script id="flexifile-base-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
@@ -74,9 +77,11 @@
         ]
       }
     </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>
