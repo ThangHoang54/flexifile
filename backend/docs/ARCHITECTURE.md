@@ -2,67 +2,66 @@
 
 <p>
   <img src="https://img.shields.io/badge/Framework-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Language-Python%203.10+-3776ab?style=flat-square&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Pattern-N--Tier%20Monolith-6366f1?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Language-Python%203.12+-3776ab?style=flat-square&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Pattern-Modular%20Layered%20Architecture-6366f1?style=flat-square"/>
 </p>
 
 > **Scope:** This document covers the `backend/` folder only.
 
-## 🧭 Overview
+## Overview
 
-The backend is built as an **N-Tier Monolith**, ensuring a strict separation of concerns across layers. Dependencies flow strictly downwards; a lower tier cannot import from a higher tier.
+The backend is organized into clear, decoupled top-level modules under `backend/app/` so that FastAPI handles HTTP requests and job coordination while independent workers execute resource-intensive conversions:
 
 ```text
-Tier 1: Presentation (API Routes, Request/Response Schemas, Middleware)
-   ↓
-Tier 2: Business Logic (Conversion Manager, Application State/Stats)
-   ↓
-Tier 3: Infrastructure & Data (File Storage, External CLI Tools, OS Libraries)
+app/api        -> HTTP routes and FastAPI request dependencies
+app/services   -> Application-level business logic and orchestration
+app/schemas    -> Shared request, response, and job contracts
+app/queue      -> Asynchronous job submission and retrieval interface
+app/storage    -> File storage abstraction and cleanup scheduling
+app/converters -> Conversion handlers and format registry
+app/worker     -> Background conversion execution (FastAPI-independent)
+app/core       -> Configuration, exceptions, constants, logging, lifespan
 ```
 
-## 📁 Folder Layout (N-Tier)
+## Module Dependency Rules
 
-```
+Dependencies flow strictly downward with zero circular imports:
+
+- `api` may import `services`, `schemas`, `core` (never `converters`, `worker`, or raw filesystem storage).
+- `services` may import `schemas`, `storage`, `queue`, `converters`, `core`.
+- `worker` may import `schemas`, `storage`, `queue`, `converters`, `core` (never `api` or FastAPI).
+- `queue` may import `schemas`, `worker`, `core`.
+- `storage` and `converters` may import `core` and low-level `infrastructure` adapters.
+- `schemas` and `core` have no dependencies on upper layers.
+
+## Folder Layout
+
+```text
 backend/
 ├── main.py
 ├── app/
-│   ├── presentation/        # Tier 1: Presentation
-│   │   ├── api/             # FastAPI routers (document, image, etc.)
-│   │   ├── dependencies/    # FastAPI request guards (auth, size limits)
-│   │   └── schemas/         # Pydantic request/response models
-│   │
-│   ├── business/            # Tier 2: Business Logic
-│   │   ├── managers/        # Job orchestration & business rules
-│   │   └── stats.py         # Application metrics & counters
-│   │
-│   ├── infrastructure/      # Tier 3: Infrastructure & Data
-│   │   ├── storage/         # File I/O, directory management, cleanup
-│   │   ├── converters/      # 3rd-party integration & legacy bridges
-│   │   └── legacy/          # Legacy conversion modules (convert_*_to_*)
-│   │
-│   └── core/                # Cross-Cutting Concerns
-│       ├── config.py        # Environment variables & settings
-│       ├── exceptions.py    # Global error definitions
-│       ├── logging.py       # Logger configuration
-│       └── lifespan.py      # App startup/shutdown events
+│   ├── api/                 # HTTP routes & FastAPI dependencies
+│   ├── services/            # Business logic (conversion, chat, stats, subscribe)
+│   ├── schemas/             # Shared Pydantic contracts
+│   ├── storage/             # StorageInterface & adapters
+│   ├── queue/               # JobQueue interface & adapters
+│   ├── converters/          # ConverterAdapter & category converters
+│   ├── worker/              # ConversionWorker execution runner
+│   ├── core/                # Config, exceptions, logging, lifespan
+│   └── infrastructure/      # Legacy conversion engines & compatibility helpers
 ├── docs/
 │   └── ARCHITECTURE.md
 └── tests/
-    ├── unit/
-    └── integration/
+    └── unit/
 ```
 
-## 🔁 Request Flow (Convert)
+## Request Flow (Convert)
 
-1. **Presentation Tier**: (`app/presentation/api/*.py`) Receives the multipart form data, validates the payload using Pydantic schemas, and hands the data off to the Business Tier.
-
-2. **Business Tier**: (`app/business/managers/conversion_manager.py`) Manages the conversion lifecycle. It requests the Infrastructure tier to save the file, triggers the conversion, enforces timeouts, and updates metrics.
-
-3. **Infrastructure Tier**: - `storage/file_store.py` saves the upload to `storage/uploads/{job_id}`.
-- - `converter_adapter.py` locates the correct legacy function, enforces strict timeouts, and executes the OS-level conversion tool.
-
-4. **Response**: The Presentation Tier wraps the Business tier's result in a `GlobalSuccessResponse` and serves it to the client. If an error occurs anywhere, the Global Exception Handler in `main.py` intercepts it and formats a standard API error.
+1. **`app/api/routes/*`**: Validates multipart input and `Content-Length`, then delegates to `ConversionService`.
+2. **`app/services/conversion_service.py`**: Persists the upload through `StorageInterface` and submits the job through `JobQueue`.
+3. **`app/queue/*` & `app/worker/runner.py`**: Dispatches execution to `ConversionWorker`, which invokes `ConverterAdapter` and writes outputs via `StorageInterface`.
+4. **Download (`app/api/routes/download.py`)**: Resolves output artifacts via `ConversionService` / `StorageInterface` and schedules post-download cleanup.
 
 <p align="center">
   <sub>← <a href="../README.md">Back to Backend README</a></sub>
-</p>`
+</p>
