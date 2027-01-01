@@ -1,141 +1,97 @@
 <p align="center">
-  <img src="frontend/public/FlexiFile-Logo.png" alt="FlexiFile Logo" width="200"/>
+  <img src="frontend/public/FlexiFile-Logo.png" alt="FlexiFile logo" width="120"/>
 </p>
 
 <h1 align="center">FlexiFile</h1>
 
 <p align="center">
-  <em>Free, open-source file conversion - no login, no watermarks.</em>
+  Open-source file converter supporting 73 formats across 163 conversion paths. No login, no watermarks, no paid APIs.
 </p>
 
 <p align="center">
-  <a href="https://flexifile.vercel.app">
-    <img src="https://img.shields.io/badge/Live%20App-flexifile.vercel.app-4f46e5?style=for-the-badge&logo=vercel&logoColor=white" alt="Live App"/>
-  </a>
-  <img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT License"/>
-  <img src="https://img.shields.io/badge/Formats-73-f59e0b?style=for-the-badge" alt="73 Formats"/>
-  <img src="https://img.shields.io/badge/Conversion%20Paths-163-3b82f6?style=for-the-badge" alt="163 Paths"/>
-  <img src="https://img.shields.io/badge/Paid%20APIs-Zero-ef4444?style=for-the-badge" alt="Zero Paid APIs"/>
+  <a href="https://flexifile.vercel.app">Live App</a> ·
+  <a href="docs/FORMATS.md">Supported Formats</a> ·
+  <a href="docs/SETUP.md">Setup Guide</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="CITATION.md">Citation</a>
 </p>
 
-<p align="center">
-  <a href="https://flexifile.vercel.app">🌐 Live App</a> ·
-  <a href="docs/FORMATS.md">📋 Supported Formats</a> ·
-  <a href="docs/SETUP.md">🛠️ Setup Guide</a> ·
-  <a href="CITATION.md">📖 Cite This Project</a>
-</p>
+## Overview
 
+FlexiFile converts documents, images, audio, video, archives, and structured data using open-source libraries. Lightweight image and data conversions run locally in the browser. Larger or server-side jobs run on a FastAPI backend and are deleted automatically after 30 minutes.
 
-## 🧭 Overview
+| Category  | Formats | Conversion Paths |
+|-----------|:-------:|:----------------:|
+| Documents | 11      | 28               |
+| Images    | 23      | 37               |
+| Media     | 19      | 51               |
+| Archives  | 10      | 23               |
+| Data      | 10      | 24               |
+| **Total** | **73**  | **163**          |
 
-FlexiFile is a transparent, open-source alternative to paywalled file converters. It runs entirely on free Python libraries and handles **73 formats** across **163 conversion paths**, covering documents, images, audio, video, archives, and structured data.
+## Key details
 
-| Category      | Formats | Conversion Paths |
-|---------------|:-------:|:----------------:|
-| 📄 Documents  | 11      | 28               |
-| 🖼️ Images     | 23      | 37               |
-| 🎬 Media      | 19      | 51               |
-| 🗜️ Archives   | 10      | 23               |
-| 📊 Data       | 10      | 24               |
-| **Total**     | **73**  | **163**          |
+- **No account required:** Open the app, drop a file, and download the output.
+- **Short retention:** Server-side uploads and converted files are purged after 30 minutes by default (`FILE_TTL_MINUTES=30`).
+- **No ads or watermarks:** All 163 conversion paths are available without paywalls.
+- **Optional assistant:** Includes Flexi, a format-help chat widget backed by Groq when `GROQ_ENABLED=true`.
+- **Self-hostable:** Runs via Docker Compose or as standalone FastAPI and Vite processes.
 
-## ✨ Features
+## Tech stack
 
-| | |
-|---|---|
-| 🔓 **No login required** | Open the app and convert instantly |
-| 🔒 **Privacy-first** | Files auto-deleted after 30 minutes |
-| 🚫 **Ad-free & no paywalls** | Fully free with no hidden restrictions |
-| 🌍 **73 formats supported** | Docs, images, audio, video, archives, data |
-| 🤖 **AI Assistant** | Built-in chatbot powered by Groq to help you navigate conversions |
-| 🐳 **Self-hostable** | Docker or manual setup in minutes |
-| ⚡ **Fast conversions** | Powered by battle-tested open-source libraries |
+| Layer      | Technology |
+|------------|------------|
+| Frontend   | React 19, Vite 8, Tailwind CSS 4 |
+| Backend    | Python 3.12, FastAPI, Redis worker queue |
+| Conversion | Open-source Python libraries (see [docs/FORMATS.md](docs/FORMATS.md)) |
+| AI chat    | Groq API (optional, disabled by default) |
+| Deployment | Vercel (frontend), Render (backend), Docker Compose (local/self-hosted) |
 
-## 🛠️ Tech Stack
+## Quick start
 
-<p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=react,tailwind,js,python,fastapi,docker"/>
-  </a>
-</p>
-
-| Layer         | Technology                           |
-|---------------|--------------------------------------|
-| 🎨 Frontend   | React + Tailwind CSS                 |
-| ⚙️ Backend    | Python + FastAPI                     |
-| 🤖 AI Engine  | Groq API (llama3)                    |
-| 🔄 Conversion | 100% free, open-source libraries     |
-| 🚀 Deploy     | Vercel (frontend) · Render (backend) |
-
-## 🚀 Quick Start
-
-### 🐳 Docker (Recommended)
+### Docker
 
 ```bash
-git clone https://github.com/ThangHoang54/flexifile.git
-cd flexifile
+git clone https://github.com/ThangHoang54/FlexiFile.git
+cd FlexiFile
 docker compose up --build
 ```
 
-| Service     | URL                         |
-|-------------|---------------------------  |
-| 🌐 App      | http://localhost:3000       |
-| ⚙️ Backend  | http://localhost:8001       |
-| 📖 API Docs | http://localhost:3000/docs  |
+| Service  | Local URL |
+|----------|-----------|
+| Web app  | `http://localhost:3000` |
+| API      | `http://localhost:8001` |
+| API docs | `http://localhost:8001/docs` |
 
-### 🔧 Manual Setup
+For manual installation and environment variables, read [docs/SETUP.md](docs/SETUP.md) and [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
-See the full guide → [docs/SETUP.md](docs/SETUP.md)
+## Project layout
 
-## 🎯 How to Use
-
-```
-1. 🌐  Open   →  flexifile.vercel.app
-2. 🎯  Pick   →  your target format
-3. 📤  Upload →  drag & drop or click to browse
-4. ⚙️  Wait   →  FlexiFile processes your file
-5. 📥  Done   →  download the converted file instantly
-```
-
-## 📁 Project Structure
-
-```
-flexifile/
-├── backend/              # FastAPI app & conversion logic
-├── frontend/             # React + Tailwind CSS frontend
-├── docs/
-│   ├── FORMATS.md        # All supported formats & paths
-│   └── SETUP.md          # Installation & configuration
-├── docker-compose.yml    # Container orchestration
-└── render.yaml           # Render deployment config
+```text
+FlexiFile/
+├── backend/              # FastAPI API, conversion engines, worker queue, tests
+├── frontend/             # React + Tailwind CSS client
+├── docs/                 # Setup, supported formats, configuration, and SEO notes
+├── docker-compose.yml    # Local multi-container stack
+├── render.yaml           # Render deployment manifest
+└── LICENCE               # MIT license
 ```
 
-## 📚 Documentation
+## Documentation and community
 
-| Doc | Description |
-|-----|-------------|
-| [📋 `FORMATS.md`](docs/FORMATS.md) | All 73 formats, 163 conversion paths, and library references |
-| [🛠️ `SETUP.md`](docs/SETUP.md) | Docker setup, manual install, and EmailJS configuration |
-| [📖 `CITATION.md`](CITATION.md) | How to cite FlexiFile (APA, BibTeX, IEEE, Chicago) |
+- [docs/FORMATS.md](docs/FORMATS.md): Full matrix of 73 formats, 163 paths, and underlying libraries.
+- [docs/SETUP.md](docs/SETUP.md): Docker and manual setup for Windows, macOS, and Linux.
+- [docs/CONFIGURATION.md](docs/CONFIGURATION.md): Environment variables and runtime settings.
+- [CONTRIBUTING.md](CONTRIBUTING.md): Branch workflow, local checks, and pull request guidelines.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): Expected behavior for contributors and maintainers.
+- [SECURITY.md](SECURITY.md): File handling model and how to report vulnerabilities.
+- [CITATION.md](CITATION.md): Citation formats (APA, BibTeX, IEEE, Chicago).
 
-## 👨‍💻 Author
+## Author
 
-<p align="center">
-  <a href="https://github.com/ThangHoang54">
-    <img src="https://img.shields.io/badge/GitHub-ThangHoang54-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-  </a>
-  &nbsp;
-  <a href="https://www.linkedin.com/in/thanghoangm54">
-    <img src="https://img.shields.io/badge/LinkedIn-Hoang%20Minh%20Thang-0077b5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
-</p>
+Built by [Hoang Minh Thang](https://github.com/ThangHoang54) ([LinkedIn](https://www.linkedin.com/in/thanghoangm54)).
 
-## 📄 License
+## License
 
-Distributed under the [MIT License](LICENCE). Free to use, modify, and distribute.
-
----
-
-<p align="center">
-  <sub>Built with ❤️ using 100% free, open-source tools · No paid APIs · No watermarks</sub>
-</p>
+MIT License. See [LICENCE](LICENCE).

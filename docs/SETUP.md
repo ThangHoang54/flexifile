@@ -1,18 +1,17 @@
-# 🛠️ Setup Guide
+# Setup Guide
 
-<p>
-  <img src="https://img.shields.io/badge/Node.js-≥18-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js ≥18"/>
-  <img src="https://img.shields.io/badge/Python-≥3.10-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python ≥3.10"/>
-  <img src="https://img.shields.io/badge/Docker-supported-2496ed?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-</p>
+This guide covers running FlexiFile locally with Docker Compose or as separate backend and frontend processes.
 
-## 📋 Prerequisites
+## Prerequisites
 
-- Python 3.10
-- Node.js 18+
-- Docket + Docker Compose
+- **Docker setup:** Docker and Docker Compose.
+- **Manual setup:**
+  - Python 3.12+ (matches `backend/.python-version`)
+  - Node.js 24+ (matches `frontend/package.json`)
+  - Redis (optional for standalone API testing; required for background worker queue mode)
+  - System tools for media/document conversions: `ffmpeg` and `pandoc` on your `PATH`
 
-## 🐳 Option A — Docker (Recommended)
+## Option A: Docker (recommended)
 
 ```bash
 git clone https://github.com/ThangHoang54/FlexiFile.git
@@ -20,68 +19,106 @@ cd FlexiFile
 docker compose up --build
 ```
 
-## 🔧 Option B — Manual Setup
+Default local URLs:
+- Web app: `http://localhost:3000`
+- Backend API: `http://localhost:8001`
+- OpenAPI docs: `http://localhost:8001/docs`
 
-### 1️⃣ Clone the Repository
+## Option B: Manual setup
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/ThangHoang54/FlexiFile.git
 cd FlexiFile
 ```
 
-### 2️⃣ Backend Setup (FastAPI)
+### 2. Backend (FastAPI)
 
-Navigate to the backend directory and install dependencies:
+Create a virtual environment and install dependencies:
+
+**Windows (PowerShell):**
+```powershell
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+playwright install
+```
+
+**macOS / Linux:**
 ```bash
 cd backend
-python -m venv venv (`macOS`: python3 -m venv venv) # Create and activate a virtual environment
-.\venv\Scripts\Activate.ps1 (`macOS`: source venv/bin/activate)
-pip install -r .\requirements.txt (`macOS`: pip install -r requirements.txt)  # Install Python dependencies
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
 playwright install
-deactivate # Close virtual environment
 ```
 
-Create a `.env` file inside `backend/` and populate with the following:
-```text
-ALLOWED_ORIGINS=http://localhost:3000
-GUNICORN_MAX_REQUESTS=200
+Copy `backend/.env.example` to `backend/.env` and adjust values as needed. Minimal local configuration:
 
-EMAILJS_SERVICE_ID=your_emailjs_service_id
-EMAILJS_TEMPLATE_ID=your_emailjs_template_id
-EMAILJS_PUBLIC_KEY=your_emailjs_public_key
-EMAILJS_PRIVATE_KEY=your_private_key_here
+```env
+APP_ENV=development
+HOST=0.0.0.0
+PORT=8001
+ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
 
-GROQ_API_KEY=your_groq_key
+STORAGE_BACKEND=local
+STORAGE_ROOT=storage
+MAX_FILE_SIZE_MB=100
+FILE_TTL_MINUTES=30
+CONVERSION_TIMEOUT_SECONDS=120
+
+REDIS_URL=redis://localhost:6379/0
+
+# Optional integrations (disabled by default)
+EMAILJS_ENABLED=false
+GROQ_ENABLED=false
 ```
 
-Start the backend development server:
+Start the API server:
+
 ```bash
-python .\main.py
+python main.py
 ```
 
-> The server runs on `http://localhost:8001` by default.
-> API documentation is available at `http://localhost:8001/docs` once the server is running.
+The API listens on `http://localhost:8001` and serves interactive docs at `http://localhost:8001/docs`.
 
-### 3️⃣ Frontend Setup (React + Tailwind)
-Open a new terminal and navigate to the frontend directory:
+### 3. Frontend (React + Vite)
+
+Open a second terminal:
+
 ```bash
 cd frontend
 npm install
+```
+
+Copy `frontend/.env.example` to `frontend/.env` with public build-time values only:
+
+```env
+VITE_BACKEND_BASEURL=
+VITE_BACKEND_LOCAL_BASEURL=http://localhost:8001/api
+VITE_CLOUDINARY_BASE=
+```
+
+Never put private secrets in `VITE_*` variables. Vite inlines them into the public JavaScript bundle.
+
+Start the dev server:
+
+```bash
 npm run dev
 ```
 
-Create a `.env` file inside `frontend/` (or copy `frontend/.env.example`) with public build-time values only:
-```text
-VITE_CLOUDINARY_BASE=https://res.cloudinary.com/sample/image/upload/
+Make sure the frontend origin (`http://localhost:3000` or `http://localhost:5173`) is listed in `ALLOWED_ORIGINS` in `backend/.env` to avoid CORS errors.
 
-VITE_BACKEND_BASEURL=
-VITE_BACKEND_LOCAL_BASEURL=http://localhost:8001/api
-```
+## Verifying the setup
 
-> Never put private API secrets in `VITE_*` variables — they are bundled into the public frontend JavaScript.
-> The frontend runs on `http://localhost:3000`.
-> Ensure this origin is included in `ALLOWED_ORIGINS` in the backend `.env` file to prevent CORS issues.
+1. Open `http://localhost:8001/docs` to confirm the backend responds.
+2. Open the frontend URL printed by Vite and run a sample conversion (for example, PNG to WebP or CSV to JSON).
+3. Run `npm run lint` and `npm run build` inside `frontend/`, or `pytest` inside `backend/`, to verify your environment.
 
-<p align="center">
-  <sub>← <a href="../README.md">Back to README</a> · <a href="FORMATS.md">📋 View Supported Formats</a></sub>
-</p>
+For full environment variable reference, see [CONFIGURATION.md](CONFIGURATION.md).
+
+---
+
+[Back to README](../README.md) · [Supported Formats](FORMATS.md)
