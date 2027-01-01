@@ -1,49 +1,48 @@
 from __future__ import annotations
 
-from pathlib import Path
-from typing import Any
-
 from app.queue.base import JobQueue
-from app.schemas.conversion import ConversionStatus
+from app.schemas.contracts import (
+    ConversionResult,
+    JobMetadata,
+    JobStatus,
+    WorkerTaskPayload,
+    utc_now,
+)
 from app.worker import ConversionWorker, get_worker
 
 
 class InProcessJobQueue(JobQueue):
-    """Default in-process queue adapter delegating execution to ConversionWorker.
-
-    Preserves existing conversion behavior until Redis-backed workers are enabled.
-    """
+    """Default in-process queue adapter exchanging WorkerTaskPayload / ConversionResult."""
 
     def __init__(self, worker: ConversionWorker | None = None) -> None:
         self._worker = worker or get_worker()
-        self._statuses: dict[str, ConversionStatus] = {}
+        self._jobs: dict[str, JobMetadata] = {}
 
-    async def enqueue(
-        self,
-        *,
-        job_id: str,
-        input_path: Path,
-        target_format: str,
-        category: str,
-    ) -> dict[str, Any]:
-        self._statuses[job_id] = ConversionStatus.processing
-        try:
-            await self._worker.execute(
-                job_id=job_id,
-                input_path=input_path,
-                target_format=target_format,
-                category=category,
-            )
-            self._statuses[job_id] = ConversionStatus.completed
-            return {
-                "job_id": job_id,
-                "status": ConversionStatus.completed.value,
-                "download_url": f"/download/{job_id}",
-            }
-        except Exception:
-            self._statuses[job_id] = ConversionStatus.failed
-            raise
+    async def enqueue(self, payload: WorkerTaskPayload) -> ConversionResult:
+        now = utc_now()
+        metadata = JobMetadata(
+            job_id=payload.job_id,
+            status=JobStatus.processing,
+            category=payload.category,
+            source_format=payload.source_format,
+            target_format=payload.target_format,
+            original_filename=payload.original_filename,
+            input_storage_key=payload.input_storage_key,
+            created_at=now,
+            updated_at=now,
+            started_at=now,
+        )
+        self._jobs[payload.job_id] = metadata
 
-    async def get_status(self, job_id: str) -> str | None:
-        status = self._statuses.get(job_id)
-        return status.value if status else None
+        result = await self._worker.execute(payload)
+
+        metadata.status = result.status
+        metadata.output_storage_key = result.output_storage_key
+        metadata.completed_at = result.completed_at
+        metadata.updated_at = utc_now()
+        metadata.error = result.error
+        self._jobs[payload.job_id] = metadata
+        return result
+
+    async def get_metadata(self, job_id: str) -> JobMetadata | None:
+        return self._jobs.get(job_id)

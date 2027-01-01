@@ -1,24 +1,17 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from pathlib import Path
-from typing import Any
+
+from app.schemas.contracts import ConversionResult, JobMetadata, WorkerTaskPayload
 
 
 class JobQueue(ABC):
-    """Dedicated queue boundary for submitting and querying conversion jobs."""
+    """Dedicated queue boundary exchanging standardized contracts between API and worker."""
 
     @abstractmethod
-    async def enqueue(
-        self,
-        *,
-        job_id: str,
-        input_path: Path,
-        target_format: str,
-        category: str,
-    ) -> dict[str, Any]:
-        """Submit a conversion job and return its job state summary."""
+    async def enqueue(self, payload: WorkerTaskPayload) -> ConversionResult:
+        """Submit a WorkerTaskPayload and return the resulting ConversionResult."""
 
     @abstractmethod
-    async def get_status(self, job_id: str) -> str | None:
-        """Retrieve the current status for a job_id."""
+    async def get_metadata(self, job_id: str) -> JobMetadata | None:
+        """Retrieve JobMetadata for a job_id, if tracked."""

@@ -1,11 +1,15 @@
 from __future__ import annotations
 
-from enum import Enum
 from typing import Generic, TypeVar
 
 from pydantic import BaseModel, EmailStr, Field
 
+from app.schemas.contracts import ConversionCategory, JobId, JobStatus
+
 T = TypeVar("T")
+
+# Backward-compatible alias
+ConversionStatus = JobStatus
 
 
 class GlobalSuccessResponse(BaseModel, Generic[T]):
@@ -15,40 +19,9 @@ class GlobalSuccessResponse(BaseModel, Generic[T]):
     message: str
 
 
-class ConversionStatus(str, Enum):
-    pending = "pending"
-    processing = "processing"
-    completed = "completed"
-    failed = "failed"
-
-    @classmethod
-    def _missing_(cls, value: object):
-        if isinstance(value, str):
-            for member in cls:
-                if member.value.lower() == value.lower():
-                    return member
-        raise ValueError(f"'{value}' is not a valid {cls.__name__}")
-
-
-class ConversionCategory(str, Enum):
-    document = "document"
-    image = "image"
-    media = "media"
-    archive = "archive"
-    data = "data"
-
-    @classmethod
-    def _missing_(cls, value: object):
-        if isinstance(value, str):
-            for member in cls:
-                if member.value.lower() == value.lower():
-                    return member
-        raise ValueError(f"'{value}' is not a valid {cls.__name__}")
-
-
 class ConversionResponse(BaseModel):
-    job_id: str = Field(..., description="Unique job identifier")
-    status: ConversionStatus
+    job_id: JobId = Field(..., description="Unique UUID job identifier")
+    status: JobStatus
     download_url: str
 
 
