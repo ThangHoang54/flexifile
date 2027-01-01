@@ -61,13 +61,13 @@ const Navigation = () => {
                         className="flex items-center gap-2.5 no-underline shrink-0 group"
                         onClick={closeMobileMenu}
                     >
-                        <div className="w-8 h-8 bg-white border border-line rounded-lg flex items-center justify-center p-1 shadow-2xs transition-transform duration-150 group-hover:scale-105">
+                        <div className="w-8 h-8 flex items-center justify-center transition-transform duration-150 group-hover:scale-105">
                             <img
                                 src="/FlexiFile-Logo.png"
                                 className="w-full h-full object-contain select-none pointer-events-none"
                                 alt=""
-                                width="24"
-                                height="24"
+                                width="32"
+                                height="32"
                             />
                         </div>
                         <span className="font-display text-base font-bold text-ink tracking-tight">

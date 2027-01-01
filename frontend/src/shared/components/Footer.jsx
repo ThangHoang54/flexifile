@@ -79,7 +79,7 @@ function Footer() {
                     {/* Left Column (6 cols): Brand & Release Updates */}
                     <div className="lg:col-span-6 space-y-5">
                         <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-white border border-chassis-line flex items-center justify-center p-1 shrink-0">
+                            <div className="w-8 h-8 flex items-center justify-center shrink-0">
                                 <img
                                     src="/FlexiFile-Logo.png"
                                     alt=""
