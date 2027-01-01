@@ -13,16 +13,14 @@ import UniversalDropOverlay from './shared/components/UniversalDropOverlay';
 import SupportToast from './shared/components/SupportToast';
 import SupportModal from './shared/components/SupportModal';
 
+import NotFoundPage from './shared/components/NotFoundPage';
 import { HomePage } from './features/home';
+import { ConvertPage, ConversionLandingPage, CategoryHubPage } from './features/convert';
 
 // Chat is non-critical: load it after the first paint
 const ChatWidget = lazy(() => import('./features/chat').then(m => ({ default: m.ChatWidget })));
 
 // Lazy load feature modules via their public index.js gateways
-const NotFoundPage = lazy(() => import('./shared/components/NotFoundPage'));
-const ConvertPage = lazy(() => import('./features/convert').then(m => ({ default: m.ConvertPage })));
-const ConversionLandingPage = lazy(() => import('./features/convert').then(m => ({ default: m.ConversionLandingPage })));
-const CategoryHubPage = lazy(() => import('./features/convert').then(m => ({ default: m.CategoryHubPage })));
 const HelpPage = lazy(() => import('./features/help').then(m => ({ default: m.HelpPage })));
 
 // Discover Pages

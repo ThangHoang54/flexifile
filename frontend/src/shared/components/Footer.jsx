@@ -81,7 +81,7 @@ function Footer() {
                         <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-lg bg-white border border-chassis-line flex items-center justify-center p-1 shrink-0">
                                 <img
-                                    src="/FlexiFile-Logo.png"
+                                    src="/FlexiFile-Logo.webp"
                                     alt=""
                                     className="w-full h-full object-contain select-none pointer-events-none"
                                     aria-hidden="true"
