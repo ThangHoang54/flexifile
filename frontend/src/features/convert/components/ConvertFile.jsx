@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
     Upload,
@@ -56,9 +56,16 @@ const ConvertFile = ({
     const location = useLocation();
     const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
+    const [presetCleared, setPresetCleared] = useState(false);
 
-    const presetFrom = (searchParams.get('from') || initialFrom || '').toLowerCase().replace(/^\./, '');
-    const presetTo = (searchParams.get('to') || initialTo || '').toLowerCase().replace(/^\./, '');
+    useEffect(() => {
+        setPresetCleared(false);
+    }, [initialFrom, initialTo]);
+
+    const queryFrom = (searchParams.get('from') || '').toLowerCase().replace(/^\./, '');
+    const queryTo = (searchParams.get('to') || '').toLowerCase().replace(/^\./, '');
+    const presetFrom = queryFrom || (presetCleared ? '' : (initialFrom || '').toLowerCase().replace(/^\./, ''));
+    const presetTo = queryTo || (presetCleared ? '' : (initialTo || '').toLowerCase().replace(/^\./, ''));
 
     const {
         file,
@@ -97,7 +104,7 @@ const ConvertFile = ({
         handleSubmit,
         handleDownloadClick,
         MAX_FILE_SIZE_MB
-    } = useConversionJob();
+    } = useConversionJob({ defaultTarget: presetTo });
 
     // Accept single or multiple files dropped on Hero Workbench or Universal Drop overlay
     useEffect(() => {
@@ -135,7 +142,10 @@ const ConvertFile = ({
     }, [presetTo, availableOptions, setMode]);
 
     const clearPreset = () => {
-        setSearchParams({}, { replace: true });
+        setPresetCleared(true);
+        if (searchParams.toString()) {
+            setSearchParams({}, { replace: true });
+        }
     };
 
     const fileExt = file ? getFileExtension(file.name) : '';

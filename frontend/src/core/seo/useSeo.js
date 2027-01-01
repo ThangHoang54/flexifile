@@ -1,7 +1,50 @@
 import { useEffect } from 'react';
-import { buildCanonicalUrl, DEFAULT_OG_IMAGE, SITE_NAME } from './siteConfig';
+import { buildCanonicalUrl, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from './siteConfig';
 
+const BASE_JSONLD_ID = 'flexifile-base-jsonld';
 const DYNAMIC_JSONLD_ID = 'flexifile-route-jsonld';
+
+function syncBaseJsonLd() {
+  const baseUrl = `${SITE_URL}/`;
+  const payload = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: SITE_NAME,
+        url: baseUrl,
+        description:
+          'Free, open-source online file converter supporting 73 formats across documents, images, audio, video, archives, and structured data.',
+      },
+      {
+        '@type': 'Organization',
+        name: SITE_NAME,
+        url: baseUrl,
+        logo: DEFAULT_OG_IMAGE,
+        sameAs: ['https://github.com/ThangHoang54/flexifile'],
+      },
+      {
+        '@type': 'SoftwareApplication',
+        name: SITE_NAME,
+        url: baseUrl,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Web',
+        isAccessibleForFree: true,
+        description:
+          'An open-source online file conversion application supporting documents, images, audio, video, archives, and structured data.',
+      },
+    ],
+  };
+
+  let script = document.getElementById(BASE_JSONLD_ID);
+  if (!script) {
+    script = document.createElement('script');
+    script.id = BASE_JSONLD_ID;
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+  script.textContent = JSON.stringify(payload);
+}
 
 function upsertMeta(selector, attributes) {
   let tag = document.head.querySelector(selector);
@@ -80,6 +123,7 @@ export function useSeo({
   extraGraph = [],
 }) {
   useEffect(() => {
+    syncBaseJsonLd();
     const canonical = buildCanonicalUrl(pathname);
 
     if (title) {

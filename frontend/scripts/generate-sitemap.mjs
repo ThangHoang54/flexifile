@@ -1,15 +1,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadEnv } from 'vite';
 import { getIndexableSitemapEntries } from '../src/core/seo/seoRoutes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const frontendRoot = path.resolve(__dirname, '..');
 
-const rawSiteUrl = (process.env.VITE_SITE_URL || 'https://flexifile.vercel.app').trim();
+const mode = process.env.MODE || process.env.NODE_ENV || 'production';
+const env = loadEnv(mode, frontendRoot, 'VITE_');
+const rawSiteUrl = (
+  process.env.VITE_SITE_URL ||
+  env.VITE_SITE_URL ||
+  'https://flexifile.vercel.app'
+).trim();
 const siteUrl = rawSiteUrl.replace(/\/+$/, '');
-const today = new Date().toISOString().split('T')[0];
 
 function escapeXml(value) {
   return String(value)
@@ -28,7 +34,6 @@ const urlNodes = entries
     return [
       '  <url>',
       `    <loc>${escapeXml(loc)}</loc>`,
-      `    <lastmod>${today}</lastmod>`,
       `    <changefreq>${entry.changefreq}</changefreq>`,
       `    <priority>${entry.priority}</priority>`,
       '  </url>',

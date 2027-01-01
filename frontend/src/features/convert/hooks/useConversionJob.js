@@ -53,22 +53,34 @@ const getCategoryByExtension = (ext) => {
     return 'data';
 };
 
-const createQueueEntry = (file) => {
+const createQueueEntry = (file, defaultTarget = '') => {
     const ext = getFileExtension(file.name);
     const options = conversionOptions[ext] || [];
+    let initialMode = options[0]?.value || '';
+    if (defaultTarget && options.length > 0) {
+        const normalizedTarget = defaultTarget.toLowerCase().replace(/^\./, '');
+        const targetAlias = normalizedTarget === 'md' ? 'markdown' : normalizedTarget;
+        const matched = options.find((opt) => {
+            const out = (opt.value.split('-to-')[1] || '').toLowerCase();
+            return out === normalizedTarget || out === targetAlias;
+        });
+        if (matched) {
+            initialMode = matched.value;
+        }
+    }
     return {
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         file,
         ext,
         options,
-        mode: options[0]?.value || '',
+        mode: initialMode,
         status: 'IDLE',
         result: null,
         error: null
     };
 };
 
-export const useConversionJob = () => {
+export const useConversionJob = ({ defaultTarget = '' } = {}) => {
     const [file, setFile] = useState(null);
     const [mode, setMode] = useState(null);
     const [jobStatus, setJobStatus] = useState('IDLE');
@@ -271,7 +283,7 @@ export const useConversionJob = () => {
         incoming.forEach((f) => {
             const check = validateSingleFile(f);
             if (check.ok) {
-                validEntries.push(createQueueEntry(f));
+                validEntries.push(createQueueEntry(f, defaultTarget));
             } else {
                 skippedCount += 1;
             }
@@ -290,7 +302,7 @@ export const useConversionJob = () => {
         }
 
         setQueue((prev) => {
-            const seed = prev.length > 0 ? prev : file ? [createQueueEntry(file)] : [];
+            const seed = prev.length > 0 ? prev : file ? [createQueueEntry(file, defaultTarget)] : [];
             return [...seed, ...validEntries];
         });
 

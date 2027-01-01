@@ -23,5 +23,11 @@ export const getFileExtension = (filename) => {
         }
     }
 
-    return extension;
+    const EXTENSION_ALIASES = {
+        jpeg: 'jpg',
+        tif: 'tiff',
+        htm: 'html',
+    };
+
+    return EXTENSION_ALIASES[extension] || extension;
 };

@@ -18,9 +18,10 @@ const NOT_FOUND_SEO = {
 
 function resolveRouteSeo(pathname) {
   const normalized = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  const lowered = normalized.toLowerCase();
 
-  if (STATIC_ROUTES_SEO[normalized]) {
-    const entry = STATIC_ROUTES_SEO[normalized];
+  if (STATIC_ROUTES_SEO[lowered]) {
+    const entry = STATIC_ROUTES_SEO[lowered];
     return {
       title: entry.title,
       description: entry.description,
@@ -32,8 +33,8 @@ function resolveRouteSeo(pathname) {
     };
   }
 
-  if (normalized.startsWith('/convert/')) {
-    const slug = normalized.slice('/convert/'.length);
+  if (lowered.startsWith('/convert/')) {
+    const slug = lowered.slice('/convert/'.length);
     const page = CONVERSION_PAGE_BY_SLUG[slug];
     if (page) {
       return {
@@ -61,8 +62,8 @@ function resolveRouteSeo(pathname) {
     }
   }
 
-  if (normalized.startsWith('/converters/')) {
-    const slug = normalized.slice('/converters/'.length);
+  if (lowered.startsWith('/converters/')) {
+    const slug = lowered.slice('/converters/'.length);
     const hub = CATEGORY_HUB_BY_SLUG[slug];
     if (hub) {
       return {

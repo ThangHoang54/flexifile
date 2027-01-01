@@ -10,7 +10,8 @@ This document covers FlexiFile's technical SEO implementation, automated sitemap
 - **`frontend/public/sitemap.xml`**: Generated automatically before every production build (`prebuild` -> `npm run generate:sitemap`) from `frontend/src/core/seo/seoRoutes.js`. Contains only valid, public, indexable URLs.
 - **Canonical URLs & Meta Tags**: Managed per route by `frontend/src/core/seo/RouteSeo.jsx` and `frontend/src/core/seo/useSeo.js`. Every public page sets a unique `<title>`, `<meta name="description">`, `<link rel="canonical">`, Open Graph (`og:*`), and Twitter Card (`twitter:*`) tags.
 - **Noindex Protection**: Unknown routes and unsupported `/convert/:slug` or `/converters/:category` slugs render `NotFoundPage` with `<meta name="robots" content="noindex, nofollow" />` so thin or invalid URLs are never indexed.
-- **HTTPS & Static Caching (`frontend/vercel.json`)**:
+- **HTTPS, Canonical Redirects & Static Caching (`frontend/vercel.json`)**:
+  - Vercel automatically enforces `HTTP -> HTTPS` permanent redirects at the edge and handles non-canonical host redirects (e.g., `www` or secondary custom domains -> primary canonical domain) when configured under **Vercel Project Settings → Domains**.
   - Enforces HSTS (`Strict-Transport-Security`), `X-Content-Type-Options: nosniff`, and `Referrer-Policy`.
   - Sets `Cache-Control: public, max-age=31536000, immutable` on `/assets/*` and `max-age=3600` on `/robots.txt` and `/sitemap.xml`.
   - Excludes `/robots.txt`, `/sitemap.xml`, and `/assets/*` from the SPA `/index.html` rewrite.

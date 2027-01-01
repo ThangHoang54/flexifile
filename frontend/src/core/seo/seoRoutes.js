@@ -635,12 +635,14 @@ export const CATEGORY_HUB_PAGES = [
   },
 ];
 
-export const CONVERSION_PAGE_BY_SLUG = Object.fromEntries(
-  CONVERSION_LANDING_PAGES.map((page) => [page.slug, page])
+export const CONVERSION_PAGE_BY_SLUG = Object.assign(
+  Object.create(null),
+  Object.fromEntries(CONVERSION_LANDING_PAGES.map((page) => [page.slug, page]))
 );
 
-export const CATEGORY_HUB_BY_SLUG = Object.fromEntries(
-  CATEGORY_HUB_PAGES.map((hub) => [hub.slug, hub])
+export const CATEGORY_HUB_BY_SLUG = Object.assign(
+  Object.create(null),
+  Object.fromEntries(CATEGORY_HUB_PAGES.map((hub) => [hub.slug, hub]))
 );
 
 export function getIndexableSitemapEntries() {
