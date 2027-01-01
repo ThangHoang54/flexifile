@@ -1,6 +1,19 @@
 from .chat import ChatRequest, Message
-from .conversion import (
+from .contracts import (
+    ALLOWED_STATUS_TRANSITIONS,
     ConversionCategory,
+    ConversionRequest,
+    ConversionResult,
+    ErrorResponse,
+    JobCreateResponse,
+    JobId,
+    JobMetadata,
+    JobStatus,
+    WorkerTaskPayload,
+    generate_job_id,
+    validate_job_id,
+)
+from .conversion import (
     ConversionResponse,
     ConversionStatus,
     FormatPath,
@@ -11,14 +24,25 @@ from .conversion import (
 )
 
 __all__ = [
+    "ALLOWED_STATUS_TRANSITIONS",
     "ChatRequest",
     "Message",
     "ConversionCategory",
+    "ConversionRequest",
     "ConversionResponse",
+    "ConversionResult",
     "ConversionStatus",
+    "ErrorResponse",
     "FormatPath",
     "GlobalSuccessResponse",
+    "JobCreateResponse",
+    "JobId",
+    "JobMetadata",
+    "JobStatus",
     "StatsResponse",
     "SubscribeRequest",
     "SupportedFormatsResponse",
+    "WorkerTaskPayload",
+    "generate_job_id",
+    "validate_job_id",
 ]

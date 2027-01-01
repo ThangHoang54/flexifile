@@ -1,18 +1,26 @@
 from __future__ import annotations
 
-import uuid
 from pathlib import Path
 from typing import Any
 
 from app.converters import ConverterAdapter, converter_adapter
+from app.core.config import settings
 from app.core.exceptions import ConversionError, UnsupportedFormatError
+from app.infrastructure.utils.file_utils import get_extension, normalize_extension
 from app.queue import JobQueue, get_job_queue
+from app.schemas.contracts import (
+    ConversionCategory,
+    ConversionRequest,
+    JobStatus,
+    WorkerTaskPayload,
+    generate_job_id,
+)
 from app.services import stats_service
 from app.storage import LocalFileStorage, StorageInterface, get_storage
 
 
 class ConversionService:
-    """Application-level business logic coordinating storage, queue, and conversion discovery."""
+    """Application-level business logic coordinating storage, queue, and shared contracts."""
 
     def __init__(
         self,
@@ -33,21 +41,60 @@ class ConversionService:
         target_format: str,
         category: str,
     ) -> dict[str, Any]:
-        job_id = str(uuid.uuid4())
+        job_id = generate_job_id()
+        original_filename = getattr(file, "filename", None) or "upload"
+        source_format = normalize_extension(get_extension(original_filename))
+        normalized_target = normalize_extension(target_format)
+
+        if not source_format or not normalized_target:
+            raise UnsupportedFormatError(message="Missing source or target format.")
+
+        request_contract = ConversionRequest(
+            category=ConversionCategory(category),
+            source_format=source_format,
+            target_format=normalized_target,
+            original_filename=original_filename,
+        )
+
+        # Validate conversion pair before persisting or enqueueing
+        self._converter.validate_conversion(
+            request_contract.source_format,
+            request_contract.target_format,
+            request_contract.category.value,
+        )
+
         try:
             source_path = await self._storage.save_upload(upload_file=file, job_id=job_id)
-            result = await self._queue.enqueue(
+            payload = WorkerTaskPayload(
                 job_id=job_id,
-                input_path=source_path,
-                target_format=target_format,
-                category=category,
+                category=request_contract.category,
+                source_format=request_contract.source_format,
+                target_format=request_contract.target_format,
+                input_storage_key=str(source_path),
+                original_filename=request_contract.original_filename,
+                timeout_seconds=settings.CONVERSION_TIMEOUT_SECONDS,
+                options=request_contract.options,
             )
+            result = await self._queue.enqueue(payload)
+            if result.status == JobStatus.failed:
+                await stats_service.increment_failure(category)
+                err = result.error
+                if err and err.error == "UNSUPPORTED_FORMAT":
+                    raise UnsupportedFormatError(message=err.message, cause=err.cause)
+                raise ConversionError(
+                    message=err.message if err else f"Failed to process {category}",
+                    cause=err.cause if err else None,
+                )
+
             await stats_service.increment_success(category)
-            return result
+            return {
+                "job_id": result.job_id,
+                "status": result.status.value,
+                "download_url": f"/download/{result.job_id}",
+            }
         except UnsupportedFormatError:
             raise
         except ConversionError:
-            await stats_service.increment_failure(category)
             raise
         except Exception as exc:
             await stats_service.increment_failure(category)

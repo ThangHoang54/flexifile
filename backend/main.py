@@ -20,6 +20,7 @@ from app.api.routes import (
     stats,
     subscribe,
 )
+from app.schemas.contracts import ErrorResponse
 from app.schemas.conversion import GlobalSuccessResponse
 configure_logging()
 app = FastAPI(title=settings.APP_NAME, version=settings.APP_VERSION, lifespan=lifespan)
@@ -52,17 +53,12 @@ async def app_exception_handler(request: Request, exc: BaseAppException):
     }
     status_code = status_mapping.get(exc.error_code, 400)
 
-    # Build the exact shape required by API.md
-    error_payload = {
-        "error": exc.error_code,
-        "message": exc.message,
-    }
-    
-    # Only include optional fields if they exist
-    if exc.cause:
-        error_payload["cause"] = exc.cause
-    if exc.valid_example:
-        error_payload["valid_example"] = exc.valid_example
+    error_payload = ErrorResponse(
+        error=exc.error_code,
+        message=exc.message,
+        cause=exc.cause,
+        valid_example=exc.valid_example,
+    ).model_dump(exclude_none=True, mode="json")
 
     return JSONResponse(status_code=status_code, content=error_payload)
 
