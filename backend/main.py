@@ -44,8 +44,11 @@ async def app_exception_handler(request: Request, exc: BaseAppException):
     status_mapping = {
         "UNSUPPORTED_FORMAT": 422,
         "PAYLOAD_TOO_LARGE": 413,
+        "NOT_FOUND": 404,
         "CONVERSION_FAILED": 500,
-        "STORAGE_ERROR": 500
+        "STORAGE_ERROR": 500,
+        "SERVICE_UNAVAILABLE": 503,
+        "TIMEOUT": 504,
     }
     status_code = status_mapping.get(exc.error_code, 400)
 
