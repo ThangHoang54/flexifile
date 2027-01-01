@@ -63,7 +63,7 @@ const Navigation = () => {
                     >
                         <div className="w-8 h-8 bg-white border border-line rounded-lg flex items-center justify-center p-1 shadow-2xs transition-transform duration-150 group-hover:scale-105">
                             <img
-                                src="/FlexiFile-Logo.png"
+                                src="/FlexiFile-Logo.webp"
                                 className="w-full h-full object-contain select-none pointer-events-none"
                                 alt=""
                                 width="24"
