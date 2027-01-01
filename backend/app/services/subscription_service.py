@@ -5,7 +5,7 @@ import logging
 import httpx
 
 from app.core.config import settings
-from app.core.exceptions import BaseAppException
+from app.core.exceptions import BaseAppException, ServiceUnavailableError
 
 log = logging.getLogger(__name__)
 
@@ -14,6 +14,12 @@ EMAILJS_API_URL = "https://api.emailjs.com/api/v1.0/email/send"
 
 async def subscribe_email(email: str) -> dict[str, str]:
     """Dispatch welcome/subscription email via EmailJS REST API."""
+    if not settings.emailjs_configured:
+        raise ServiceUnavailableError(
+            message="Email subscription service is disabled or not configured.",
+            cause="EmailJS credentials are not configured.",
+        )
+
     payload = {
         "service_id": settings.EMAILJS_SERVICE_ID,
         "template_id": settings.EMAILJS_TEMPLATE_ID,
@@ -37,9 +43,9 @@ async def subscribe_email(email: str) -> dict[str, str]:
             )
     except httpx.RequestError as exc:
         log.error("Network error while connecting to EmailJS: %s", exc)
-        raise BaseAppException(
-            error_code="STORAGE_ERROR",
-            message="Service unavailable. Could not connect to the email server. Please check your internet connection.",
+        raise ServiceUnavailableError(
+            message="Service unavailable. Could not connect to the email server.",
+            cause=str(exc),
         ) from exc
 
     return {"email": email}
