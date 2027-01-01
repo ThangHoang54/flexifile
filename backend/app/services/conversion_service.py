@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from pathlib import Path
-from typing import Any
+import asyncio
+from typing import Any, BinaryIO
 
 from app.converters import ConverterAdapter, converter_adapter
 from app.core.config import settings
@@ -16,19 +16,19 @@ from app.schemas.contracts import (
     generate_job_id,
 )
 from app.services import stats_service
-from app.storage import LocalFileStorage, StorageInterface, get_storage
+from app.storage import StorageService, StoredFileMetadata, get_storage_service
 
 
 class ConversionService:
-    """Application-level business logic coordinating storage, queue, and shared contracts."""
+    """Application-level business logic coordinating StorageService, JobQueue, and contracts."""
 
     def __init__(
         self,
-        storage: StorageInterface | None = None,
+        storage: StorageService | None = None,
         queue: JobQueue | None = None,
         converter: ConverterAdapter | None = None,
     ) -> None:
-        self._storage = storage or get_storage()
+        self._storage = storage or get_storage_service()
         self._queue = queue or get_job_queue()
         self._converter = converter or converter_adapter
 
@@ -56,21 +56,26 @@ class ConversionService:
             original_filename=original_filename,
         )
 
-        # Validate conversion pair before persisting or enqueueing
         self._converter.validate_conversion(
             request_contract.source_format,
             request_contract.target_format,
             request_contract.category.value,
         )
 
+        max_bytes = settings.MAX_FILE_SIZE_MB * 1024 * 1024
+        stored_input: StoredFileMetadata | None = None
         try:
-            source_path = await self._storage.save_upload(upload_file=file, job_id=job_id)
+            stored_input = await self._storage.save_upload_stream(
+                file,
+                namespace="uploads",
+                max_bytes=max_bytes,
+            )
             payload = WorkerTaskPayload(
                 job_id=job_id,
                 category=request_contract.category,
                 source_format=request_contract.source_format,
                 target_format=request_contract.target_format,
-                input_storage_key=str(source_path),
+                input_storage_key=stored_input.storage_key,
                 original_filename=request_contract.original_filename,
                 timeout_seconds=settings.CONVERSION_TIMEOUT_SECONDS,
                 options=request_contract.options,
@@ -78,6 +83,7 @@ class ConversionService:
             result = await self._queue.enqueue(payload)
             if result.status == JobStatus.failed:
                 await stats_service.increment_failure(category)
+                self._storage.delete(stored_input.storage_key)
                 err = result.error
                 if err and err.error == "UNSUPPORTED_FORMAT":
                     raise UnsupportedFormatError(message=err.message, cause=err.cause)
@@ -97,17 +103,30 @@ class ConversionService:
         except ConversionError:
             raise
         except Exception as exc:
+            if stored_input is not None:
+                self._storage.delete(stored_input.storage_key)
             await stats_service.increment_failure(category)
             raise ConversionError(f"Failed to process {category}: {exc}") from exc
 
-    def resolve_download_file(self, job_id: str) -> Path | None:
-        return self._storage.find_output_file(job_id)
+    async def open_download(self, job_id: str) -> tuple[BinaryIO, StoredFileMetadata] | None:
+        metadata = await self._queue.get_metadata(job_id)
+        if metadata is None or not metadata.output_storage_key:
+            return None
+        if not self._storage.exists(metadata.output_storage_key):
+            return None
+        file_meta = self._storage.get_metadata(metadata.output_storage_key)
+        stream = self._storage.open(metadata.output_storage_key)
+        return stream, file_meta
 
-    async def purge_job_delayed(self, job_id: str) -> None:
-        if isinstance(self._storage, LocalFileStorage):
-            await self._storage.purge_job_delayed(job_id)
-        else:
-            self._storage.cleanup_job(job_id)
+    async def purge_job_delayed(self, job_id: str, delay_seconds: float = 1.0) -> None:
+        await asyncio.sleep(delay_seconds)
+        metadata = await self._queue.get_metadata(job_id)
+        if metadata is None:
+            return
+        if metadata.input_storage_key:
+            self._storage.delete(metadata.input_storage_key)
+        if metadata.output_storage_key:
+            self._storage.delete(metadata.output_storage_key)
 
 
 _default_conversion_service: ConversionService | None = None

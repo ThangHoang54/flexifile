@@ -1,27 +1,49 @@
-from fastapi import APIRouter, BackgroundTasks, HTTPException
-from fastapi.responses import FileResponse
+from __future__ import annotations
 
-from app.infrastructure.utils.file_utils import get_mime_type
+from typing import Iterator
+
+from fastapi import APIRouter, BackgroundTasks, HTTPException
+from fastapi.responses import StreamingResponse
+
 from app.services import get_conversion_service
 
 router = APIRouter(tags=["Download"])
 
+_STREAM_CHUNK_SIZE = 64 * 1024
+
+
+def _iter_and_close(stream) -> Iterator[bytes]:
+    try:
+        while True:
+            chunk = stream.read(_STREAM_CHUNK_SIZE)
+            if not chunk:
+                break
+            yield chunk
+    finally:
+        stream.close()
+
 
 @router.get("/download/{job_id}")
-async def download_file(job_id: str, background_tasks: BackgroundTasks) -> FileResponse:
+async def download_file(job_id: str, background_tasks: BackgroundTasks) -> StreamingResponse:
     service = get_conversion_service()
-    output_file = service.resolve_download_file(job_id)
+    download = await service.open_download(job_id)
 
-    if output_file is None:
+    if download is None:
         raise HTTPException(
             status_code=404,
             detail="Job output not found or already deleted.",
         )
 
+    stream, file_meta = download
+    filename = file_meta.original_filename or f"{job_id}.bin"
+
     background_tasks.add_task(service.purge_job_delayed, job_id)
 
-    return FileResponse(
-        path=output_file,
-        media_type=get_mime_type(str(output_file)),
-        filename=output_file.name,
+    return StreamingResponse(
+        _iter_and_close(stream),
+        media_type=file_meta.content_type,
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Content-Length": str(file_meta.size_bytes),
+        },
     )
