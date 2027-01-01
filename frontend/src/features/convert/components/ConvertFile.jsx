@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
     Upload,
@@ -46,13 +46,26 @@ const formatSizeDelta = (inputSize, outputSize) => {
     return pct < 0 ? `${pct}%` : `+${pct}%`;
 };
 
-const ConvertFile = () => {
+const ConvertFile = ({
+    initialFrom = '',
+    initialTo = '',
+    heading = null,
+    subtitle = null,
+    embedded = false,
+} = {}) => {
     const location = useLocation();
     const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
+    const [presetCleared, setPresetCleared] = useState(false);
 
-    const presetFrom = (searchParams.get('from') || '').toLowerCase().replace(/^\./, '');
-    const presetTo = (searchParams.get('to') || '').toLowerCase().replace(/^\./, '');
+    useEffect(() => {
+        setPresetCleared(false);
+    }, [initialFrom, initialTo]);
+
+    const queryFrom = (searchParams.get('from') || '').toLowerCase().replace(/^\./, '');
+    const queryTo = (searchParams.get('to') || '').toLowerCase().replace(/^\./, '');
+    const presetFrom = queryFrom || (presetCleared ? '' : (initialFrom || '').toLowerCase().replace(/^\./, ''));
+    const presetTo = queryTo || (presetCleared ? '' : (initialTo || '').toLowerCase().replace(/^\./, ''));
 
     const {
         file,
@@ -91,7 +104,7 @@ const ConvertFile = () => {
         handleSubmit,
         handleDownloadClick,
         MAX_FILE_SIZE_MB
-    } = useConversionJob();
+    } = useConversionJob({ defaultTarget: presetTo });
 
     // Accept single or multiple files dropped on Hero Workbench or Universal Drop overlay
     useEffect(() => {
@@ -129,7 +142,10 @@ const ConvertFile = () => {
     }, [presetTo, availableOptions, setMode]);
 
     const clearPreset = () => {
-        setSearchParams({}, { replace: true });
+        setPresetCleared(true);
+        if (searchParams.toString()) {
+            setSearchParams({}, { replace: true });
+        }
     };
 
     const fileExt = file ? getFileExtension(file.name) : '';
@@ -205,17 +221,19 @@ const ConvertFile = () => {
             ? formatSizeDelta(downloadUrl.inputSize, downloadUrl.outputSize)
             : null;
 
+    const WrapperTag = embedded ? 'section' : 'main';
+
     return (
-        <main className="screen-section bg-paper bg-drafting-grid py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <WrapperTag className="screen-section bg-paper bg-drafting-grid py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
             <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start animate-fade-in">
                 {/* Left Column: Heading, Tactile Step Switches & Dark Privacy Readout */}
                 <div className="lg:col-span-5">
                     <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink tracking-tight leading-[1.06] text-balance mb-3">
-                        Convert your files in seconds
+                        {heading || 'Convert your files in seconds'}
                         <span className="text-accent">.</span>
                     </h1>
                     <p className="text-sm sm:text-base text-muted leading-relaxed text-pretty mb-7">
-                        Drop one file or an entire batch, pick target formats, and download the results. No account or watermarks.
+                        {subtitle || 'Drop one file or an entire batch, pick target formats, and download the results. No account or watermarks.'}
                     </p>
 
                     {/* Unboxed 3-Step Hairline Progress */}
@@ -912,7 +930,7 @@ const ConvertFile = () => {
             </div>
 
             <Toast toast={toast} onDismiss={dismissToast} />
-        </main>
+        </WrapperTag>
     );
 };
 

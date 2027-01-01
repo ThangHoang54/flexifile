@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 
 // Core & Shared
+import RouteSeo from './core/seo/RouteSeo';
 import ScrollToTop from './shared/components/ScrollToTop';
 import PageLoader from './shared/components/PageLoader';
 
@@ -20,6 +21,8 @@ const ChatWidget = lazy(() => import('./features/chat').then(m => ({ default: m.
 // Lazy load feature modules via their public index.js gateways
 const NotFoundPage = lazy(() => import('./shared/components/NotFoundPage'));
 const ConvertPage = lazy(() => import('./features/convert').then(m => ({ default: m.ConvertPage })));
+const ConversionLandingPage = lazy(() => import('./features/convert').then(m => ({ default: m.ConversionLandingPage })));
+const CategoryHubPage = lazy(() => import('./features/convert').then(m => ({ default: m.CategoryHubPage })));
 const HelpPage = lazy(() => import('./features/help').then(m => ({ default: m.HelpPage })));
 
 // Discover Pages
@@ -53,6 +56,7 @@ const App = () => {
 
   return (
     <div className="min-h-screen bg-paper text-ink pt-16 flex flex-col">
+        <RouteSeo />
         <Navigation />
         <UniversalDropOverlay />
         <ScrollToTop /> {/* resets scroll on every route change */}
@@ -64,6 +68,8 @@ const App = () => {
                         <Route path="*" element={<NotFoundPage />} />
                         <Route path="/" element={<HomePage />} />
                         <Route path="/convert" element={<ConvertPage />} />
+                        <Route path="/convert/:slug" element={<ConversionLandingPage />} />
+                        <Route path="/converters/:category" element={<CategoryHubPage />} />
 
                         <Route path="/discover" element={<DiscoverPage />}> {/* Nested Routes*/}
                             <Route index element={<GeneralPage />} /> {/* Default */}
