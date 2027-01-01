@@ -64,6 +64,8 @@ npm run generate:sitemap
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `VITE_SITE_URL` | `https://flexifile.vercel.app` | Public canonical origin used for `<link rel="canonical">`, Open Graph URLs, `robots.txt`, and `sitemap.xml`. Public build-time value only — never store secrets here. |
+| `VITE_GOOGLE_SITE_VERIFICATION` | *(unset)* | Optional Google Search Console HTML meta tag token injected into `dist/index.html` at build time by `vite.config.js`. Set in Vercel Environment Variables rather than committing to Git. |
+| `VITE_BING_SITE_VERIFICATION` | *(unset)* | Optional Bing Webmaster Tools (`msvalidate.01`) meta tag token injected at build time by `vite.config.js`. |
 
 ---
 
