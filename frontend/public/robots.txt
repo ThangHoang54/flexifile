@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Exclude API, download, and internal processing endpoints from indexing
+Disallow: /api/
+Disallow: /download/
+
+Sitemap: https://flexifile.vercel.app/sitemap.xml
