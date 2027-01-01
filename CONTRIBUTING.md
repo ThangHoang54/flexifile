@@ -59,6 +59,10 @@ Include the following in your issue:
 - [ ] Docs and `.env.example` files are updated if behavior or configuration changed.
 - [ ] No secrets or private credentials are included in the diff.
 
+## Support the project
+
+Not every contribution has to be code. You can also support FlexiFile by starring the repository, sharing it with others, or helping cover server costs on [Ko-fi](https://ko-fi.com/thanghoang54).
+
 ## Code of Conduct
 
 All contributors are expected to follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

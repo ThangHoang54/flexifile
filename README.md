@@ -17,6 +17,12 @@
   <a href="CITATION.md">Citation</a>
 </p>
 
+<p align="center">
+  <a href="https://ko-fi.com/thanghoang54">
+    <img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support FlexiFile on Ko-fi" />
+  </a>
+</p>
+
 ## Overview
 
 FlexiFile converts documents, images, audio, video, archives, and structured data using open-source libraries. Lightweight image and data conversions run locally in the browser. Larger or server-side jobs run on a FastAPI backend and are deleted automatically after 30 minutes.
@@ -88,9 +94,23 @@ FlexiFile/
 - [SECURITY.md](SECURITY.md): File handling model and how to report vulnerabilities.
 - [CITATION.md](CITATION.md): Citation formats (APA, BibTeX, IEEE, Chicago).
 
+## Support & community
+
+FlexiFile is free, open-source, and has no ads, watermarks, or paywalls. If it saves you time, you can help cover server hosting costs and ongoing development on [Ko-fi](https://ko-fi.com/thanghoang54) (or via the **Sponsor** button at the top of this repository).
+
+### Stay connected
+
+- **Follow updates on Ko-fi:** Get development updates, release notes, and behind-the-scenes posts at [ko-fi.com/thanghoang54](https://ko-fi.com/thanghoang54).
+- **Suggest formats or report bugs:** Open an issue in [GitHub Issues](https://github.com/ThangHoang54/FlexiFile/issues).
+- **Contribute:** See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup and pull request guidelines.
+
+### Supporters
+
+Thank you to everyone who supports FlexiFile on Ko-fi—your support keeps the live converter fast, private, and free for everyone. Supporters who opt in are acknowledged here.
+
 ## Author
 
-Built by [Hoang Minh Thang](https://github.com/ThangHoang54) ([LinkedIn](https://www.linkedin.com/in/thanghoangm54)).
+Built by [Hoang Minh Thang](https://github.com/ThangHoang54) ([LinkedIn](https://www.linkedin.com/in/thanghoangm54) · [Ko-fi](https://ko-fi.com/thanghoang54)).
 
 ## License
 
