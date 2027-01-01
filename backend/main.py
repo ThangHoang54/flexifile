@@ -8,10 +8,19 @@ from app.core.lifespan import lifespan
 from app.core.logging import configure_logging
 
 # Import Presentation Routes
-from app.presentation.api.routes import (
-    document, image, media, archive, data, download, health, stats, subscribe, chat
+from app.api.routes import (
+    archive,
+    chat,
+    data,
+    document,
+    download,
+    health,
+    image,
+    media,
+    stats,
+    subscribe,
 )
-from app.presentation.schemas.conversion import GlobalSuccessResponse
+from app.schemas.conversion import GlobalSuccessResponse
 configure_logging()
 app = FastAPI(title=settings.APP_NAME, version=settings.APP_VERSION, lifespan=lifespan)
 
