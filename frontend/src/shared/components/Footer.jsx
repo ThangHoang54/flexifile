@@ -4,6 +4,15 @@ import { sendWelcomeEmail } from "../../core/api/emailClient";
 import { KOFI_HANDLE, LOCAL_SUPPORT_LABEL, openSupportModal } from "../../core/config/support";
 import { Link } from "react-router-dom";
 
+const popularConverters = [
+    { label: "PDF to Word (DOCX)", to: "/convert/pdf-to-docx" },
+    { label: "Word to PDF", to: "/convert/docx-to-pdf" },
+    { label: "PNG to WebP", to: "/convert/png-to-webp" },
+    { label: "JPG to PNG", to: "/convert/jpg-to-png" },
+    { label: "MP4 to MP3", to: "/convert/mp4-to-mp3" },
+    { label: "CSV to JSON", to: "/convert/csv-to-json" },
+];
+
 const resourceLinks = [
     { label: "Format Guides", to: "/discover" },
     { label: "FAQ & Support", to: "/help" },
@@ -132,8 +141,26 @@ function Footer() {
                         </div>
                     </div>
 
-                    {/* Right Column (6 cols): Resources & Open Source Links (No duplicate Navigate column) */}
-                    <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-8 lg:pl-8">
+                    {/* Right Column (6 cols): Popular Converters, Resources & Open Source Links */}
+                    <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-8 lg:pl-6">
+                        <nav aria-label="Popular converters">
+                            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-3.5">
+                                Popular Converters
+                            </h2>
+                            <ul className="space-y-2.5">
+                                {popularConverters.map((item) => (
+                                    <li key={item.to}>
+                                        <Link
+                                            to={item.to}
+                                            className="text-sm text-chassis-muted hover:text-white transition-colors font-medium no-underline"
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+
                         <nav aria-label="Resources and legal">
                             <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white mb-3.5">
                                 Resources &amp; Legal

@@ -70,19 +70,17 @@ npm install
 npm run dev
 ```
 
-Create a `.env` file inside `backend/` and populate with the following:
+Create a `.env` file inside `frontend/` (or copy `frontend/.env.example`) with public build-time values only:
 ```text
-VITE_API_KEY_CLOUDINARY=your_api_key_cloudinary
-VITE_API_SECRET_CLOUDINARY=your_api_secret_cloudinary
 VITE_CLOUDINARY_BASE=https://res.cloudinary.com/sample/image/upload/
 
-VITE_BACKEND_BASEURL=your_deploy_backend_url/api
-VITE_BACKEND_DEPLOY_BASEURL=your_deploy_backend_url/api
+VITE_BACKEND_BASEURL=
 VITE_BACKEND_LOCAL_BASEURL=http://localhost:8001/api
 ```
 
+> Never put private API secrets in `VITE_*` variables — they are bundled into the public frontend JavaScript.
 > The frontend runs on `http://localhost:3000`.
-> Ensure this matches the CLIENT_URL value in the backend .env file to prevent CORS issues.
+> Ensure this origin is included in `ALLOWED_ORIGINS` in the backend `.env` file to prevent CORS issues.
 
 <p align="center">
   <sub>← <a href="../README.md">Back to README</a> · <a href="FORMATS.md">📋 View Supported Formats</a></sub>
