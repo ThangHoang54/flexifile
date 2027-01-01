@@ -11,8 +11,8 @@ import {
 } from 'lucide-react';
 import { useFlexiChat } from '../hooks/useFlexiChat';
 
-const AVATAR_SRC = '/Flexi.png';
-const USER_AVATAR_SRC = '/User-Avatar.png';
+const AVATAR_SRC = '/Flexi.webp';
+const USER_AVATAR_SRC = '/User-Avatar.webp';
 
 const QUICK_PROMPTS = [
     {

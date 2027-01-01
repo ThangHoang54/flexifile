@@ -29,12 +29,21 @@
     content="Convert documents, images, audio, video, archives, and structured data online with FlexiFile across 73 supported formats." />
   <meta name="twitter:image" content="https://flexifile.vercel.app/FlexiFile-Logo.png" />
 
-  <!-- Fonts -->
+  <!-- Fonts (non-render-blocking preload + swap) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
+    rel="preload"
+    as="style"
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Nunito:wght@500;600;700;800;900&display=swap"
-    rel="stylesheet" />
+    onload="this.onload=null;this.rel='stylesheet'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
 
   <!-- Base Schema.org Structured Data -->
   <script id="flexifile-base-jsonld" type="application/ld+json">
