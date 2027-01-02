@@ -1,42 +1,83 @@
-name: Deploy on PR Merge to Main
+name: Deploy to Production
 
-# Triggers ONLY when a pull request is closed AND merged into main.
+# Triggers on pushes/merges to main (merge commit, squash, rebase, or direct push)
+# and supports manual runs via workflow_dispatch.
 # Required repository secrets (Settings -> Secrets and variables -> Actions):
-#   - VERCEL_DEPLOY_HOOK_URL : Vercel Deploy Hook URL for the frontend project
-#   - RENDER_DEPLOY_HOOK_URL : Render Deploy Hook URL for the backend service
+#   - VERCEL_DEPLOY_HOOK_URL : Vercel Deploy Hook URL for the frontend project (main branch)
+#   - RENDER_DEPLOY_HOOK_URL : Render Deploy Hook URL for the backend service (main branch)
 
 on:
-  pull_request:
-    types: [closed]
+  push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Workspace to deploy
+        required: true
+        default: both
+        type: choice
+        options:
+          - both
+          - frontend
+          - backend
 
 permissions:
   contents: read
 
 concurrency:
-  group: deploy-main-${{ github.ref }}
+  group: deploy-main
   cancel-in-progress: false
 
 jobs:
   detect-changes:
     name: Detect changed workspaces
-    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     outputs:
       frontend: ${{ steps.filter.outputs.frontend }}
       backend: ${{ steps.filter.outputs.backend }}
     steps:
-      - name: Checkout merged main
+      - name: Checkout main
+        if: github.event_name == 'push'
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 2
+          fetch-depth: 0
 
-      - name: Check modified paths in merged PR
+      - name: Determine workspaces to deploy
         id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          MANUAL_TARGET: ${{ inputs.target }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
         run: |
-          CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD)
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ "$MANUAL_TARGET" = "both" ] || [ "$MANUAL_TARGET" = "frontend" ]; then
+              echo "frontend=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "frontend=false" >> "$GITHUB_OUTPUT"
+            fi
+
+            if [ "$MANUAL_TARGET" = "both" ] || [ "$MANUAL_TARGET" = "backend" ]; then
+              echo "backend=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "backend=false" >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
+
+          if [ -z "$BEFORE_SHA" ] || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+            echo "Initial push or force-push detected; falling back to HEAD~1..HEAD."
+            if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+              CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD)
+            else
+              CHANGED_FILES=$(git ls-tree -r --name-only HEAD)
+            fi
+          else
+            CHANGED_FILES=$(git diff --name-only "$BEFORE_SHA" "$AFTER_SHA")
+          fi
+
           echo "Changed files:"
           echo "$CHANGED_FILES"
 
@@ -46,7 +87,7 @@ jobs:
             echo "frontend=false" >> "$GITHUB_OUTPUT"
           fi
 
-          if echo "$CHANGED_FILES" | grep -qE '^(backend/|render\.yaml$)'; then
+          if echo "$CHANGED_FILES" | grep -qE '^backend/'; then
             echo "backend=true" >> "$GITHUB_OUTPUT"
           else
             echo "backend=false" >> "$GITHUB_OUTPUT"
@@ -81,25 +122,38 @@ jobs:
           VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
-            echo "::warning::VERCEL_DEPLOY_HOOK_URL secret is not configured; skipping deploy hook (relying on Vercel Git integration)."
-            exit 0
+            echo "::error::VERCEL_DEPLOY_HOOK_URL secret is not configured."
+            exit 1
           fi
           curl --fail --silent --show-error -X POST "$VERCEL_DEPLOY_HOOK_URL"
           echo "Vercel frontend redeploy triggered."
 
   deploy-backend:
-    name: Redeploy Backend (Render)
+    name: Verify & Redeploy Backend (Render)
     needs: detect-changes
     if: needs.detect-changes.outputs.backend == 'true'
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Verify Python syntax
+        run: python -m compileall -q backend/app backend/main.py backend/gunicorn_conf.py
+
       - name: Trigger Render deploy hook
         env:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
-            echo "::warning::RENDER_DEPLOY_HOOK_URL secret is not configured; skipping deploy hook (relying on Render Git integration)."
-            exit 0
+            echo "::error::RENDER_DEPLOY_HOOK_URL secret is not configured."
+            exit 1
           fi
           curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK_URL"
           echo "Render backend redeploy triggered."
