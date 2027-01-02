@@ -47,7 +47,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!robots\\.txt|sitemap\\.xml|assets/).*)",
+      "source": "/((?!robots\\.txt|sitemap\\.xml|assets/|.*\\.(?:webp|png|jpg|jpeg|svg|ico)$).*)",
       "destination": "/index.html"
     }
   ]

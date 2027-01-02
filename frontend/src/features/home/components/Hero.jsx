@@ -322,7 +322,7 @@ const Hero = () => {
                             <div className="px-5 py-3.5 bg-paper border-b-2 border-line flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-2.5 min-w-0">
                                     <img
-                                        src="/FlexiFile-Logo.webp"
+                                        src="/FlexiFile-Logo.png?v=2"
                                         alt=""
                                         aria-hidden="true"
                                         className="w-5 h-5 object-contain select-none pointer-events-none shrink-0"

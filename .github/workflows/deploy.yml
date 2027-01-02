@@ -81,8 +81,8 @@ jobs:
           VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
-            echo "::error::VERCEL_DEPLOY_HOOK_URL secret is not configured."
-            exit 1
+            echo "::warning::VERCEL_DEPLOY_HOOK_URL secret is not configured; skipping deploy hook (relying on Vercel Git integration)."
+            exit 0
           fi
           curl --fail --silent --show-error -X POST "$VERCEL_DEPLOY_HOOK_URL"
           echo "Vercel frontend redeploy triggered."
@@ -98,8 +98,8 @@ jobs:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
-            echo "::error::RENDER_DEPLOY_HOOK_URL secret is not configured."
-            exit 1
+            echo "::warning::RENDER_DEPLOY_HOOK_URL secret is not configured; skipping deploy hook (relying on Render Git integration)."
+            exit 0
           fi
           curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK_URL"
           echo "Render backend redeploy triggered."
